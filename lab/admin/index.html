@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Lab setup | Woven</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#5C3D2E;--ink:#241A15;--mid:#6B5D55;--line:#E6DFD8;--bg:#F7F5F2;--card:#fff;--soft:#F3EEE8;--ok:#1D4C40;--okbg:#E1F5EE;--warn:#7A4B00;--warnbg:#FBEBD0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-left)) 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+header b{font-size:15px;color:var(--m);letter-spacing:-.02em}
+header span{color:var(--mid);font-size:11px}
+.tabs{display:flex;gap:3px;background:var(--soft);border-radius:8px;padding:3px;margin-bottom:10px}
+.tabs button{flex:1}
+button{font:600 12px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:6px;padding:6px 9px;cursor:pointer;min-height:30px}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px #0002}
+.btn{background:var(--m);color:#fff}
+.ghost{border:1px solid var(--line);background:var(--card)}
+.link{color:var(--m);text-decoration:underline;padding:4px}
+.danger{color:#8A2E1F}
+button:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.row+.row{margin-top:6px}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin-bottom:6px;font-weight:500}
+.item b{display:block;font-size:13px}
+.item small{color:var(--mid);font-size:11px}
+.chip{display:inline-block;font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:var(--soft);color:var(--mid);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
+.chip.open,.chip.booked,.chip.yes{background:var(--okbg);color:var(--ok)}
+.chip.draft,.chip.contacted,.chip.replied{background:var(--warnbg);color:var(--warn)}
+.filters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{border:1px solid var(--line);background:var(--card);font-size:11px;padding:4px 8px;min-height:26px}
+.filters button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.counts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
+.counts div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.counts b{display:block;font-size:16px}.counts span{font-size:10px;color:var(--mid)}
+h2{font-size:14px;margin:0 0 8px}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--m);margin:14px 0 6px}
+label{display:block;font-weight:600;font-size:12px;margin:8px 0 3px}
+.hint{font-weight:400;color:var(--mid);font-size:11px;margin:0 0 3px}
+input,select,textarea{width:100%;font:13px 'DM Sans',system-ui,sans-serif;color:var(--ink);padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);min-height:32px}
+input[type=color]{padding:2px;height:32px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.parts .prow{display:grid;grid-template-columns:1fr 90px 26px;gap:6px;margin-top:5px}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.msg{min-height:1.2em;color:var(--m);font-weight:600;margin:8px 0 0}
+.share{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.share code{font-size:11px;background:var(--soft);padding:4px 6px;border-radius:5px;word-break:break-all}
+#qr{width:132px;height:132px;background:#fff;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center}
+#qr img,#qr canvas{width:120px;height:120px}
+.hist{font-size:11px;color:var(--mid);margin-top:6px}
+.empty{color:var(--mid);text-align:center;padding:16px}
+:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:520px){.two{grid-template-columns:1fr}.counts{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><b>The Lab setup</b><br><span>Private. Only the Woven admin account can see this.</span></div><button type="button" class="ghost" id="signout" hidden>Sign out</button></header>
+<div id="app"><p class="empty">Loading...</p></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+(function(){
+"use strict";
+var SUPABASE_URL = "https://amhxmhdiutadaofhyafk.supabase.co";
+var SUPABASE_KEY = "sb_publishable_iAd115IDZHAsvwOwFidClg_AIgaTEpc";
+var FORM_URL = "https://wovenvillage.com/lab/?e=";
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+var csv = function(t){ var s = {}; return String(t || "").split(",").map(function(x){ return x.trim(); }).filter(function(x){ var k = x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); };
+var day = function(d){ return d ? new Date(d + "T12:00").toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : ""; };
+
+var STAGES = [["suggested","Suggested"],["contacted","Contacted"],["replied","Replied"],["yes","Yes"],["booked","Booked"],["not_now","Not now"]];
+var KINDS = ["market","dinner","party","panel","workshop","launch","pop-up","series","other"];
+var FEELS = "Connected, Inspired, Relaxed, Rushed, Underwhelmed";
+// Starter answer choices by event type. Every choice can be edited before the form opens.
+var TEMPLATES = {
+  dinner:{hoped:"Meet new people, Good food, Learn something, Try something new", moments:["Arrival and welcome","Food and drink","Main conversation or activity","Closing"], blocks:"Waiting, Noise, Not knowing anyone, Getting there", feels:FEELS},
+  party:{hoped:"Dance to good music, Meet new people, Celebrate, Try something new", moments:["Arrival and door","Music","Dance floor","Drinks"], blocks:"Line at the door, Line at the bar, Too loud to talk, Getting there", feels:"Energized, Connected, Relaxed, Rushed, Underwhelmed"},
+  panel:{hoped:"Practical advice, Learn from the speakers, Meet new people, Find resources", moments:["Check-in and welcome","Opening","Main conversation","Audience questions","Reception"], blocks:"Too little time for questions, Ran long, Hard to meet people, Hard to hear", feels:"Informed, Inspired, Connected, Rushed, Underwhelmed"},
+  workshop:{hoped:"Learn a skill, Practical advice, Meet new people, Try something new", moments:["Check-in and welcome","Teaching","Hands-on time","Wrap-up"], blocks:"Moved too fast, Not enough materials, Hard to hear, Getting there", feels:"Informed, Inspired, Connected, Rushed, Underwhelmed"},
+  market:{hoped:"Discover local businesses or makers, Find gifts or goods, Good food, Try something new", moments:["Vendors","Food and drink","Music or entertainment","Layout and space"], blocks:"Crowds, Lines, Hard to find vendors, Getting there", feels:"Inspired, Connected, Relaxed, Rushed, Underwhelmed"},
+  other:{hoped:"Meet new people, Learn something, Good food, Try something new", moments:["Arrival and welcome","Main activity","Food and drink","Closing"], blocks:"Waiting, Noise, Not knowing anyone, Getting there", feels:FEELS}
+};
+var tmplFor = function(type){ return TEMPLATES[type] || (type === "pop-up" ? TEMPLATES.market : type === "launch" ? TEMPLATES.party : TEMPLATES.other); };
+
+var S = {tab:"organizers", stage:"all", orgs:[], events:[], counts:{}, editing:null, msg:""};
+
+function chip(t, cls){ return '<span class="chip ' + esc(cls || "") + '">' + esc(t) + '</span>'; }
+function stageName(k){ var s = STAGES.find(function(x){ return x[0] === k; }); return s ? s[1] : k; }
+function orgName(id){ var o = S.orgs.find(function(x){ return x.id === id; }); return o ? o.name : "No organizer"; }
+function slugify(t){ return String(t || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
+function localInput(ts){ if (!ts) return ""; var d = new Date(ts); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
+
+async function loadAll(){
+  var o = await sb.from("lab_organizers").select("*").order("created_at", {ascending:true});
+  var e = await sb.from("lab_events").select("*").order("created_at", {ascending:false});
+  var r = await sb.from("lab_responses").select("event_id");
+  if (o.error || e.error) { S.msg = "Couldn't load your Lab data. Check your connection and refresh."; return; }
+  S.orgs = o.data || []; S.events = e.data || []; S.counts = {};
+  (r.data || []).forEach(function(x){ S.counts[x.event_id] = (S.counts[x.event_id] || 0) + 1; });
+}
+
+// ---------- Sign in ----------
+function signInView(err){
+  $("signout").hidden = true;
+  $("app").innerHTML = '<div class="card"><h2>Sign in</h2><p class="hint">Use the Woven admin email and password.</p>' +
+    '<label for="em">Email</label><input id="em" type="email" autocomplete="username">' +
+    '<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">' +
+    '<div class="actions"><button type="button" class="btn" data-act="signin">Sign in</button></div><p class="msg">' + esc(err || "") + '</p></div>';
+}
+
+// ---------- Main ----------
+function render(){
+  $("signout").hidden = false; window.scrollTo(0, 0);
+  var tabs = '<div class="tabs" role="group" aria-label="Section">' +
+    '<button type="button" data-tab="organizers" aria-pressed="' + (S.tab === "organizers") + '">Organizers</button>' +
+    '<button type="button" data-tab="events" aria-pressed="' + (S.tab === "events") + '">Events</button></div>';
+  var body = S.editing ? (S.editing.kind === "org" ? orgForm(S.editing.row) : eventForm(S.editing.row, S.editing.priv)) :
+    (S.tab === "organizers" ? orgList() : eventList());
+  $("app").innerHTML = (S.editing ? "" : tabs) + (S.msg && !S.editing ? '<p class="msg">' + esc(S.msg) + '</p>' : "") + body;
+  if (S.editing && S.editing.kind === "event") drawQR();
+}
+
+function orgList(){
+  var c = {}; S.orgs.forEach(function(o){ c[o.stage] = (c[o.stage] || 0) + 1; });
+  var counts = '<div class="counts">' + STAGES.map(function(s){ return '<div><b>' + (c[s[0]] || 0) + '</b><span>' + s[1] + '</span></div>'; }).join("") + '</div>';
+  var filters = '<div class="filters">' + [["all","All"]].concat(STAGES).map(function(s){ return '<button type="button" data-stage="' + s[0] + '" aria-pressed="' + (S.stage === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div>';
+  var rows = S.orgs.filter(function(o){ return S.stage === "all" || o.stage === S.stage; }).map(function(o){
+    return '<button type="button" class="item" data-org="' + o.id + '"><div class="row"><b>' + esc(o.name) + '</b>' + chip(stageName(o.stage), o.stage) + '</div><small>' + esc(o.kind || "type not set") + (o.contact ? " · has contact" : "") + '</small></button>';
+  }).join("") || '<p class="empty">No organizers here yet.</p>';
+  return counts + '<div class="row" style="margin-bottom:8px"><span class="hint">Tap an organizer to update their stage or notes.</span><button type="button" class="btn" data-act="new-org">Add organizer</button></div>' + filters + rows;
+}
+
+function orgForm(o){
+  o = o || {stage:"suggested"};
+  return '<div class="card"><div class="row"><h2>' + (o.id ? esc(o.name) : "New organizer") + '</h2><button type="button" class="link" data-act="cancel">Back</button></div>' +
+    '<label for="o-name">Name</label><input id="o-name" value="' + esc(o.name) + '">' +
+    '<div class="two"><div><label for="o-stage">Stage</label><select id="o-stage">' + STAGES.map(function(s){ return '<option value="' + s[0] + '"' + (o.stage === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") + '</select></div>' +
+    '<div><label for="o-kind">Type</label><select id="o-kind"><option value="">Not set</option>' + KINDS.map(function(k){ return '<option' + (o.kind === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select></div></div>' +
+    '<label for="o-contact">How to reach them</label><p class="hint">Email, Instagram handle, or a person who can introduce you.</p><input id="o-contact" value="' + esc(o.contact) + '">' +
+    '<div class="two"><div><label for="o-sponsor">Sponsor or funder</label><input id="o-sponsor" value="' + esc(o.sponsor) + '"></div>' +
+    '<div><label for="o-color">Brand color</label><input id="o-color" type="color" value="' + esc(o.brand_color || "#5C3D2E") + '"></div></div>' +
+    '<label for="o-source">Source link</label><input id="o-source" type="url" value="' + esc(o.source_url) + '">' +
+    '<label for="o-notes">Notes</label><textarea id="o-notes" rows="4">' + esc(o.notes) + '</textarea>' +
+    (o.id ? '<p class="hist" id="hist">Loading stage history...</p>' : "") +
+    '<div class="actions"><button type="button" class="btn" data-act="save-org">Save</button>' + (o.id ? '<button type="button" class="ghost" data-act="new-event-for">Create an event for them</button>' : "") + '</div><p class="msg" id="fmsg"></p></div>';
+}
+
+function eventList(){
+  var rows = S.events.map(function(e){
+    var n = S.counts[e.id] || 0;
+    var live = e.status === "open" && (!e.closes_at || new Date(e.closes_at) > new Date());
+    var st = e.status === "open" && !live ? "closed (time passed)" : e.status;
+    return '<button type="button" class="item" data-event="' + e.id + '"><div class="row"><b>' + esc(e.name) + '</b>' + chip(st, live ? "open" : e.status) + '</div><small>' + esc(orgName(e.organizer_id)) + (e.event_date ? " · " + day(e.event_date) : "") + " · " + n + " response" + (n === 1 ? "" : "s") + '</small></button>';
+  }).join("") || '<p class="empty">No events yet.</p>';
+  return '<div class="row" style="margin-bottom:8px"><span class="hint">Tap an event to edit it, share its link, or copy it for a repeat.</span><button type="button" class="btn" data-act="new-event">New event</button></div>' + rows;
+}
+
+function eventForm(e, p){
+  e = e || {status:"draft", choices:{}}; p = p || {};
+  var ch = e.choices || {}, costs = p.part_costs || {};
+  var moments = (ch.moments && ch.moments.length) ? ch.moments : tmplFor(e.event_type || "dinner").moments;
+  var hoped = (ch.hoped || []).filter(function(x){ return x !== p.goal_signal; });
+  var partRows = moments.concat(["", ""]).slice(0, Math.max(moments.length + 1, 4)).map(function(m, i){
+    return '<div class="prow"><input class="pn" placeholder="Part ' + (i + 1) + '" value="' + esc(m) + '" aria-label="Part ' + (i + 1) + ' name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" value="' + esc(costs[m] != null ? costs[m] : "") + '" aria-label="Part ' + (i + 1) + ' cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button></div>';
+  }).join("");
+  var live = e.id && e.status === "open";
+  return '<div class="card"><div class="row"><h2>' + (e.id ? esc(e.name) : (e.copied_from ? "Repeat event (copy)" : "New event")) + '</h2><button type="button" class="link" data-act="cancel">Back</button></div>' +
+    (e.id ? '<div class="share card" style="background:var(--soft)"><div id="qr" aria-label="QR code for the guest form"></div><div><b>Guest link</b><br><code>' + esc(FORM_URL + e.slug) + '</code><div class="actions"><button type="button" class="ghost" data-act="copy-link">Copy link</button><button type="button" class="ghost" data-act="save-qr">Save QR image</button></div><p class="hint">' + (live ? "The form is open." : "Guests see \"This form isn't open\" until you set it to Open.") + ' ' + (S.counts[e.id] || 0) + ' responses so far.</p></div></div>' : "") +
+    '<h3>The event</h3>' +
+    '<div class="two"><div><label for="e-org">Organizer</label><select id="e-org"><option value="">None</option>' + S.orgs.map(function(o){ return '<option value="' + o.id + '"' + (e.organizer_id === o.id ? " selected" : "") + '>' + esc(o.name) + '</option>'; }).join("") + '</select></div>' +
+    '<div><label for="e-type">Type</label><select id="e-type">' + ["dinner","party","panel","workshop","market","pop-up","launch","other"].map(function(k){ return '<option' + ((e.event_type || "dinner") === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select><p class="hint">Changing type on a new event fills in starter choices.</p></div></div>' +
+    '<label for="e-name">Name guests see</label><input id="e-name" value="' + esc(e.name) + '">' +
+    '<div class="two"><div><label for="e-slug">Link name</label><p class="hint">Lowercase words and dashes, like harbor-fig-jan</p><input id="e-slug" value="' + esc(e.slug) + '"' + (e.id ? "" : ' data-auto="1"') + '></div>' +
+    '<div><label for="e-date">Date</label><p class="hint">&nbsp;</p><input id="e-date" type="date" value="' + esc(e.event_date) + '"></div></div>' +
+    '<div class="two"><div><label for="e-rec">One-time or recurring?</label><select id="e-rec"><option value="0">One-time</option><option value="1"' + (e.is_recurring ? " selected" : "") + '>Recurring</option></select></div>' +
+    '<div><label for="e-guests">Expected guests</label><input id="e-guests" type="number" min="0" value="' + esc(p.expected_guests) + '"></div></div>' +
+    '<div class="two"><div><label for="e-color">Brand color</label><input id="e-color" type="color" value="' + esc(e.brand_color || "#5C3D2E") + '"></div>' +
+    '<div><label for="e-plat">Where guests RSVP or buy tickets</label><input id="e-plat" placeholder="Posh" value="' + esc(e.rsvp_platform) + '"></div></div>' +
+    '<label for="e-welcome">Welcome line (optional)</label><p class="hint">Leave blank to use: You were in the room. Tell us what resonated, what was missing, and what you\'d love to see next.</p><input id="e-welcome" value="' + esc(e.welcome) + '">' +
+    '<h3>What success looks like (private)</h3>' +
+    '<label for="p-goal">Their goal</label><input id="p-goal" placeholder="Guests meet someone new" value="' + esc(p.goal) + '">' +
+    '<label for="p-signal">What a guest would say if the goal happened</label><p class="hint">Short phrase. It becomes the first answer choice under "What did you come hoping for?"</p><input id="p-signal" placeholder="Meet new people" value="' + esc(p.goal_signal) + '">' +
+    '<div class="two"><div><label for="p-ask">The one thing they most want to know</label><input id="p-ask" value="' + esc(p.key_question) + '"></div>' +
+    '<div><label for="p-next">What they are building toward</label><input id="p-next" value="' + esc(p.building_toward) + '"></div></div>' +
+    '<label for="p-new">Anything new they are trying this time</label><input id="p-new" value="' + esc(p.new_this_time) + '">' +
+    '<h3>Parts of the experience and rough cost</h3><p class="hint">Guests see the part names, never the costs. Add at least two.</p><div class="parts" id="parts">' + partRows + '</div><button type="button" class="link" data-act="add-part">+ Add a part</button>' +
+    '<h3>Answer choices for guests</h3><p class="hint">Separate with commas.</p>' +
+    '<label for="c-hoped">Other things guests might hope for</label><input id="c-hoped" value="' + esc(hoped.join(", ")) + '">' +
+    '<label for="c-heard">Extra places it was promoted</label><p class="hint">Added to the standard list: friend or family, Instagram, TikTok, email or newsletter, an organization or partner, the RSVP site above, flyer or poster, and walked by.</p><input id="c-heard" value="' + esc((ch.heard_extra || []).join(", ")) + '">' +
+    '<label for="c-blocks">What could make it harder to enjoy</label><input id="c-blocks" value="' + esc((ch.blocks || []).join(", ")) + '">' +
+    '<label for="c-feels">Feelings to check</label><input id="c-feels" value="' + esc((ch.feels || []).join(", ")) + '">' +
+    '<label for="c-extra">One extra question for guests (optional)</label><input id="c-extra" placeholder="What would you like to see from us?" value="' + esc(ch.extra_question) + '">' +
+    '<h3>Reporting (private)</h3>' +
+    '<div class="two"><div><label for="p-sponsor">Sponsor or funder who will see results</label><input id="p-sponsor" value="' + esc(p.sponsor) + '"></div>' +
+    '<div><label for="p-cares">What they care about</label><input id="p-cares" value="' + esc(p.sponsor_cares) + '"></div></div>' +
+    '<div class="two"><div><label for="p-due">Report promised by</label><input id="p-due" type="date" value="' + esc(p.report_due) + '"></div>' +
+    '<div><label for="p-follow">30-day follow-up</label><input id="p-follow" type="date" value="' + esc(p.followup_date) + '"></div></div>' +
+    '<label for="p-notes">Private notes</label><textarea id="p-notes" rows="2" placeholder="Access needs, sensitive topics, who to talk to">' + esc(p.notes) + '</textarea>' +
+    '<h3>Form status</h3>' +
+    '<div class="two"><div><label for="e-status">Status</label><select id="e-status">' + [["draft","Draft (not visible)"],["open","Open (taking answers)"],["closed","Closed"]].map(function(s){ return '<option value="' + s[0] + '"' + (e.status === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") + '</select></div>' +
+    '<div><label for="e-close">Stops taking answers at</label><input id="e-close" type="datetime-local" value="' + esc(localInput(e.closes_at)) + '"><p class="hint">Leave blank to keep it open until you close it.</p></div></div>' +
+    '<div class="actions"><button type="button" class="btn" data-act="save-event">Save</button>' + (e.id ? '<button type="button" class="ghost" data-act="copy-event">Copy for a repeat</button>' : "") + '</div><p class="msg" id="fmsg"></p></div>';
+}
+
+function drawQR(){
+  var el = $("qr"); if (!el || !S.editing.row || !S.editing.row.id || !window.qrcode) return;
+  var q = qrcode(0, "M"); q.addData(FORM_URL + S.editing.row.slug); q.make();
+  el.innerHTML = q.createImgTag(4, 8, "QR code for the guest form");
+}
+
+function fillTemplate(type){
+  var t = tmplFor(type);
+  $("c-hoped").value = t.hoped; $("c-blocks").value = t.blocks; $("c-feels").value = t.feels;
+  $("parts").innerHTML = t.moments.concat([""]).map(function(m, i){
+    return '<div class="prow"><input class="pn" placeholder="Part ' + (i + 1) + '" value="' + esc(m) + '" aria-label="Part ' + (i + 1) + ' name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" aria-label="Part ' + (i + 1) + ' cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button></div>';
+  }).join("");
+}
+
+function fmsg(t){ var m = $("fmsg"); if (m) m.textContent = t; }
+
+async function saveOrg(){
+  var o = S.editing.row || {};
+  var row = {name:$("o-name").value.trim(), stage:$("o-stage").value, kind:$("o-kind").value || null, contact:$("o-contact").value.trim() || null,
+    sponsor:$("o-sponsor").value.trim() || null, brand_color:(!o.brand_color && $("o-color").value.toLowerCase() === "#5c3d2e") ? null : $("o-color").value, source_url:$("o-source").value.trim() || null, notes:$("o-notes").value.trim() || null};
+  if (!row.name) return fmsg("Add a name.");
+  fmsg("Saving...");
+  var r = o.id ? await sb.from("lab_organizers").update(row).eq("id", o.id) : await sb.from("lab_organizers").insert(row);
+  if (r.error) return fmsg("Couldn't save: " + r.error.message);
+  S.editing = null; S.msg = "Saved."; await loadAll(); render();
+}
+
+async function saveEvent(){
+  var e = S.editing.row || {};
+  var parts = [], costs = {};
+  document.querySelectorAll("#parts .prow").forEach(function(r){
+    var n = r.querySelector(".pn").value.trim(), c = r.querySelector(".pc").value;
+    if (n && parts.indexOf(n) < 0) { parts.push(n); if (c !== "") costs[n] = +c; }
+  });
+  var signal = $("p-signal").value.trim().replace(/,/g, "");
+  var hoped = csv([signal, $("c-hoped").value].join(","));
+  var closeVal = $("e-close").value;
+  var ev = {organizer_id:$("e-org").value || null, event_type:$("e-type").value, name:$("e-name").value.trim(), slug:slugify($("e-slug").value),
+    event_date:$("e-date").value || null, is_recurring:$("e-rec").value === "1", brand_color:$("e-color").value,
+    rsvp_platform:$("e-plat").value.trim() || null, welcome:$("e-welcome").value.trim() || null, status:$("e-status").value,
+    closes_at:closeVal ? new Date(closeVal).toISOString() : null, copied_from:e.copied_from || null,
+    choices:{hoped:hoped, heard_extra:csv($("c-heard").value), moments:parts, blocks:csv($("c-blocks").value), feels:csv($("c-feels").value), extra_question:$("c-extra").value.trim()}};
+  if (!ev.name) return fmsg("Add the name guests see.");
+  if (!ev.slug) return fmsg("Add a link name.");
+  if (ev.status === "open") {
+    if (parts.length < 2) return fmsg("Add at least two parts of the experience before opening the form.");
+    if (!hoped.length || !ev.choices.blocks.length || !ev.choices.feels.length) return fmsg("Fill in the answer choices before opening the form.");
+  }
+  var priv = {part_costs:costs, goal:$("p-goal").value.trim() || null, goal_signal:signal || null, key_question:$("p-ask").value.trim() || null,
+    building_toward:$("p-next").value.trim() || null, new_this_time:$("p-new").value.trim() || null, expected_guests:$("e-guests").value ? +$("e-guests").value : null,
+    sponsor:$("p-sponsor").value.trim() || null, sponsor_cares:$("p-cares").value.trim() || null, report_due:$("p-due").value || null,
+    followup_date:$("p-follow").value || null, notes:$("p-notes").value.trim() || null};
+  fmsg("Saving...");
+  var r = e.id ? await sb.from("lab_events").update(ev).eq("id", e.id).select("id").single() : await sb.from("lab_events").insert(ev).select("id").single();
+  if (r.error) return fmsg(r.error.code === "23505" ? "That link name is already used. Try another." : "Couldn't save: " + r.error.message);
+  priv.event_id = r.data.id;
+  var p = await sb.from("lab_event_private").upsert(priv);
+  if (p.error) return fmsg("The event saved, but the private details didn't: " + p.error.message);
+  await loadAll();
+  var saved = S.events.find(function(x){ return x.id === r.data.id; });
+  S.editing = {kind:"event", row:saved, priv:priv};
+  render(); window.scrollTo(0, 0); fmsg("Saved." + (ev.status === "open" ? " The form is open." : ""));
+}
+
+async function openEvent(id){
+  var e = S.events.find(function(x){ return x.id === id; });
+  var p = await sb.from("lab_event_private").select("*").eq("event_id", id).maybeSingle();
+  S.editing = {kind:"event", row:e, priv:(p.data || {})}; render();
+}
+
+async function openOrg(id){
+  S.editing = {kind:"org", row:S.orgs.find(function(x){ return x.id === id; })}; render();
+  var h = await sb.from("lab_organizer_stages").select("stage,changed_at").eq("organizer_id", id).order("changed_at", {ascending:true});
+  var el = $("hist"); if (!el) return;
+  el.textContent = h.error ? "" : "History: " + (h.data || []).map(function(x){ return stageName(x.stage) + " " + new Date(x.changed_at).toLocaleDateString("en-US", {month:"short", day:"numeric"}); }).join(" > ");
+}
+
+document.addEventListener("click", async function(ev){
+  var b = ev.target.closest("button"); if (!b) return;
+  if (b.id === "signout") { await sb.auth.signOut(); return; }
+  var tab = b.getAttribute("data-tab"); if (tab) { S.tab = tab; S.msg = ""; render(); return; }
+  var st = b.getAttribute("data-stage"); if (st) { S.stage = st; render(); return; }
+  var oid = b.getAttribute("data-org"); if (oid) { S.msg = ""; openOrg(oid); return; }
+  var eid = b.getAttribute("data-event"); if (eid) { S.msg = ""; openEvent(eid); return; }
+  var act = b.getAttribute("data-act");
+  if (act === "signin") {
+    b.disabled = true;
+    var r = await sb.auth.signInWithPassword({email:$("em").value.trim(), password:$("pw").value});
+    if (r.error) signInView("Sign-in failed. Check your email and password.");
+  }
+  else if (act === "cancel") { S.editing = null; render(); }
+  else if (act === "new-org") { S.editing = {kind:"org", row:null}; render(); }
+  else if (act === "save-org") saveOrg();
+  else if (act === "new-event") { S.editing = {kind:"event", row:null, priv:null}; render(); fillTemplate("dinner"); }
+  else if (act === "new-event-for") { var org = S.editing.row; S.tab = "events"; S.editing = {kind:"event", row:{status:"draft", organizer_id:org.id, brand_color:org.brand_color, event_type:TEMPLATES[org.kind] ? org.kind : "other", choices:{}}, priv:{sponsor:org.sponsor}}; render(); fillTemplate($("e-type").value); }
+  else if (act === "save-event") saveEvent();
+  else if (act === "add-part") { var d = document.createElement("div"); d.className = "prow"; d.innerHTML = '<input class="pn" placeholder="Another part" aria-label="Part name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" aria-label="Part cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button>'; $("parts").appendChild(d); }
+  else if (act === "drop-part") b.closest(".prow").remove();
+  else if (act === "copy-link") { try { await navigator.clipboard.writeText(FORM_URL + S.editing.row.slug); fmsg("Link copied."); } catch(e){ fmsg("Copy didn't work. Select the link and copy it."); } }
+  else if (act === "save-qr") { var img = document.querySelector("#qr img"); if (img) { var q = qrcode(0, "M"); q.addData(FORM_URL + S.editing.row.slug); q.make(); var a = document.createElement("a"); a.href = q.createDataURL(12, 16); a.download = S.editing.row.slug + "-qr.gif"; a.click(); } }
+  else if (act === "copy-event") {
+    var src = S.editing.row, sp = S.editing.priv || {};
+    S.editing = {kind:"event", row:{organizer_id:src.organizer_id, event_type:src.event_type, name:src.name, slug:src.slug + "-2", is_recurring:src.is_recurring, brand_color:src.brand_color,
+      rsvp_platform:src.rsvp_platform, welcome:src.welcome, status:"draft", copied_from:src.id, choices:JSON.parse(JSON.stringify(src.choices || {}))},
+      priv:{part_costs:sp.part_costs, goal:sp.goal, goal_signal:sp.goal_signal, key_question:sp.key_question, building_toward:sp.building_toward, expected_guests:sp.expected_guests, sponsor:sp.sponsor, sponsor_cares:sp.sponsor_cares}};
+    render(); fmsg("This is a copy. Update the date, link name, and anything new, then save.");
+  }
+});
+document.addEventListener("change", function(ev){
+  if (ev.target.id === "e-type" && S.editing && !S.editing.row) fillTemplate(ev.target.value);
+});
+document.addEventListener("input", function(ev){
+  if (ev.target.id === "e-name") { var s = $("e-slug"); if (s && s.getAttribute("data-auto")) s.value = slugify(ev.target.value); }
+  if (ev.target.id === "e-slug") ev.target.removeAttribute("data-auto");
+});
+
+async function boot(session){
+  if (!session) { signInView(); return; }
+  await loadAll();
+  if (!S.orgs.length && !S.events.length) {
+    var t = await sb.from("lab_organizers").select("id", {count:"exact", head:true});
+    if (!t.count) { $("app").innerHTML = '<div class="card"><h2>No access</h2><p>This account can\'t see The Lab. Sign in with the Woven admin email.</p></div>'; $("signout").hidden = false; return; }
+  }
+  render();
+}
+sb.auth.getSession().then(function(r){ boot(r.data.session); });
+sb.auth.onAuthStateChange(function(evt, session){ if (evt === "SIGNED_IN" || evt === "SIGNED_OUT") { S.editing = null; boot(session); } });
+})();
+</script>
+</body>
+</html>

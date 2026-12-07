@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Share your feedback | The Lab by Woven</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5C3D2E;--tint:#F5EFE8;--ink:#241A15;--mid:#6B5D55;--line:#E3DBD3;--bg:#FAF8F5}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:fixed;inset:0 0 auto;z-index:5;background:var(--bg)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .35s ease}
+.brandline{display:flex;justify-content:space-between;gap:12px;align-items:center;max-width:620px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-left));font-size:12px;color:var(--mid)}
+.brandline b{color:var(--brand);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{min-height:100%;display:flex;padding:72px max(20px,env(safe-area-inset-left)) 110px}
+.screen{width:100%;max-width:620px;margin:auto;animation:in .35s ease both}
+.screen.back{animation-name:inBack}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes inBack{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen{animation:none}.bar i{transition:none}}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.kicker span{color:var(--mid);letter-spacing:0;text-transform:none;font-weight:500}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px}
+.q{font-size:clamp(21px,5vw,27px);line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 6px;display:block}
+.hint{margin:0 0 18px;color:var(--mid);font-size:14px}
+.lede{font-size:17px;color:var(--mid);margin:0 0 24px}
+.opts{display:grid;gap:9px;max-width:460px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:500 16px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--brand) 5%,#fff);border:1px solid color-mix(in srgb,var(--brand) 28%,#fff);border-radius:8px;min-height:50px;padding:9px 12px;cursor:pointer;transition:background .15s,border-color .15s}
+.opt:hover{background:color-mix(in srgb,var(--brand) 11%,#fff)}
+.opt .key{flex:0 0 auto;width:24px;height:24px;border-radius:5px;border:1px solid color-mix(in srgb,var(--brand) 40%,#fff);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--brand);background:#fff}
+.opt .tick{margin-left:auto;opacity:0;font-weight:700}
+.opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.opt[aria-pressed="true"] .key{background:#ffffff26;border-color:#ffffff66;color:#fff}
+.opt[aria-pressed="true"] .tick{opacity:1}
+input[type=text],input[type=email],textarea{width:100%;max-width:520px;font:20px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:2px solid color-mix(in srgb,var(--brand) 35%,#fff);padding:8px 2px;border-radius:0;resize:none}
+input:focus,textarea:focus{outline:none;border-bottom-color:var(--brand)}
+.write{margin-top:12px;font-size:17px!important}
+.actions{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.ok{font:700 16px 'DM Sans',system-ui,sans-serif;background:var(--brand);color:#fff;border:0;border-radius:8px;min-height:46px;padding:0 22px;cursor:pointer}
+.ok:disabled{opacity:.6}
+.enter{font-size:12px;color:var(--mid)}
+.skip{font:600 15px 'DM Sans',system-ui,sans-serif;background:none;border:0;color:var(--mid);text-decoration:underline;cursor:pointer;padding:8px}
+.sub{display:block;font-weight:700;font-size:16px;margin:18px 0 2px}
+.msg{min-height:1.4em;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--brand)}
+.fine{font-size:13px;color:var(--mid);margin:12px 0 0;max-width:460px}
+.nav{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:2px;z-index:5}
+.nav button{width:42px;height:38px;border:0;background:var(--brand);color:#fff;font-size:18px;cursor:pointer}
+.nav button:first-child{border-radius:6px 0 0 6px}.nav button:last-child{border-radius:0 6px 6px 0}
+.nav button:disabled{opacity:.35;cursor:default}
+.foot{max-width:620px;margin:-70px auto 0;padding:0 max(20px,env(safe-area-inset-left)) 30px;font-size:12px;color:var(--mid);position:relative}
+.foot a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+@media (hover:none){.opt .key{display:none}.enter{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><i id="barFill"></i></div><div class="brandline"><b id="evName">The Lab by Woven</b><span id="count"></span></div></div>
+<main id="main"><div class="screen"><p class="lede">Loading...</p></div></main>
+<div class="nav" id="nav" hidden><button type="button" id="up" aria-label="Previous question">&#8593;</button><button type="button" id="down" aria-label="Next question">&#8595;</button></div>
+<div class="foot">The Lab by <a href="https://wovenvillage.com">Woven</a></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+var SUPABASE_URL = "https://amhxmhdiutadaofhyafk.supabase.co";
+var SUPABASE_KEY = "sb_publishable_iAd115IDZHAsvwOwFidClg_AIgaTEpc";
+var sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } }) : null;
+
+var $ = function(id){ return document.getElementById(id); };
+var esc = function(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+var store = {
+  get: function(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set: function(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+};
+var uuid = function(){
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
+};
+
+// Standard "how did you hear" list used at every event, so results can be compared.
+var HEARD = ["Friend or family","Instagram","TikTok","Email or newsletter","An organization or partner","An event page like Posh or Eventbrite","Flyer or poster","Walked by"];
+var SCALE = ["Definitely","Probably","Not sure","Probably not","Definitely not"];
+var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+var slug = (new URLSearchParams(location.search).get("e") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+var event = null, sent = false;
+var screens = [], cur = 0, answers = {}, others = {}, texts = {};
+
+function list(a){ return Array.isArray(a) ? a.map(function(x){ return String(x).trim(); }).filter(Boolean) : []; }
+function uniq(a){ var s = {}; return a.filter(function(x){ var k = x.toLowerCase(); if (s[k]) return false; s[k] = 1; return true; }); }
+
+function brand(hex){
+  if (!/^#[0-9a-f]{6}$/i.test(hex || "")) return;
+  var rgb = [1,3,5].map(function(i){ return parseInt(hex.slice(i, i+2), 16); });
+  while (.299*rgb[0] + .587*rgb[1] + .114*rgb[2] > 130) rgb = rgb.map(function(v){ return v * .85; });
+  var c = "#" + rgb.map(function(v){ return Math.round(v).toString(16).padStart(2, "0"); }).join("");
+  document.documentElement.style.setProperty("--brand", c);
+}
+
+function questions(ch, platform){
+  var heard = HEARD.map(function(x){ return x === HEARD[5] && platform ? platform : x; });
+  return [
+    {sec:"Getting here", key:"first_time", q:"Is this your first time at one of our events?", o:["Yes, first time","No, I've been before"], one:true},
+    {sec:"Getting here", key:"heard", q:"How did you hear about it?", o:uniq(heard.concat(list(ch.heard_extra)))},
+    {sec:"Getting here", key:"hoped", q:"What did you come hoping for?", o:list(ch.hoped)},
+    {sec:"The experience", key:"got", q:"What did you actually get?", o:list(ch.hoped), solo:"None of these"},
+    {sec:"The experience", key:"moments", q:"Which moments will you talk about?", o:list(ch.moments)},
+    {sec:"The experience", key:"could_skip", q:"Which parts could you do without?", o:list(ch.moments), solo:"Keep it all"},
+    {sec:"How it felt", key:"harder", q:"What made it harder to enjoy?", o:list(ch.blocks).filter(function(x){ return x.toLowerCase() !== "nothing"; }), solo:"Nothing"},
+    {sec:"How it felt", key:"feels", q:"You left feeling...", o:list(ch.feels)},
+    {sec:"Looking ahead", key:"join_again", q:"Would you join something else from us?", o:SCALE, one:true},
+    {sec:"Looking ahead", key:"invite", q:"Would you invite someone to the next offering?", o:SCALE, one:true}
+  ];
+}
+
+function buildScreens(){
+  var ch = event.choices || {}, s = [{type:"welcome"}];
+  questions(ch, event.rsvp_platform).forEach(function(q){ s.push({type:"choice", q:q}); });
+  var xq = typeof ch.extra_question === "string" ? ch.extra_question.trim() : "";
+  var fields = [];
+  if (xq) fields.push({key:"extra_answer", q:xq});
+  fields.push({key:"comment", q:"What was missing, or what would you love to see next?"});
+  s.push({type:"texts", fields:fields});
+  s.push({type:"email"});
+  return s;
+}
+var QCOUNT = 10;
+
+function progress(){
+  var total = screens.length - 1, n = Math.max(0, cur);
+  $("barFill").style.width = (n / total * 100) + "%";
+  var sc = screens[cur];
+  $("count").textContent = sc && sc.type === "choice" ? (screens.indexOf(sc)) + " of " + QCOUNT : "";
+  $("up").disabled = cur <= 1; $("down").disabled = cur === 0 || cur >= screens.length - 1;
+  $("nav").hidden = cur === 0;
+}
+
+function choiceHtml(q){
+  var picked = answers[q.key] || [], opts = q.o.slice();
+  if (q.solo) opts.push(q.solo);
+  var html = opts.map(function(t, i){
+    var on = picked.indexOf(t) > -1;
+    return '<button type="button" class="opt" data-val="' + esc(t) + '"' + (q.solo === t ? ' data-solo' : '') + ' aria-pressed="' + on + '"><span class="key">' + LETTERS[i] + '</span><span>' + esc(t) + '</span><span class="tick">&#10003;</span></button>';
+  });
+  if (!q.one) {
+    var on = others[q.key] !== undefined;
+    html.push('<button type="button" class="opt" data-other aria-pressed="' + on + '"><span class="key">' + LETTERS[opts.length] + '</span><span>Something else</span><span class="tick">&#10003;</span></button>');
+  }
+  return '<div class="opts" role="group" aria-label="' + esc(q.q) + '">' + html.join("") + '</div>' +
+    (q.one ? '' : '<input class="write" type="text" maxlength="120" placeholder="Type your answer here" aria-label="Write in your own answer" value="' + esc(others[q.key] || "") + '"' + (others[q.key] === undefined ? ' hidden' : '') + '>');
+}
+
+function render(dir){
+  var sc = screens[cur], h = "";
+  if (sc.type === "welcome") {
+    h = '<p class="kicker">The Lab by Woven</p><h1>' + esc(event.name) + '</h1><p class="lede">' + esc(event.welcome || "You were in the room. Tell us what resonated, what was missing, and what you'd love to see next.") + '</p>' +
+      '<div class="actions"><button type="button" class="ok" data-act="next">Start</button><span class="enter">press Enter &#8629;</span></div>' +
+      '<p class="fine">10 quick questions, about 2 minutes. Your answers stay anonymous and are combined with everyone else\'s before the host sees them.</p>';
+  } else if (sc.type === "choice") {
+    var q = sc.q;
+    h = '<p class="kicker">' + esc(q.sec) + '</p><label class="q" id="ql">' + esc(q.q) + '</label><p class="hint">' + (q.one ? "Choose one" : "Choose as many as you like") + '</p>' + choiceHtml(q) +
+      (q.one ? '' : '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><span class="enter">press Enter &#8629;</span></div>') + '<p class="msg" role="status"></p>';
+  } else if (sc.type === "texts") {
+    h = '<p class="kicker">One more thing <span>Optional</span></p><p class="q">Anything else you\'d like to share?</p><p class="hint">Answer one, both, or neither.</p>' +
+      sc.fields.map(function(f){ return '<label class="sub" for="ta-' + f.key + '">' + esc(f.q) + '</label><textarea id="ta-' + f.key + '" data-text="' + f.key + '" rows="2" maxlength="1000" placeholder="Type your answer here">' + esc(texts[f.key] || "") + '</textarea>'; }).join("") +
+      '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><button type="button" class="skip" data-act="skip">Skip</button></div><p class="msg" role="status"></p>';
+  } else if (sc.type === "email") {
+    h = '<p class="kicker">Last one <span>Optional</span></p><label class="q" for="em">Curious about Woven membership?</label><p class="hint">Leave your email and we\'ll tell you about it. It\'s stored separately from your answers and isn\'t shared with the host.</p>' +
+      '<input id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" value="' + esc(texts.email || "") + '">' +
+      '<div class="actions"><button type="button" class="ok" data-act="submit">Share my feedback</button></div><p class="fine">Please leave names out of your answers.</p><p class="msg" role="status"></p>';
+  }
+  var main = $("main");
+  main.innerHTML = '<div class="screen' + (dir < 0 ? ' back' : '') + '">' + h + '</div>';
+  progress();
+  var focus = main.querySelector("textarea, input:not([hidden])");
+  if (focus && window.matchMedia("(hover:hover)").matches) focus.focus();
+}
+
+function saveText(){
+  var sc = screens[cur];
+  if (sc.type === "texts") sc.fields.forEach(function(f){ texts[f.key] = $("ta-" + f.key).value.trim(); });
+  if (sc.type === "email") texts.email = $("em").value.trim();
+  if (sc.type === "choice" && !sc.q.one) {
+    var w = $("main").querySelector(".write");
+    if (w && !w.hidden) others[sc.q.key] = w.value.trim();
+  }
+}
+function msg(t){ var m = $("main").querySelector(".msg"); if (m) m.textContent = t; }
+function valid(){
+  var sc = screens[cur];
+  if (sc.type !== "choice") return true;
+  var k = sc.q.key, picked = (answers[k] || []).length, other = others[k];
+  if (other !== undefined && !other) { msg("Type your answer, or unselect Something else."); return false; }
+  if (!picked && !other) { msg(sc.q.one ? "Choose one to continue." : "Choose at least one to continue."); return false; }
+  return true;
+}
+function go(i, dir){ if (i < 0 || i >= screens.length) return; cur = i; render(dir); window.scrollTo(0, 0); persist(); }
+// Progress is kept on this phone, so a guest who leaves halfway can pick up where they stopped.
+var resumeAt = 0;
+function pkey(){ return "lab-progress-" + slug; }
+function persist(){ if (!sent && event && cur > 0) store.set(pkey(), {id:event.id, cur:cur, answers:answers, others:others, texts:texts, at:Date.now()}); }
+function clearProgress(){ try { localStorage.removeItem(pkey()); } catch(e){} }
+function answeredCount(){ return screens.filter(function(s){ return s.type === "choice" && ((answers[s.q.key] || []).length || others[s.q.key]); }).length; }
+function next(){ saveText(); if (!valid()) return; go(cur + 1, 1); }
+function prev(){ saveText(); if (cur > 1) go(cur - 1, -1); }
+
+function toggle(b){
+  var sc = screens[cur], q = sc.q, k = q.key, vals = answers[k] || [];
+  if (b.hasAttribute("data-other")) {
+    if (others[k] === undefined) { others[k] = ""; if (q.solo) vals = vals.filter(function(v){ return v !== q.solo; }); }
+    else delete others[k];
+  } else {
+    var v = b.getAttribute("data-val"), isSolo = b.hasAttribute("data-solo");
+    if (q.one) vals = [v];
+    else if (vals.indexOf(v) > -1) vals = vals.filter(function(x){ return x !== v; });
+    else if (isSolo) { vals = [v]; delete others[k]; }
+    else { vals = vals.filter(function(x){ return x !== q.solo; }).concat(v); }
+  }
+  answers[k] = vals;
+  var w = $("main").querySelector(".write");
+  $("main").querySelectorAll(".opt").forEach(function(o){
+    o.setAttribute("aria-pressed", o.hasAttribute("data-other") ? others[k] !== undefined : vals.indexOf(o.getAttribute("data-val")) > -1);
+  });
+  if (w) { w.hidden = others[k] === undefined; if (!w.hidden && b.hasAttribute("data-other")) w.focus(); }
+  msg(""); persist();
+  if (q.one) setTimeout(function(){ if (screens[cur] === sc) next(); }, 380);
+}
+
+$("main").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.classList.contains("opt")) return toggle(b);
+  var act = b.getAttribute("data-act");
+  if (act === "next") next();
+  else if (act === "skip") { screens[cur].fields.forEach(function(f){ texts[f.key] = ""; }); go(cur + 1, 1); }
+  else if (act === "resume") go(resumeAt, 1);
+  else if (act === "restart") { answers = {}; others = {}; texts = {}; clearProgress(); go(0, 1); }
+  else if (act === "submit") submit();
+});
+$("main").addEventListener("input", function(e){
+  if (e.target.classList.contains("write")) others[screens[cur].q.key] = e.target.value;
+  else saveText();
+  persist();
+});
+$("up").addEventListener("click", prev);
+$("down").addEventListener("click", next);
+document.addEventListener("keydown", function(e){
+  if (!event || sent || e.metaKey || e.ctrlKey || e.altKey) return;
+  var t = e.target, typing = t.tagName === "TEXTAREA" || t.tagName === "INPUT";
+  if (e.key === "Enter" && !(t.tagName === "TEXTAREA" && e.shiftKey)) {
+    if (t.tagName === "BUTTON" && t.classList.contains("opt")) return;
+    e.preventDefault();
+    var rs = $("main").querySelector("[data-act=resume]"); if (rs) { go(resumeAt, 1); return; }
+    if (screens[cur].type === "email") submit(); else if (cur === 0 || screens[cur].type !== "choice" || !screens[cur].q.one) next();
+    return;
+  }
+  if (typing) return;
+  var i = LETTERS.indexOf(e.key.toUpperCase());
+  if (i > -1 && e.key.length === 1) { var o = $("main").querySelectorAll(".opt")[i]; if (o) { e.preventDefault(); toggle(o); } }
+});
+
+// Outbox: answers are saved on the phone first, then sent. If the signal drops, they send when it returns.
+var OUT = "lab-outbox";
+function outbox(){ return store.get(OUT) || []; }
+var flushing = false, doneShown = false;
+async function flush(){
+  if (flushing || !sb) return false; flushing = true;
+  var items = outbox(), keep = [];
+  for (var i = 0; i < items.length; i++){
+    var it = items[i], r;
+    try { r = await sb.from(it.table).insert(it.row); } catch(e){ r = {error:{code:"network"}}; }
+    // Sent, or already received earlier (duplicate): done. Event closed: it can never be accepted, so drop it.
+    if (!r.error || r.error.code === "23505" || r.error.code === "42501") continue;
+    keep.push(it);
+  }
+  store.set(OUT, keep.concat(outbox().slice(items.length)));
+  flushing = false;
+  if (!keep.length && doneShown && !outbox().length && $("doneText")) $("doneText").textContent = "Your answers were sent. Thank you for showing up and for being honest.";
+  return keep.length === 0;
+}
+window.addEventListener("online", flush);
+setInterval(function(){ if (outbox().length) flush(); }, 20000);
+
+async function submit(){
+  if (sent) return;
+  saveText();
+  var em = $("em");
+  if (texts.email && !em.checkValidity()) { msg("Check your email address, or leave it blank."); return; }
+  var a = {v:1};
+  questions(event.choices || {}, event.rsvp_platform).forEach(function(q){
+    var vals = answers[q.key] || [];
+    a[q.key] = q.one ? (vals[0] || null) : vals;
+    if (others[q.key]) a[q.key + "_other"] = others[q.key];
+  });
+  var missing = screens.find(function(s){ return s.type === "choice" && !(answers[s.q.key] || []).length && !others[s.q.key]; });
+  if (missing) { go(screens.indexOf(missing), -1); msg("This one still needs an answer."); return; }
+  if (texts.comment) a.comment = texts.comment;
+  if (texts.extra_answer) a.extra_answer = texts.extra_answer;
+  sent = true;
+  var btn = $("main").querySelector("[data-act=submit]"); if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+  var items = outbox();
+  items.push({table:"lab_responses", row:{event_id:event.id, client_id:uuid(), answers:a, answered_at:new Date().toISOString()}});
+  if (texts.email) items.push({table:"lab_interest", row:{event_id:event.id, email:texts.email.toLowerCase()}});
+  var saved = store.set(OUT, items);
+  var ok = await flush();
+  if (!saved && !ok) { sent = false; if (btn) { btn.disabled = false; btn.textContent = "Share my feedback"; } msg("We couldn't send that. Check your connection and try again."); return; }
+  doneShown = true; clearProgress();
+  $("barFill").style.width = "100%"; $("count").textContent = ""; $("nav").hidden = true;
+  $("main").innerHTML = '<div class="screen"><p class="kicker">Thank you</p><h1>Your voice shapes what comes next.</h1><p class="lede" id="doneText">' +
+    (ok ? "Your answers were sent. Thank you for showing up and for being honest." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.") + '</p></div>';
+}
+
+function closed(text){
+  $("main").innerHTML = '<div class="screen"><h1>This form isn\'t open</h1><p class="lede">' + esc(text) + '</p></div>';
+}
+
+async function start(){
+  if (!slug) { closed("This link is missing the event name. Event links end with ?e= and the event name, for example ?e=lab-test."); return; }
+  var cached = store.get("lab-event-" + slug), r = null;
+  if (sb) { try { r = await sb.from("lab_events").select("id,slug,name,brand_color,welcome,rsvp_platform,choices").eq("slug", slug).maybeSingle(); } catch(e){ r = null; } }
+  if (r && !r.error) {
+    event = r.data;
+    if (!event) { closed("It may have closed, or the link may be incomplete. If you scanned a code at an event, ask the host for the current link."); return; }
+    store.set("lab-event-" + slug, event);
+  } else if (cached) {
+    event = cached;
+  } else { closed("We couldn't load it. Check your connection and try again."); return; }
+  brand(event.brand_color);
+  $("evName").textContent = event.name;
+  document.title = "Share your feedback | " + event.name;
+  screens = buildScreens();
+  var saved = store.get(pkey());
+  if (saved && saved.id === event.id && saved.cur > 0 && Date.now() - saved.at < 6 * 3600 * 1000) {
+    answers = saved.answers || {}; others = saved.others || {}; texts = saved.texts || {};
+    resumeAt = Math.min(saved.cur, screens.length - 1);
+    $("main").innerHTML = '<div class="screen"><p class="kicker">Welcome back</p><h1>Pick up where you left off?</h1><p class="lede">You answered ' + answeredCount() + ' of 10 questions.</p>' +
+      '<div class="actions"><button type="button" class="ok" data-act="resume">Continue</button><button type="button" class="skip" data-act="restart">Start over</button></div>' +
+      '<p class="fine">Not you? Tap Start over and the earlier answers are cleared from this phone.</p></div>';
+    progress();
+  } else { clearProgress(); go(0, 1); }
+  if (outbox().length) flush();
+}
+start();
+})();
+</script>
+</body>
+</html>

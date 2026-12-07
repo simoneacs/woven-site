@@ -57,6 +57,14 @@ input[type=color]{padding:2px;height:32px}
 #qr img,#qr canvas{width:120px;height:120px}
 .hist{font-size:11px;color:var(--mid);margin-top:6px}
 .empty{color:var(--mid);text-align:center;padding:16px}
+.tools{display:grid;grid-template-columns:1fr 150px;gap:6px;margin-bottom:8px}
+.item .line{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.when{font-size:11px;font-weight:700;color:var(--m)}.when.soon{color:#8A2E1F}
+.ct{font-size:10px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--mid)}
+.ct.on{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.by{font-size:10px;color:var(--mid);margin-left:auto}
+.contacts a{display:inline-block;margin:2px 10px 2px 0;color:var(--m);font-weight:600}
+.danger-zone{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--m);outline-offset:2px}
 [hidden]{display:none!important}
 @media(max-width:520px){.two{grid-template-columns:1fr}.counts{grid-template-columns:repeat(3,1fr)}}
@@ -95,11 +103,15 @@ var TEMPLATES = {
 };
 var tmplFor = function(type){ return TEMPLATES[type] || (type === "pop-up" ? TEMPLATES.market : type === "launch" ? TEMPLATES.party : TEMPLATES.other); };
 
-var S = {tab:"organizers", stage:"all", orgs:[], events:[], counts:{}, editing:null, msg:""};
+var S = {tab:"organizers", stage:"all", sort:"soonest", q:"", orgs:[], events:[], counts:{}, editing:null, msg:"", confirm:null};
 
 function chip(t, cls){ return '<span class="chip ' + esc(cls || "") + '">' + esc(t) + '</span>'; }
 function stageName(k){ var s = STAGES.find(function(x){ return x[0] === k; }); return s ? s[1] : k; }
 function orgName(id){ var o = S.orgs.find(function(x){ return x.id === id; }); return o ? o.name : "No organizer"; }
+function daysTo(d){ if (!d) return null; var a = new Date(d + "T12:00"), b = new Date(); b.setHours(12,0,0,0); return Math.round((a - b) / 864e5); }
+function whenText(d){ var n = daysTo(d); if (n === null) return ""; var dt = new Date(d + "T12:00").toLocaleDateString("en-US", {month:"short", day:"numeric"}); return dt + (n < 0 ? " (passed)" : n === 0 ? " (today)" : n === 1 ? " (tomorrow)" : " (in " + n + " days)"); }
+function igUrl(h){ h = String(h || "").trim().replace(/^@/, ""); if (!h) return ""; return /^https?:/i.test(h) ? h : "https://instagram.com/" + h; }
+function webUrl(u){ u = String(u || "").trim(); if (!u) return ""; return /^https?:/i.test(u) ? u : "https://" + u; }
 function slugify(t){ return String(t || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60); }
 function localInput(ts){ if (!ts) return ""; var d = new Date(ts); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); }
 
@@ -137,10 +149,30 @@ function orgList(){
   var c = {}; S.orgs.forEach(function(o){ c[o.stage] = (c[o.stage] || 0) + 1; });
   var counts = '<div class="counts">' + STAGES.map(function(s){ return '<div><b>' + (c[s[0]] || 0) + '</b><span>' + s[1] + '</span></div>'; }).join("") + '</div>';
   var filters = '<div class="filters">' + [["all","All"]].concat(STAGES).map(function(s){ return '<button type="button" data-stage="' + s[0] + '" aria-pressed="' + (S.stage === s[0]) + '">' + s[1] + '</button>'; }).join("") + '</div>';
-  var rows = S.orgs.filter(function(o){ return S.stage === "all" || o.stage === S.stage; }).map(function(o){
-    return '<button type="button" class="item" data-org="' + o.id + '"><div class="row"><b>' + esc(o.name) + '</b>' + chip(stageName(o.stage), o.stage) + '</div><small>' + esc(o.kind || "type not set") + (o.contact ? " · has contact" : "") + '</small></button>';
-  }).join("") || '<p class="empty">No organizers here yet.</p>';
-  return counts + '<div class="row" style="margin-bottom:8px"><span class="hint">Tap an organizer to update their stage or notes.</span><button type="button" class="btn" data-act="new-org">Add organizer</button></div>' + filters + rows;
+  var tools = '<div class="tools"><input id="q" type="search" placeholder="Search organizers" aria-label="Search organizers" value="' + esc(S.q) + '">' +
+    '<select id="sort" aria-label="Sort organizers">' + [["soonest","Next event soonest"],["stage","By stage"],["recent","Recently added"],["name","A to Z"]].map(function(x){ return '<option value="' + x[0] + '"' + (S.sort === x[0] ? " selected" : "") + '>' + x[1] + '</option>'; }).join("") + '</select></div>';
+  var order = STAGES.map(function(x){ return x[0]; });
+  var q = S.q.trim().toLowerCase();
+  var list = S.orgs.filter(function(o){
+    if (S.stage !== "all" && o.stage !== S.stage) return false;
+    if (!q) return true;
+    return [o.name, o.next_event_name, o.notes, o.instagram, o.contact_email, o.contact].join(" ").toLowerCase().indexOf(q) > -1;
+  }).sort(function(a, b){
+    if (S.sort === "stage") return order.indexOf(a.stage) - order.indexOf(b.stage) || a.name.localeCompare(b.name);
+    if (S.sort === "recent") return String(b.created_at).localeCompare(String(a.created_at));
+    if (S.sort === "name") return a.name.localeCompare(b.name);
+    var da = daysTo(a.next_event_date), db = daysTo(b.next_event_date);
+    var ka = da === null ? 1e6 : da < 0 ? 1e5 + da : da, kb = db === null ? 1e6 : db < 0 ? 1e5 + db : db;
+    return ka - kb || a.name.localeCompare(b.name);
+  });
+  var rows = list.map(function(o){
+    var n = daysTo(o.next_event_date);
+    var when = o.next_event_date ? '<span class="when' + (n !== null && n >= 0 && n <= 7 ? " soon" : "") + '">' + esc((o.next_event_name ? o.next_event_name + " · " : "") + whenText(o.next_event_date)) + '</span>' : '<span class="hint">No event date</span>';
+    var ct = '<span class="ct' + (o.contact_email ? " on" : "") + '">Email</span><span class="ct' + (o.instagram ? " on" : "") + '">IG</span><span class="ct' + (o.website ? " on" : "") + '">Web</span>';
+    return '<button type="button" class="item" data-org="' + o.id + '"><div class="row"><b>' + esc(o.name) + '</b>' + chip(stageName(o.stage), o.stage) + '</div>' +
+      '<div class="line">' + when + '</div><div class="line">' + ct + '<span class="by">' + (o.added_by === "claude" ? "Added by Claude" : "Added by you") + '</span></div></button>';
+  }).join("") || '<p class="empty">No organizers match.</p>';
+  return counts + '<div class="row" style="margin-bottom:8px"><span class="hint">Soonest events first. Red dates are within a week.</span><button type="button" class="btn" data-act="new-org">Add organizer</button></div>' + tools + filters + rows;
 }
 
 function orgForm(o){
@@ -149,13 +181,17 @@ function orgForm(o){
     '<label for="o-name">Name</label><input id="o-name" value="' + esc(o.name) + '">' +
     '<div class="two"><div><label for="o-stage">Stage</label><select id="o-stage">' + STAGES.map(function(s){ return '<option value="' + s[0] + '"' + (o.stage === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") + '</select></div>' +
     '<div><label for="o-kind">Type</label><select id="o-kind"><option value="">Not set</option>' + KINDS.map(function(k){ return '<option' + (o.kind === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select></div></div>' +
-    '<label for="o-contact">How to reach them</label><p class="hint">Email, Instagram handle, or a person who can introduce you.</p><input id="o-contact" value="' + esc(o.contact) + '">' +
+    (o.id && (o.contact_email || o.instagram || o.website) ? '<p class="contacts">' + (o.contact_email ? '<a href="mailto:' + esc(o.contact_email) + '">Email</a>' : '') + (o.instagram ? '<a href="' + esc(igUrl(o.instagram)) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (o.website ? '<a href="' + esc(webUrl(o.website)) + '" target="_blank" rel="noopener">Website</a>' : '') + '</p>' : '') +
+    '<div class="two"><div><label for="o-next">Next event</label><input id="o-next" value="' + esc(o.next_event_name) + '"></div><div><label for="o-nextdate">Event date</label><input id="o-nextdate" type="date" value="' + esc(o.next_event_date) + '"></div></div>' +
+    '<div class="two"><div><label for="o-email">Email</label><input id="o-email" type="email" value="' + esc(o.contact_email) + '"></div><div><label for="o-ig">Instagram</label><input id="o-ig" placeholder="@handle" value="' + esc(o.instagram) + '"></div></div>' +
+    '<div class="two"><div><label for="o-web">Website</label><input id="o-web" value="' + esc(o.website) + '"></div><div><label for="o-contact">Contact person or intro</label><input id="o-contact" placeholder="Name, or who can introduce you" value="' + esc(o.contact) + '"></div></div>' +
     '<div class="two"><div><label for="o-sponsor">Sponsor or funder</label><input id="o-sponsor" value="' + esc(o.sponsor) + '"></div>' +
     '<div><label for="o-color">Brand color</label><input id="o-color" type="color" value="' + esc(o.brand_color || "#5C3D2E") + '"></div></div>' +
     '<label for="o-source">Source link</label><input id="o-source" type="url" value="' + esc(o.source_url) + '">' +
     '<label for="o-notes">Notes</label><textarea id="o-notes" rows="4">' + esc(o.notes) + '</textarea>' +
     (o.id ? '<p class="hist" id="hist">Loading stage history...</p>' : "") +
-    '<div class="actions"><button type="button" class="btn" data-act="save-org">Save</button>' + (o.id ? '<button type="button" class="ghost" data-act="new-event-for">Create an event for them</button>' : "") + '</div><p class="msg" id="fmsg"></p></div>';
+    '<div class="actions"><button type="button" class="btn" data-act="save-org">Save</button>' + (o.id ? '<button type="button" class="ghost" data-act="new-event-for">Create an event for them</button>' : "") + '</div><p class="msg" id="fmsg"></p>' +
+    (o.id ? '<div class="danger-zone"><p class="hint">' + (o.added_by === "claude" ? "Added by Claude" : "Added by you") + (o.created_at ? " on " + new Date(o.created_at).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : "") + '</p>' + delBtn("org") + '</div>' : "") + '</div>';
 }
 
 function eventList(){
@@ -212,7 +248,8 @@ function eventForm(e, p){
     '<h3>Form status</h3>' +
     '<div class="two"><div><label for="e-status">Status</label><select id="e-status">' + [["draft","Draft (not visible)"],["open","Open (taking answers)"],["closed","Closed"]].map(function(s){ return '<option value="' + s[0] + '"' + (e.status === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") + '</select></div>' +
     '<div><label for="e-close">Stops taking answers at</label><input id="e-close" type="datetime-local" value="' + esc(localInput(e.closes_at)) + '"><p class="hint">Leave blank to keep it open until you close it.</p></div></div>' +
-    '<div class="actions"><button type="button" class="btn" data-act="save-event">Save</button>' + (e.id ? '<button type="button" class="ghost" data-act="copy-event">Copy for a repeat</button>' : "") + '</div><p class="msg" id="fmsg"></p></div>';
+    '<div class="actions"><button type="button" class="btn" data-act="save-event">Save</button>' + (e.id ? '<button type="button" class="ghost" data-act="copy-event">Copy for a repeat</button>' : "") + '</div><p class="msg" id="fmsg"></p>' +
+    (e.id ? '<div class="danger-zone">' + delBtn("event") + '</div>' : "") + '</div>';
 }
 
 function drawQR(){
@@ -229,13 +266,18 @@ function fillTemplate(type){
   }).join("");
 }
 
+function delBtn(kind){
+  return S.confirm === kind ? '<div class="actions"><span class="hint">This can\'t be undone.</span><button type="button" class="ghost danger" data-act="delete-' + kind + '">Yes, delete</button><button type="button" class="link" data-act="cancel-delete">Keep it</button></div>'
+    : '<button type="button" class="link danger" data-act="confirm-delete" data-kind="' + kind + '">' + (kind === "org" ? "Delete organizer" : "Delete event") + '</button>';
+}
 function fmsg(t){ var m = $("fmsg"); if (m) m.textContent = t; }
 
 async function saveOrg(){
   var o = S.editing.row || {};
   var row = {name:$("o-name").value.trim(), stage:$("o-stage").value, kind:$("o-kind").value || null, contact:$("o-contact").value.trim() || null,
-    sponsor:$("o-sponsor").value.trim() || null, brand_color:(!o.brand_color && $("o-color").value.toLowerCase() === "#5c3d2e") ? null : $("o-color").value, source_url:$("o-source").value.trim() || null, notes:$("o-notes").value.trim() || null};
+    sponsor:$("o-sponsor").value.trim() || null, contact_email:$("o-email").value.trim() || null, instagram:$("o-ig").value.trim() || null, website:$("o-web").value.trim() || null, next_event_name:$("o-next").value.trim() || null, next_event_date:$("o-nextdate").value || null, brand_color:(!o.brand_color && $("o-color").value.toLowerCase() === "#5c3d2e") ? null : $("o-color").value, source_url:$("o-source").value.trim() || null, notes:$("o-notes").value.trim() || null};
   if (!row.name) return fmsg("Add a name.");
+  if (row.contact_email && !$("o-email").checkValidity()) return fmsg("Check the email address.");
   fmsg("Saving...");
   var r = o.id ? await sb.from("lab_organizers").update(row).eq("id", o.id) : await sb.from("lab_organizers").insert(row);
   if (r.error) return fmsg("Couldn't save: " + r.error.message);
@@ -297,15 +339,24 @@ document.addEventListener("click", async function(ev){
   if (b.id === "signout") { await sb.auth.signOut(); return; }
   var tab = b.getAttribute("data-tab"); if (tab) { S.tab = tab; S.msg = ""; render(); return; }
   var st = b.getAttribute("data-stage"); if (st) { S.stage = st; render(); return; }
-  var oid = b.getAttribute("data-org"); if (oid) { S.msg = ""; openOrg(oid); return; }
-  var eid = b.getAttribute("data-event"); if (eid) { S.msg = ""; openEvent(eid); return; }
+  var oid = b.getAttribute("data-org"); if (oid) { S.msg = ""; S.confirm = null; openOrg(oid); return; }
+  var eid = b.getAttribute("data-event"); if (eid) { S.msg = ""; S.confirm = null; openEvent(eid); return; }
   var act = b.getAttribute("data-act");
   if (act === "signin") {
     b.disabled = true;
     var r = await sb.auth.signInWithPassword({email:$("em").value.trim(), password:$("pw").value});
     if (r.error) signInView("Sign-in failed. Check your email and password.");
   }
-  else if (act === "cancel") { S.editing = null; render(); }
+  else if (act === "cancel") { S.editing = null; S.confirm = null; render(); }
+  else if (act === "confirm-delete") { S.confirm = b.getAttribute("data-kind"); render(); }
+  else if (act === "cancel-delete") { S.confirm = null; render(); }
+  else if (act === "delete-org" || act === "delete-event") {
+    var isOrg = act === "delete-org", id = S.editing.row.id;
+    var r = await sb.from(isOrg ? "lab_organizers" : "lab_events").delete().eq("id", id).select("id");
+    S.confirm = null;
+    if (r.error || !(r.data || []).length) { render(); fmsg(r.error && r.error.code === "23503" ? (isOrg ? "This organizer has events. Delete or reassign their events first." : "This event already has guest answers, so it can't be deleted. Close it instead.") : "Couldn't delete" + (r.error ? ": " + r.error.message : ".")); return; }
+    S.editing = null; S.msg = isOrg ? "Organizer deleted." : "Event deleted."; await loadAll(); render();
+  }
   else if (act === "new-org") { S.editing = {kind:"org", row:null}; render(); }
   else if (act === "save-org") saveOrg();
   else if (act === "new-event") { S.editing = {kind:"event", row:null, priv:null}; render(); fillTemplate("dinner"); }
@@ -324,9 +375,11 @@ document.addEventListener("click", async function(ev){
   }
 });
 document.addEventListener("change", function(ev){
+  if (ev.target.id === "sort") { S.sort = ev.target.value; render(); return; }
   if (ev.target.id === "e-type" && S.editing && !S.editing.row) fillTemplate(ev.target.value);
 });
 document.addEventListener("input", function(ev){
+  if (ev.target.id === "q") { S.q = ev.target.value; var pos = ev.target.selectionStart; render(); var q = $("q"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
   if (ev.target.id === "e-name") { var s = $("e-slug"); if (s && s.getAttribute("data-auto")) s.value = slugify(ev.target.value); }
   if (ev.target.id === "e-slug") ev.target.removeAttribute("data-auto");
 });

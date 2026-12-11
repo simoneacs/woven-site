@@ -90,6 +90,7 @@ var SCALE = ["Definitely","Probably","Not sure","Probably not","Definitely not"]
 var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 var slug = (new URLSearchParams(location.search).get("e") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+var ipad = /^(1|true|yes)$/i.test(new URLSearchParams(location.search).get("ipad") || "");
 var event = null, sent = false;
 var screens = [], cur = 0, answers = {}, others = {}, texts = {};
 
@@ -173,7 +174,7 @@ function render(dir){
       '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><button type="button" class="skip" data-act="skip">Skip</button></div><p class="msg" role="status"></p>';
   } else if (sc.type === "email") {
     h = '<p class="kicker">Last one <span>Optional</span></p><label class="q" for="em">Curious about Woven membership?</label><p class="hint">Leave your email and we\'ll tell you about it. It\'s stored separately from your answers and isn\'t shared with the host.</p>' +
-      '<input id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" value="' + esc(texts.email || "") + '">' +
+      '<input id="em" type="email" inputmode="email" autocomplete="' + (ipad ? 'off' : 'email') + '" autocapitalize="off" maxlength="254" placeholder="name@example.com" value="' + esc(texts.email || "") + '">' +
       '<div class="actions"><button type="button" class="ok" data-act="submit">Share my feedback</button></div><p class="fine">Please leave names out of your answers.</p><p class="msg" role="status"></p>';
   }
   var main = $("main");
@@ -205,7 +206,7 @@ function go(i, dir){ if (i < 0 || i >= screens.length) return; cur = i; render(d
 // Progress is kept on this phone, so a guest who leaves halfway can pick up where they stopped.
 var resumeAt = 0;
 function pkey(){ return "lab-progress-" + slug; }
-function persist(){ if (!sent && event && cur > 0) store.set(pkey(), {id:event.id, cur:cur, answers:answers, others:others, texts:texts, at:Date.now()}); }
+function persist(){ if (ipad) return; if (!sent && event && cur > 0) store.set(pkey(), {id:event.id, cur:cur, answers:answers, others:others, texts:texts, at:Date.now()}); }
 function clearProgress(){ try { localStorage.removeItem(pkey()); } catch(e){} }
 function answeredCount(){ return screens.filter(function(s){ return s.type === "choice" && ((answers[s.q.key] || []).length || others[s.q.key]); }).length; }
 function next(){ saveText(); if (!valid()) return; go(cur + 1, 1); }
@@ -242,6 +243,7 @@ $("main").addEventListener("click", function(e){
   else if (act === "resume") go(resumeAt, 1);
   else if (act === "restart") { answers = {}; others = {}; texts = {}; clearProgress(); go(0, 1); }
   else if (act === "submit") submit();
+  else if (act === "nextguest") freshStart();
 });
 $("main").addEventListener("input", function(e){
   if (e.target.classList.contains("write")) others[screens[cur].q.key] = e.target.value;
@@ -313,7 +315,23 @@ async function submit(){
   doneShown = true; clearProgress();
   $("barFill").style.width = "100%"; $("count").textContent = ""; $("nav").hidden = true;
   $("main").innerHTML = '<div class="screen"><p class="kicker">Thank you</p><h1>Your voice shapes what comes next.</h1><p class="lede" id="doneText">' +
-    (ok ? "Your answers were sent. Thank you for showing up and for being honest." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.") + '</p></div>';
+    (ok ? "Your answers were sent. Thank you for showing up and for being honest." : ipad ? "Your answers are saved on this iPad and will send on their own once it's back online." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.") + '</p>' +
+    (ipad ? '<div class="actions"><button type="button" class="ok" data-act="nextguest">Pass to the next guest</button></div>' : '') + '</div>';
+}
+
+// iPad mode: one device, many guests. Each guest starts clean, and an idle form clears itself.
+function freshStart(){
+  answers = {}; others = {}; texts = {}; sent = false; doneShown = false;
+  $("nav").hidden = false; go(0, 1);
+}
+var lastTouch = Date.now();
+if (ipad) {
+  ["pointerdown", "keydown", "input"].forEach(function(t){ document.addEventListener(t, function(){ lastTouch = Date.now(); }, true); });
+  setInterval(function(){
+    if (!event) return;
+    var idle = Date.now() - lastTouch;
+    if ((doneShown && idle > 30000) || (!doneShown && cur > 0 && idle > 180000)) { lastTouch = Date.now(); freshStart(); }
+  }, 5000);
 }
 
 function closed(text){
@@ -336,7 +354,7 @@ async function start(){
   document.title = "Share your feedback | " + event.name;
   screens = buildScreens();
   var saved = store.get(pkey());
-  if (saved && saved.id === event.id && saved.cur > 0 && Date.now() - saved.at < 6 * 3600 * 1000) {
+  if (!ipad && saved && saved.id === event.id && saved.cur > 0 && Date.now() - saved.at < 6 * 3600 * 1000) {
     answers = saved.answers || {}; others = saved.others || {}; texts = saved.texts || {};
     resumeAt = Math.min(saved.cur, screens.length - 1);
     $("main").innerHTML = '<div class="screen"><p class="kicker">Welcome back</p><h1>Pick up where you left off?</h1><p class="lede">You answered ' + answeredCount() + ' of 10 questions.</p>' +

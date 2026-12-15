@@ -14,7 +14,7 @@
 <meta property="og:description" content="Don't leave your best insight on the table. The Lab by Woven brings your guests' feedback into focus.">
 <meta property="og:url" content="https://wovenvillage.com/thelab/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: app bar, then a dashboard grid (KPI row, charts, insights, actions); guest survey sits in a narrow column. Single light look. */
 :root{--bg:#F7F5F2;--card:#fff;--ink:#241A15;--mid:#6B5D55;--line:#E8E1DA;--soft:#F1EDE8;--mahogany:#5C3D2E;--moss:#2D5A4F;--pale:#E1F5EE;--brand:#1F4B63;--tint:#EAF1F5;color-scheme:light}
@@ -291,8 +291,6 @@ footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:
 }
 
 /* ===== Pass 2: collapses, marker word, closing band, timeline ===== */
-/* marker accent word, as on the home page */
-#over .hero h1 .u{font-family:'Permanent Marker',cursive;font-weight:400;text-transform:uppercase;color:#BC4B26;font-size:1.12em;line-height:.9;display:inline-block;transform:rotate(-2deg);letter-spacing:0}
 /* show more / show fewer (buttons only appear on phones) */
 .more-btn{display:none;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:10px 18px;border:1.5px solid var(--mahogany);border-radius:999px;background:transparent;color:var(--mahogany);font:600 12px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 .more-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
@@ -403,12 +401,19 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 .founder-photo{max-width:240px;margin:0 0 16px}
 /* What sets us apart: closing callout */
 #o-diff+.card .apart-callout{margin:22px 0 4px;padding:4px 0 4px 18px;border-left:3px solid var(--sienna);font-size:clamp(16px,1.8vw,18px);line-height:1.5;font-weight:600;color:var(--mahogany);max-width:68ch}
+/* header: W mark + "The Lab", "by Woven" at the end of the line */
+.topmini a.brand{display:flex;align-items:center;gap:10px;min-height:44px;line-height:1;text-decoration:none}
+.topmini .wmlogo.wmark{height:30px;width:auto}
+.topmini .labname{font-family:'Anton',sans-serif;font-size:26px;letter-spacing:.06em;text-transform:uppercase;color:var(--mahogany);line-height:1;padding-top:2px}
+@media(max-width:720px){.topmini .wmlogo.wmark{height:26px}.topmini .labname{font-size:22px}}
+/* headline accent: same font, highlighter band, as on the home page numbers */
+#over .hero h1 .u{font-family:inherit;font-size:1em;line-height:inherit;transform:none;display:inline;color:var(--mahogany);text-transform:inherit;letter-spacing:inherit;background:linear-gradient(transparent 58%,rgba(200,149,106,.55) 58%,rgba(200,149,106,.55) 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <div class="topmini"><a href="/" aria-label="Woven home"><img class="wmlogo" src="/woven-lockup.png" alt="Woven" height="38"></a><span class="rule"></span><span class="est">The Lab by Woven</span></div>
+  <div class="topmini"><a href="/" class="brand" aria-label="The Lab by Woven, Woven home"><img class="wmlogo wmark" src="/thelab/woven-w.png" alt="" width="289" height="237"><span class="labname">The Lab</span></a><span class="rule"></span><span class="est">by Woven</span></div>
   <div class="bar"><div class="seg" role="group" aria-label="View"><button id="vOver" aria-pressed="true">Overview</button><button id="vHost" aria-pressed="false">Sample report</button><button id="vGuest" aria-pressed="false">Sample guest form</button><button id="vSetup" aria-pressed="false" hidden>Setup</button></div><div class="seg" id="events" role="group" aria-label="Sample example" hidden><button id="b0" aria-pressed="true">Dinner</button><button id="b1" aria-pressed="false">Party</button><button id="b2" aria-pressed="false">Panel</button><button id="b3" aria-pressed="false" hidden></button></div></div>
 </div></header>
 <main class="wrap">

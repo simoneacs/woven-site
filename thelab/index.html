@@ -418,6 +418,17 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 #over .hero .proof li{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 14px 7px 10px;font-size:13.5px;font-weight:600;color:var(--text)}
 #over .hero .proof li::before{content:"\2713";flex:none;width:20px;height:20px;border-radius:50%;background:var(--pale);color:var(--moss);font-size:11px;display:grid;place-items:center}
 @media(max-width:720px){#over .hero .proof{flex-direction:column;align-items:flex-start;gap:6px}#over .hero .proof li{border-radius:12px}}
+/* sample views: point out what sets The Lab apart */
+.diff{display:inline-block;font:600 10.5px/1 'Oswald',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--sienna,#C8956A);border-radius:999px;padding:4px 8px 3px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.diffnote{margin:2px 0 10px;font-size:13px;color:var(--mahogany);font-weight:500}
+.lens{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:#fff;border:1px dashed var(--sienna,#C8956A);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;color:var(--text,#3A2218)}
+.lens b{color:var(--mahogany)}
+.jump{background:none;border:0;padding:12px 0;margin:-12px 0;font:600 14px 'DM Sans',system-ui,sans-serif;color:var(--mahogany);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.why-form{background:#fff;border:1px dashed var(--sienna,#C8956A);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+.why-form h2{font:400 20px/1.15 'Anton',sans-serif;text-transform:uppercase;letter-spacing:.3px;color:var(--mahogany);margin:6px 0 10px}
+.why-form ul{margin:0;padding:0;list-style:none}.why-form li{position:relative;padding:0 0 8px 26px;font-size:14px}
+.why-form li::before{content:"\2713";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--pale,#E1F5EE);color:var(--moss,#2D5A4F);font-size:10px;display:grid;place-items:center}
+.feeds{margin:-2px 0 8px;font-size:12px;color:#8A5A36;font-weight:600}.feeds::before{content:"\2192  ";}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -500,24 +511,25 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
  </section>
  <section id="report" hidden>
     <div class="top"><div><span class="tag" id="rtag">Sample data</span><h1 class="host"></h1><p class="mid" id="meta"></p></div><p class="mid small" id="rnote">Made-up example for demonstration</p></div>
+    <div class="lens"><span><b>What to look for:</b> parts marked <span class="diff">The Lab difference</span> are what a free form doesn't give you.</span><button type="button" class="jump" data-goto="guest">See the guest form behind this report &rarr;</button></div>
     <div class="grid">
-      <div class="card s12 line"><h2>The bottom line</h2><p id="bottom"></p><p class="mid small" id="goal"></p></div>
+      <div class="card s12 line"><h2>The bottom line</h2><p class="diffnote"><span class="diff">The Lab difference</span> Measured against the goal the host named before the event.</p><p id="bottom"></p><p class="mid small" id="goal"></p></div>
       <div id="kpis" style="display:contents"></div>
-      <h2 class="s12 sec" id="nexth">What to do next</h2>
+      <h2 class="s12 sec" id="nexth">What to do next</h2><p class="diffnote s12"><span class="diff">The Lab difference</span> Each step comes with the number to beat next time.</p>
       <div class="s12 plan" id="plan"></div>
       <h2 class="s12 sec">Your spend</h2>
-      <div class="card s12"><h2>Where your money landed</h2><p class="mid small" id="costnote">Costs come from the host beforehand. These are made up.</p><div id="spend"></div><p class="mid small">Resonated: half or more called it a moment and under 10% could do without it. Reconsider: a quarter or more could do without it and under 35% called it a moment. Everything else: mixed. A signal to discuss, not a verdict.</p></div>
+      <div class="card s12"><h2>Where your money landed</h2><p class="diffnote"><span class="diff">The Lab difference</span> Weighs what each part cost against what guests remembered.</p><p class="mid small" id="costnote">Costs come from the host beforehand. These are made up.</p><div id="spend"></div><p class="mid small">Resonated: half or more called it a moment and under 10% could do without it. Reconsider: a quarter or more could do without it and under 35% called it a moment. Everything else: mixed. A signal to discuss, not a verdict.</p></div>
       <h2 class="s12 sec">What guests told us</h2>
-      <div class="card s6"><h2>Hoped for vs. got</h2><p class="mid small">Guests who answered. Pale bar: came hoping for it. Solid bar: got it.</p><div id="gap"></div></div>
-      <div class="card s6"><h2>How people found you</h2><p class="mid small">Where to put promotion time and money</p><div id="heard"></div><p class="insight" id="heardnote"></p></div>
+      <div class="card s6"><h2>Hoped for vs. got</h2><p class="diffnote"><span class="diff">The Lab difference</span> Asks what guests came for and what they got, so you see the gap.</p><p class="mid small">Guests who answered. Pale bar: came hoping for it. Solid bar: got it.</p><div id="gap"></div></div>
+      <div class="card s6"><h2>How people found you</h2><p class="diffnote"><span class="diff">The Lab difference</span> Splits new guests from returning ones by where they heard about you.</p><p class="mid small">Where to put promotion time and money</p><div id="heard"></div><p class="insight" id="heardnote"></p></div>
       <div class="card s6"><h2>The moments people will talk about</h2><p class="mid small">Guests could pick more than one.</p><div id="moments"></div></div>
       <div class="card s6"><h2>What was missing or made it harder to enjoy</h2><p class="mid small">Guests could pick more than one.</p><div id="blocks"></div></div>
       <div class="card s6"><h2>How people left feeling</h2><p class="mid small">Guests could pick more than one.</p><div id="feels"></div></div>
       <div class="card s6"><h2>In their words, grouped</h2><p class="mid small">Comments and write-ins, shown once 3 are similar</p><div id="themes"></div></div>
       <h2 class="s12 sec">Beyond the numbers</h2>
       <div class="card s6 reason"><h2>What stood out</h2><p id="room"></p><p class="mid small">Our read of the answers, not a guest response</p><h2 class="gaptop">A resource for you</h2><p id="res"></p></div>
-      <div class="card s6 money"><h2>For your sponsors and funders</h2><p id="sponsor"></p><p class="mid small">Combined answers only. Share it as written, with the response count.</p></div>
-      <div class="card s12 reason"><h2>30-day follow-up</h2><p id="followup"></p></div>
+      <div class="card s6 money"><h2>For your sponsors and funders</h2><p class="diffnote"><span class="diff">The Lab difference</span> A line written for funders, from combined answers only.</p><p id="sponsor"></p><p class="mid small">Combined answers only. Share it as written, with the response count.</p></div>
+      <div class="card s12 reason"><h2>30-day follow-up</h2><p class="diffnote"><span class="diff">The Lab difference</span> We check back, and compare answers when you host it again.</p><p id="followup"></p></div>
     </div>
     <footer class="mid small">Results describe the guests who answered, not everyone who attended. Working with The Lab has no effect on Woven Certification.</footer>
   </section>
@@ -525,7 +537,13 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
     <div class="survey">
       <div class="band"><h1 class="host"></h1><p id="welcome"></p></div>
       <form id="form" novalidate>
-        <p class="mid small intro">10 quick questions, then an optional comment.</p>
+        <div class="why-form"><span class="diff">The Lab difference</span><h2>Not a stock survey</h2><ul>
+          <li><b>Built for this event.</b> The moments and answer choices come from the host's own plan, not a template.</li>
+          <li><b>Paired questions.</b> What guests came hoping for, then what they actually got, so the gap shows.</li>
+          <li><b>Quick on a phone.</b> One question at a time, about two minutes, and it keeps answers if the signal drops.</li>
+          <li><b>Private by design.</b> Guests never see costs, answers are combined, and emails are kept apart.</li>
+          </ul><button type="button" class="jump" data-goto="host">See the report these answers become &rarr;</button></div>
+        <p class="mid small intro">10 quick questions, about two minutes, then an optional comment. The notes marked &rarr; are for you, not guests.</p>
         <div id="qs"></div>
         <div id="extra"></div>
         <fieldset><label for="hostnote">What was missing, or what would you love to see from us? (optional)</label><textarea id="hostnote" rows="2"></textarea></fieldset>
@@ -673,6 +691,10 @@ function load(i){
  $("qs").innerHTML=Q.map(([sec,q,o,one,solo])=>{const btn=(t,x="")=>`<button type="button" aria-pressed="false"${x}>${t}</button>`;
   return `${sec?`<h3 class="part">${sec}</h3>`:""}<fieldset${one?" data-one":""}><legend>${q}</legend><p class="mid small hint">${one?"Choose one":"Choose all that apply"}</p><div class="opts">${o.map(t=>btn(t)).join("")}${solo?btn(solo," data-solo"):""}${one?"":btn("Something else",' class="other"')}</div>${one?"":`<input class="write" type="text" maxlength="120" placeholder="Write it in" aria-label="Write in your own answer: ${q}" hidden>`}</fieldset>`}).join("");
 }
+{const FEEDS=["New to you","How people found you","Hoped for vs. got","Hoped for vs. got","Where your money landed","Where your money landed","What to do next","How people left feeling","Want more from you, and your sponsor line","Would invite someone"];
+ const tag=()=>$("qs").querySelectorAll("fieldset").forEach((f,i)=>{if(!f.querySelector(".feeds")&&FEEDS[i])f.querySelector(".hint").insertAdjacentHTML("afterend",`<p class="feeds">In the report: ${FEEDS[i]}</p>`)});
+ tag();new MutationObserver(tag).observe($("qs"),{childList:true});}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){view(g.dataset.goto);scrollTo(0,0);}});
 $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  const f=b.closest("fieldset"),one=f.hasAttribute("data-one"),on=one||b.getAttribute("aria-pressed")!=="true";
  b.setAttribute("aria-pressed",on);

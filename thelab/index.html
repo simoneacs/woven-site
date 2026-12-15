@@ -14,7 +14,7 @@
 <meta property="og:description" content="Don't leave your best insight on the table. The Lab by Woven brings your guests' feedback into focus.">
 <meta property="og:url" content="https://wovenvillage.com/thelab/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Permanent+Marker&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout: app bar, then a dashboard grid (KPI row, charts, insights, actions); guest survey sits in a narrow column. Single light look. */
 :root{--bg:#F7F5F2;--card:#fff;--ink:#241A15;--mid:#6B5D55;--line:#E8E1DA;--soft:#F1EDE8;--mahogany:#5C3D2E;--moss:#2D5A4F;--pale:#E1F5EE;--brand:#1F4B63;--tint:#EAF1F5;color-scheme:light}
@@ -289,6 +289,37 @@ footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:
  .founder-photo{order:-1;max-width:220px}
  .mfoot .fwm{font-size:24px;letter-spacing:4px}
 }
+
+/* ===== Pass 2: collapses, marker word, closing band, timeline ===== */
+/* marker accent word, as on the home page */
+#over .hero h1 .u{font-family:'Permanent Marker',cursive;font-weight:400;text-transform:uppercase;color:#BC4B26;font-size:1.12em;line-height:.9;display:inline-block;transform:rotate(-2deg);letter-spacing:0}
+/* show more / show fewer (buttons only appear on phones) */
+.more-btn{display:none;align-items:center;gap:8px;min-height:44px;margin-top:14px;padding:10px 18px;border:1.5px solid var(--mahogany);border-radius:999px;background:transparent;color:var(--mahogany);font:600 12px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.more-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.more-btn[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.founder .read-more{margin:2px 0 10px}
+@media(max-width:720px){
+ .more-btn{display:inline-flex}
+ .is-collapsed .extra{display:none}
+}
+/* How it works: a connected timeline */
+#over .stepcard{background:transparent;border:0;border-radius:0;padding:0 18px 0 0;position:relative}
+#over .stepcard .step{position:relative;z-index:1;width:40px;height:40px;font-size:16px;box-shadow:0 0 0 6px var(--bg)}
+#over .stepcard h2{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--mahogany);margin-bottom:4px}
+#over .stepcard:has(+ .stepcard)::after{content:"";position:absolute;top:19px;left:46px;right:-10px;height:2px;background:linear-gradient(90deg,var(--sienna),var(--linen))}
+@media(max-width:720px){
+ #over .stepcard{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:0 0 6px}
+ #over .stepcard .step{grid-row:1/3;margin:0}
+ #over .stepcard:has(+ .stepcard)::after{top:46px;bottom:-16px;left:19px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--sienna),var(--linen))}
+}
+/* Get started: a bold closing band */
+#over .card.cta{background:linear-gradient(135deg,#5C3D2E 0%,#4A3024 60%,#3A2218 100%);border:0;color:var(--cream);padding:clamp(28px,5vw,52px);border-radius:18px;text-align:center}
+#over .card.cta h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;font-size:clamp(28px,4.4vw,44px);line-height:1.05;color:var(--cream)}
+#over .card.cta p{font-size:clamp(16px,2vw,19px);color:var(--cream);max-width:34ch;margin:14px auto 0}
+#over .cta a{color:var(--linen);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+#over .card.cta button{background:var(--cream);color:var(--mahogany);margin-top:22px;padding:12px 26px;border-radius:999px;font:600 13px 'Oswald',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+#over .card.cta button:hover{background:#fff}
+#over .card.cta :focus-visible{outline-color:var(--linen)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -300,7 +331,7 @@ footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:
 <main class="wrap">
   <section id="over">
 <nav id="menu" aria-label="Overview sections"><button type="button" data-to="o-works">How it works</button><button type="button" data-to="o-savings">Save money</button><button type="button" data-to="o-get">What you get</button><button type="button" data-to="o-diff">What sets us apart</button><button type="button" data-to="o-why">Why Woven</button><button type="button" data-to="o-fit">Is it a fit?</button><button type="button" data-to="o-start">Get started</button></nav>
-<div class="hero"><h1>Don't leave your best insight on the table.</h1><p>The Lab by Woven brings your guests' feedback into focus.</p><p>We design a short feedback form around your event's goal, you share the link with your guests, and we turn their answers into a report with clear next steps.</p>
+<div class="hero"><h1>Don't leave your best <span class="u">insight</span> on the table.</h1><p>The Lab by Woven brings your guests' feedback into focus.</p><p>We design a short feedback form around your event's goal, you share the link with your guests, and we turn their answers into a report with clear next steps.</p>
 <ol class="pillars"><li><b>Understand</b> what resonated</li><li><b>Uncover</b> what was missing</li><li><b>Build</b> what's next</li></ol></div>
 <div class="grid">
 <div class="card s4 why"><span>What you invest</span><h3>Bringing people together in real life</h3><p class="keep">You already do the hard work, with your money, time, and name. Let us help you understand the impact and show it.</p></div>
@@ -308,10 +339,10 @@ footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:
 <div class="card s4 why"><span>What changes</span><h3>Your next decision rests on evidence</h3><p>You'll know what your guests loved, what fell flat, and what they're hoping for to inform your next event, platform, idea, or pitch.</p></div>
 <div class="s12 who"><p><b>For events and experiences of any kind</b></p><ul><li>One-time launches</li><li>Pop-ups</li><li>Workshops</li><li>Panels</li><li>Parties</li><li>Dinners</li><li>Markets</li><li>Ongoing series</li></ul><p class="oneoff">One-time or recurring, you leave with next steps. Even if you never host this exact event again, you'll know what your people responded to.</p></div>
 <h2 class="s12 sec" id="o-works">How it works</h2>
-<div class="card s3"><div class="step">1</div><h2>Before</h2><p>Tell us your goal, what you're building toward, and roughly what each part costs.</p></div>
-<div class="card s3"><div class="step">2</div><h2>Guest form</h2><p>We build a short form in your brand's look. You share the link with guests, the same day or after.</p></div>
-<div class="card s3"><div class="step">3</div><h2>After</h2><p>You receive a detailed report with actionable insights and recommendations, based on combined, anonymous findings.</p></div>
-<div class="card s3"><div class="step">4</div><h2>Follow-up</h2><p>We check in 30 days later on how you're putting it to use.</p></div>
+<div class="card s3 stepcard"><div class="step">1</div><h2>Before</h2><p>Tell us your goal, what you're building toward, and roughly what each part costs.</p></div>
+<div class="card s3 stepcard"><div class="step">2</div><h2>Guest form</h2><p>We build a short form in your brand's look. You share the link with guests, the same day or after.</p></div>
+<div class="card s3 stepcard"><div class="step">3</div><h2>After</h2><p>You receive a detailed report with actionable insights and recommendations, based on combined, anonymous findings.</p></div>
+<div class="card s3 stepcard"><div class="step">4</div><h2>Follow-up</h2><p>We check in 30 days later on how you're putting it to use.</p></div>
 <p class="s12 mid small"><b>Our suggestion:</b> share the form while the event is fresh, the same day or the next, and send one reminder.</p>
 <h2 class="s12 sec" id="o-savings">How you save money</h2>
 <div class="card s6 money"><h2>Spend on what resonates</h2><p>See which parts of the experience people valued before you budget for them again, here or elsewhere.</p></div>
@@ -319,16 +350,16 @@ footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:
 <div class="card s6 money"><h2>Invest in what was missing</h2><p>Direct new money toward what guests told you they needed.</p></div>
 <div class="card s6 money"><h2>Bring evidence to sponsors and funders</h2><p>Show how guests experienced your work when you ask for support.</p></div>
 <h2 class="s12 sec" id="o-get">What you get</h2>
-<div class="card s12"><div class="roi head"><span>What you learn</span><span>The decision it informs</span></div><div class="roi"><b>What each part cost next to how guests valued it</b><span>What to carry forward or reconsider</span></div><div class="roi"><b>What people hoped for next to what they got</b><span>Whether your promotion and your experience match</span></div><div class="roi"><b>How new and returning guests found you</b><span>Where to spend promotion time and money</span></div><div class="roi"><b>What was missing or made it harder to enjoy</b><span>What to address first</span></div><div class="roi"><b>Who wants more from you</b><span>Whether there is an audience for what you build next</span></div><div class="roi"><b>Who would invite someone</b><span>How much your guests could grow your audience</span></div><div class="roi"><b>Feedback for your collaborators</b><span>What guests said about your speakers, vendors, DJs, chefs, and other partners, shaped so you can share it with each of them</span></div><div class="roi"><b>Comments and themes, read together</b><span>Why people answered the way they did</span></div></div>
+<div class="card s12" data-show="4" data-more="See all 8" data-less="Show fewer"><div class="roi head"><span>What you learn</span><span>The decision it informs</span></div><div class="roi"><b>What each part cost next to how guests valued it</b><span>What to carry forward or reconsider</span></div><div class="roi"><b>What people hoped for next to what they got</b><span>Whether your promotion and your experience match</span></div><div class="roi"><b>How new and returning guests found you</b><span>Where to spend promotion time and money</span></div><div class="roi"><b>What was missing or made it harder to enjoy</b><span>What to address first</span></div><div class="roi"><b>Who wants more from you</b><span>Whether there is an audience for what you build next</span></div><div class="roi"><b>Who would invite someone</b><span>How much your guests could grow your audience</span></div><div class="roi"><b>Feedback for your collaborators</b><span>What guests said about your speakers, vendors, DJs, chefs, and other partners, shaped so you can share it with each of them</span></div><div class="roi"><b>Comments and themes, read together</b><span>Why people answered the way they did</span></div></div>
 <h2 class="s12 sec" id="o-diff">What sets us apart</h2>
-<div class="card s12"><p>Free tools already do a lot. Google Forms and Tally are free and show charts as answers come in, and platforms like Luma email your guests a feedback request when the event ends. We don't compete on collecting answers. We start where those tools stop.</p><div class="roi head"><span>A free form</span><span>The Lab by Woven</span></div><div class="roi"><span>A template, or whatever you think to ask</span><b>Questions built around your goal, with one answer that shows whether it happened</b></div><div class="roi"><span>Charts and counts of each answer. Grouping comments into themes is often a paid feature.</span><b>Each part of your event next to what it cost and how guests valued it, with the comments read together</b></div><div class="roi"><span>Results you read and decide on yourself</span><b>A report with next steps, why each one matters, and how you'll know it worked</b></div><div class="roi"><span>Broad benchmarks from other surveys, some for a fee</span><b>Planned: as more organizers join, how your event compares with similar events across New York (combined, anonymous)</b></div><div class="roi"><span>You build the summary for sponsors</span><b>A sponsor-ready summary, and feedback you can share with each collaborator</b></div><div class="roi"><span>Nothing after the results arrive</span><b>A 30-day check-in on what you've put to use</b></div><p class="mid small">If all you need is a simple thank-you survey, a free form works. The Lab is for when you're deciding what to build, fund, or change next.</p><p class="mid small">Based on a December 2026 look at Google Forms, Tally, Typeform, SurveyMonkey, Luma, Eventbrite and Posh. Features and plans change.</p></div>
+<div class="card s12" data-show="3" data-more="See the full comparison" data-less="Show less of the comparison"><p>Free tools already do a lot. Google Forms and Tally are free and show charts as answers come in, and platforms like Luma email your guests a feedback request when the event ends. We don't compete on collecting answers. We start where those tools stop.</p><div class="roi head"><span>A free form</span><span>The Lab by Woven</span></div><div class="roi"><span>A template, or whatever you think to ask</span><b>Questions built around your goal, with one answer that shows whether it happened</b></div><div class="roi"><span>Charts and counts of each answer. Grouping comments into themes is often a paid feature.</span><b>Each part of your event next to what it cost and how guests valued it, with the comments read together</b></div><div class="roi"><span>Results you read and decide on yourself</span><b>A report with next steps, why each one matters, and how you'll know it worked</b></div><div class="roi"><span>Broad benchmarks from other surveys, some for a fee</span><b>Planned: as more organizers join, how your event compares with similar events across New York (combined, anonymous)</b></div><div class="roi"><span>You build the summary for sponsors</span><b>A sponsor-ready summary, and feedback you can share with each collaborator</b></div><div class="roi"><span>Nothing after the results arrive</span><b>A 30-day check-in on what you've put to use</b></div><p class="mid small">If all you need is a simple thank-you survey, a free form works. The Lab is for when you're deciding what to build, fund, or change next.</p><p class="mid small">Based on a December 2026 look at Google Forms, Tally, Typeform, SurveyMonkey, Luma, Eventbrite and Posh. Features and plans change.</p></div>
 <h2 class="s12 sec" id="o-why">Why Woven</h2>
 <div class="card s6 reason"><h2>Community is our starting point</h2><p>Woven is a village: a trust-based ecosystem where New Yorkers, businesses, organizations, and allies choose each other first, to spend with, refer amongst, and build with.</p></div>
 <div class="card s6 reason"><h2>Feedback built around your goal</h2><p>We start with what you're trying to achieve, write the questions around it, and turn the answers into next steps you can act on. Prefer a link after the event? Done. Want us in the room too? Add it on.</p></div>
 <div class="card s6 reason"><h2>Feedback is part of how we work</h2><p>Woven uses intentional feedback mechanisms, so what people share can inform what happens next.</p></div>
 <div class="card s6 reason"><h2>We don't stop at results</h2><p>You get an action plan, a helpful resource, and a 30-day follow-up, shaped around your goals and brand.</p></div>
 <div class="card s12 reason"><h2>Every event helps the next one</h2><p>Over time, The Lab is growing into a trusted picture of how gatherings across New York land with the people in the room. As more organizers join, you'll be able to see how your experience compares with others like it across the city, so you can name your strengths with confidence and learn from the community around you. Your own results stay yours, and comparisons only ever use combined, anonymous findings.</p></div>
-<div class="card s12 founder"><div class="founder-text"><span>Meet your partner</span>
+<div class="card s12 founder" data-founder><div class="founder-text"><span>Meet your partner</span>
 <p>I'm Simone, a West Indian educator, curator, and community builder. As a daughter of Jamaican restaurant and food-truck owners, I grew up learning what it means to build from scratch and to serve your community through culture.</p>
 <p>I'm invested in transforming how people experience Black and Brown brands, and I'm on a mission to change the narrative about what it means to invest in them. We can love supporting Black and Brown brands and hold a high standard at the same time.</p>
 <p><strong>The Lab brings that level of love and accountability to the experiences you create.</strong></p>
@@ -671,6 +702,41 @@ function mark(){let on=null;links.forEach(b=>{if($(b.dataset.to).getBoundingClie
  if(Date.now()<hold)on=tapped;
  links.forEach(b=>b.setAttribute("aria-current",b===on));if(on)menu.scrollTo({left:on.offsetLeft-menu.clientWidth/2+on.offsetWidth/2})}
 addEventListener("scroll",mark,{passive:true});mark();
+</script>
+
+<script>
+/* Phone collapses: keep the first rows of long sections, with a button for the rest. */
+(function(){
+ function setup(box, extras, btn, more, less, fadeEl){
+  extras.forEach(function(e){ e.classList.add("extra"); });
+  box.classList.add("is-collapsed");
+  btn.type = "button"; btn.className = "more-btn"; btn.textContent = more;
+  btn.setAttribute("aria-expanded", "false");
+  btn.onclick = function(){
+   var open = box.classList.toggle("is-collapsed") === false;
+   btn.setAttribute("aria-expanded", open); btn.textContent = open ? less : more;
+   if (!open) box.scrollIntoView({block:"nearest"});
+  };
+ }
+ document.querySelectorAll("[data-show]").forEach(function(box){
+  var rows = [].slice.call(box.querySelectorAll(".roi:not(.head)")), n = +box.getAttribute("data-show");
+  if (rows.length <= n) return;
+  var btn = document.createElement("button");
+  rows[rows.length - 1].after(btn);
+  setup(box, rows.slice(n), btn, box.getAttribute("data-more"), box.getAttribute("data-less"), rows[n - 1]);
+  });
+ var f = document.querySelector("[data-founder]");
+ if (f) {
+  var ps = f.querySelectorAll(".founder-text > p");
+  if (ps.length >= 3) {
+   var btn = document.createElement("button");
+   btn.classList.add("read-more");
+   ps[0].after(btn);
+   setup(f, [ps[1]], btn, "Read more", "Read less", null);
+   btn.className = "more-btn read-more";
+  }
+ }
+})();
 </script>
 </body>
 </html>

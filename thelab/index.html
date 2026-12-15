@@ -258,7 +258,10 @@ main.wrap{padding-block:14px 48px}
 .founder:has(.founder-photo img){display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,260px);gap:24px;align-items:start}
 .founder-photo img{width:100%;height:auto;border-radius:12px;display:block}
 .event-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.event-photos img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
+.event-photos img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center 40%;border-radius:14px;display:block}
+@media(max-width:720px){.event-photos img{aspect-ratio:16/10}}
+#over .top-photo{margin:12px 0 0}
+#over .top-photo img{aspect-ratio:auto;height:clamp(150px,20vw,240px);object-position:center 38%}
 /* menu: sideways scroll with no visible bar */
 #menu{background:#fff;border-color:var(--border);-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
 #menu::-webkit-scrollbar{display:none}
@@ -395,7 +398,9 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 .founder .fquote strong{display:block;font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.3px;font-size:clamp(22px,2.3vw,27px);line-height:1.12;color:var(--mahogany);margin:8px 0 4px}
 #over .founder p{font-size:14.5px}
 .founder .more-btn{display:flex;width:max-content}
-.founder-text>b{display:block;margin-top:14px;color:var(--mahogany)}
+.founder .sig{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.founder .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)}
+.founder .sig b{color:var(--mahogany);font-size:15px;line-height:1.3}.founder .sig small{display:block;font-weight:500;font-size:13px;color:var(--mid)}
 .founder.is-collapsed .extra{display:none}
 .founder:has(.founder-photo img){display:block}
 .founder-photo{max-width:240px;margin:0 0 16px}
@@ -431,6 +436,7 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <div class="card s4 why"><span>What gets missed</span><h3>Your guests' insight</h3><p>In many community spaces, guest feedback is never collected, or it's collected but never turned into insight you can use.</p></div>
 <div class="card s4 why"><span>What changes</span><h3>Your next decision rests on evidence</h3><p>You'll know what your guests loved, what fell flat, and what they're hoping for to inform your next event, platform, idea, or pitch.</p></div>
 <div class="s12 who"><p><b>For events and experiences of any kind</b></p><ul><li>One-time launches</li><li>Pop-ups</li><li>Workshops</li><li>Panels</li><li>Parties</li><li>Dinners</li><li>Markets</li><li>Ongoing series</li></ul><p class="oneoff">One-time or recurring, you leave with next steps. Even if you never host this exact event again, you'll know what your people responded to.</p></div>
+<!-- Event photos: put <img> tags inside this div. It stays hidden while empty. --><div class="s12 photo-slot event-photos top-photo"><img src="/community-toast.jpg" alt="Guests raising a toast at a Woven gathering" width="1776" height="1184"></div>
 <h2 class="s12 sec" id="o-works">How it works</h2>
 <div class="card s3 stepcard"><div class="step">1</div><h2>Before</h2><p>Tell us your goal, what you're building toward, and roughly what each part costs.</p></div>
 <div class="card s3 stepcard"><div class="step">2</div><h2>Guest form</h2><p>We build a short form in your brand's look. You share the link with guests, the same day or after.</p></div>
@@ -454,12 +460,12 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <details class="why-item"><summary><h3>We don't stop at results</h3></summary><p>You get an action plan, a helpful resource, and a 30-day follow-up, shaped around your goals and brand.</p></details>
 <details class="why-item"><summary><h3>Every event helps the next one</h3></summary><p>Over time, The Lab is growing into a trusted picture of how gatherings across New York land with the people in the room. As more organizers join, you'll be able to see how your experience compares with others like it across the city, so you can name your strengths with confidence and learn from the community around you. Your own results stay yours, and comparisons only ever use combined, anonymous findings.</p></details>
 </div>
-<div class="card s5 founder" data-founder><!-- Founder photo: put <img src="/thelab/founder.jpg" alt="Simone A. Francis"> inside this figure. It stays hidden while empty. --><figure class="photo-slot founder-photo"></figure><div class="founder-text"><span>Meet your partner</span>
+<div class="card s5 founder" data-founder><div class="founder-text"><span>Meet your partner</span>
 <p class="fquote"><strong>The Lab brings that level of love and accountability to the experiences you create.</strong></p>
 <p>I'm Simone, a West Indian educator, curator, and community builder. As a daughter of Jamaican restaurant and food-truck owners, I grew up learning what it means to build from scratch and to serve your community through culture.</p>
 <p>I'm invested in transforming how people experience Black and Brown brands, and I'm on a mission to change the narrative about what it means to invest in them. We can love supporting Black and Brown brands and hold a high standard at the same time.</p>
-<b>Simone A. Francis, founder of Woven</b></div></div>
-<!-- Event photos: put <img> tags inside this div. It stays hidden while empty. --><div class="s12 photo-slot event-photos"></div>
+<p>That's why I built Woven. Our community spaces run on trust, and trust grows when we ask the people we gather what they honestly think, then show them we listened. I want feedback to become part of the culture of our spaces: not a survey that gets filed away, but an honest loop that keeps all of us accountable to our communities.</p>
+<div class="sig"><img class="avatar" src="/thelab/founder-avatar.jpg" alt="" width="64" height="64" loading="lazy"><b>Simone A. Francis<small>Founder of Woven</small></b></div></div></div>
 <h2 class="s12 sec" id="o-fit">Is The Lab a fit?</h2>
 <p class="s12 commit"><b>Open to everyone who gathers people, with a commitment to working with Black and Brown organizers.</b></p>
 <div class="card s6 fit"><h2>The Lab is for you if</h2><ul><li>You want to know what your guests have to say, and you're open to acting on their feedback</li><li>You put your time, money, or care into creating experiences</li><li>You're deciding what to build, change, or try next</li><li>You'd like an easy way to show sponsors, partners, or funders what guests experienced</li></ul></div>
@@ -827,7 +833,7 @@ addEventListener("scroll",mark,{passive:true});mark();
    var btn = document.createElement("button");
    btn.classList.add("read-more");
    ps[1].after(btn);
-   setup(f, [ps[2]], btn, "Read more", "Read less", null);
+   setup(f, [].slice.call(ps, 2), btn, "Read more", "Read less", null);
    btn.className = "more-btn read-more";
   }
  }

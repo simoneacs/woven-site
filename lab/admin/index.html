@@ -48,6 +48,7 @@ label{display:block;font-weight:600;font-size:12px;margin:8px 0 3px}
 input,select,textarea{width:100%;font:13px 'DM Sans',system-ui,sans-serif;color:var(--ink);padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);min-height:32px}
 input[type=color]{padding:2px;height:32px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 10px}
 .parts .prow{display:grid;grid-template-columns:1fr 90px 26px;gap:6px;margin-top:5px}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .msg{min-height:1.2em;color:var(--m);font-weight:600;margin:8px 0 0}
@@ -68,7 +69,7 @@ input[type=color]{padding:2px;height:32px}
 .danger-zone{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--m);outline-offset:2px}
 [hidden]{display:none!important}
-@media(max-width:520px){.two{grid-template-columns:1fr}.counts{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.two,.three{grid-template-columns:1fr}.three .spacer{display:none}.counts{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -244,8 +245,9 @@ function eventForm(e, p){
     '<h3>Reporting (private)</h3>' +
     '<div class="two"><div><label for="p-sponsor">Sponsor or funder who will see results</label><input id="p-sponsor" value="' + esc(p.sponsor) + '"></div>' +
     '<div><label for="p-cares">What they care about</label><input id="p-cares" value="' + esc(p.sponsor_cares) + '"></div></div>' +
-    '<div class="two"><div><label for="p-due">Report promised by</label><input id="p-due" type="date" value="' + esc(p.report_due) + '"></div>' +
-    '<div><label for="p-follow">30-day follow-up</label><input id="p-follow" type="date" value="' + esc(p.followup_date) + '"></div></div>' +
+    '<div class="three"><div><label for="p-send">Send the form to guests by</label><p class="hint">We suggest the same day or the next.</p><input id="p-send" type="date" value="' + esc(p.send_form_by) + '"></div>' +
+    '<div><label for="p-due">Report promised by</label><p class="hint spacer">&nbsp;</p><input id="p-due" type="date" value="' + esc(p.report_due) + '"></div>' +
+    '<div><label for="p-follow">30-day follow-up</label><p class="hint spacer">&nbsp;</p><input id="p-follow" type="date" value="' + esc(p.followup_date) + '"></div></div>' +
     '<label for="p-notes">Private notes</label><textarea id="p-notes" rows="2" placeholder="Access needs, sensitive topics, who to talk to">' + esc(p.notes) + '</textarea>' +
     '<h3>Form status</h3>' +
     '<div class="two"><div><label for="e-status">Status</label><select id="e-status">' + [["draft","Draft (not visible)"],["open","Open (taking answers)"],["closed","Closed"]].map(function(s){ return '<option value="' + s[0] + '"' + (e.status === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") + '</select></div>' +
@@ -309,7 +311,7 @@ async function saveEvent(){
   }
   var priv = {part_costs:costs, goal:$("p-goal").value.trim() || null, goal_signal:signal || null, key_question:$("p-ask").value.trim() || null,
     building_toward:$("p-next").value.trim() || null, new_this_time:$("p-new").value.trim() || null, expected_guests:$("e-guests").value ? +$("e-guests").value : null,
-    sponsor:$("p-sponsor").value.trim() || null, sponsor_cares:$("p-cares").value.trim() || null, report_due:$("p-due").value || null,
+    sponsor:$("p-sponsor").value.trim() || null, sponsor_cares:$("p-cares").value.trim() || null, send_form_by:$("p-send").value || null, report_due:$("p-due").value || null,
     followup_date:$("p-follow").value || null, notes:$("p-notes").value.trim() || null};
   fmsg("Saving...");
   var r = e.id ? await sb.from("lab_events").update(ev).eq("id", e.id).select("id").single() : await sb.from("lab_events").insert(ev).select("id").single();

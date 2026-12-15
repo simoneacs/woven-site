@@ -69,6 +69,34 @@ input[type=color]{padding:2px;height:32px}
 .danger-zone{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--m);outline-offset:2px}
 [hidden]{display:none!important}
+.due h2{display:flex;justify-content:space-between;align-items:baseline}
+.due-item{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline;width:100%;text-align:left;border-top:1px solid var(--line);border-radius:0;padding:8px 2px;min-height:40px;font-weight:500}
+.due-item:first-of-type{border-top:0}
+.due-item .d{font-size:11px;font-weight:700;color:var(--m)}.due-item .d.late{color:#8A2E1F}.due-item .d.today{color:var(--ok)}.due-item .d.past{color:var(--mid);font-weight:500}
+.due-item b{font-weight:700}.due-item small{display:block;color:var(--mid);font-size:11px}
+.kind{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--m)}
+.kind.send{background:#C8956A}.kind.report{background:#3E8E7E}.kind.follow{background:#9C7B6A}.kind.org{background:#fff;box-shadow:inset 0 0 0 2px var(--m)}.kind.close{background:#8A2E1F}
+details.past{margin-top:10px}details.past summary{cursor:pointer;font-weight:700;color:var(--mid);padding:8px 2px;min-height:36px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--mid);margin:6px 0 10px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.cal-head h2{margin:0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal .dow{font-size:10px;font-weight:700;color:var(--mid);text-align:center;padding:2px 0}
+.cal .day{min-height:64px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 4px;font-size:10px;overflow:hidden;text-align:left;font-weight:500;display:block;width:100%}
+.cal .day.out{opacity:.35}.cal .day.today{border-color:var(--m);box-shadow:inset 0 0 0 1px var(--m)}
+.cal .day .n{font-weight:700;font-size:11px;display:block;margin-bottom:2px}
+.cal .day .ev{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.cal .day.sel{background:var(--soft)}
+@media(max-width:520px){.cal .day{min-height:44px}.cal .day .ev{font-size:0;line-height:0;display:inline-block;margin:1px}.cal .day .ev .kind{margin:0}}
+.agenda h3{margin-top:14px}
+.ans-top{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.stat{background:var(--soft);border-radius:8px;padding:8px 10px;flex:1 1 120px}.stat b{display:block;font-size:18px;color:var(--m)}.stat span{font-size:11px;color:var(--mid)}
+.q{margin-top:14px}.q h4{margin:0 0 6px;font-size:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 64px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i em{display:block;height:100%;background:var(--m)}
+.bar span:last-child{text-align:right;color:var(--mid);font-variant-numeric:tabular-nums}
+.quotes{list-style:none;padding:0;margin:6px 0 0}.quotes li{background:var(--soft);border-radius:8px;padding:8px 10px;margin-top:5px;font-size:12.5px}
+.notice{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:12px;margin:8px 0}
+.emails{font-size:12px;word-break:break-all;margin:6px 0 0;padding-left:18px}
 @media(max-width:520px){.two,.three{grid-template-columns:1fr}.three .spacer{display:none}.counts{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -105,7 +133,7 @@ var TEMPLATES = {
 };
 var tmplFor = function(type){ return TEMPLATES[type] || (type === "pop-up" ? TEMPLATES.market : type === "launch" ? TEMPLATES.party : TEMPLATES.other); };
 
-var S = {tab:"organizers", stage:"all", sort:"soonest", by:"all", q:"", orgs:[], events:[], counts:{}, editing:null, msg:"", confirm:null};
+var S = {cal:null, calSel:null, dates:{}, tab:"organizers", stage:"all", sort:"soonest", by:"all", q:"", orgs:[], events:[], counts:{}, editing:null, msg:"", confirm:null};
 
 function chip(t, cls){ return '<span class="chip ' + esc(cls || "") + '">' + esc(t) + '</span>'; }
 function stageName(k){ var s = STAGES.find(function(x){ return x[0] === k; }); return s ? s[1] : k; }
@@ -121,6 +149,8 @@ async function loadAll(){
   var o = await sb.from("lab_organizers").select("*").order("created_at", {ascending:true});
   var e = await sb.from("lab_events").select("*").order("created_at", {ascending:false});
   var r = await sb.from("lab_responses").select("event_id");
+  var d = await sb.from("lab_event_private").select("event_id,send_form_by,report_due,followup_date");
+  S.dates = {}; (d.data || []).forEach(function(x){ S.dates[x.event_id] = x; });
   if (o.error || e.error) { S.msg = "Couldn't load your Lab data. Check your connection and refresh."; return; }
   S.orgs = o.data || []; S.events = e.data || []; S.counts = {};
   (r.data || []).forEach(function(x){ S.counts[x.event_id] = (S.counts[x.event_id] || 0) + 1; });
@@ -140,11 +170,71 @@ function render(){
   $("signout").hidden = false; window.scrollTo(0, 0);
   var tabs = '<div class="tabs" role="group" aria-label="Section">' +
     '<button type="button" data-tab="organizers" aria-pressed="' + (S.tab === "organizers") + '">Organizers</button>' +
-    '<button type="button" data-tab="events" aria-pressed="' + (S.tab === "events") + '">Events</button></div>';
-  var body = S.editing ? (S.editing.kind === "org" ? orgForm(S.editing.row) : eventForm(S.editing.row, S.editing.priv)) :
-    (S.tab === "organizers" ? orgList() : eventList());
-  $("app").innerHTML = (S.editing ? "" : tabs) + (S.msg && !S.editing ? '<p class="msg">' + esc(S.msg) + '</p>' : "") + body;
+    '<button type="button" data-tab="events" aria-pressed="' + (S.tab === "events") + '">Events</button>' +
+    '<button type="button" data-tab="calendar" aria-pressed="' + (S.tab === "calendar") + '">Calendar</button></div>';
+  var body = S.editing ? (S.editing.kind === "org" ? orgForm(S.editing.row) : S.editing.kind === "answers" ? answersView() : eventForm(S.editing.row, S.editing.priv)) :
+    (S.tab === "organizers" ? orgList() : S.tab === "calendar" ? calendarView() : eventList());
+  $("app").innerHTML = (S.editing ? "" : comingUp() + tabs) + (S.msg && !S.editing ? '<p class="msg">' + esc(S.msg) + '</p>' : "") + body;
   if (S.editing && S.editing.kind === "event") drawQR();
+}
+
+// Every dated thing in one list: event days, the three reporting dates, form closing, organizer events.
+function datedItems(){
+  var items = [];
+  S.events.forEach(function(e){
+    var d = S.dates[e.id] || {};
+    if (e.event_date) items.push({date:e.event_date, kind:"event", what:"Event day", name:e.name, ev:e.id});
+    if (d.send_form_by) items.push({date:d.send_form_by, kind:"send", what:"Send the form to guests", name:e.name, ev:e.id});
+    if (e.closes_at && e.status === "open") items.push({date:localInput(e.closes_at).slice(0, 10), kind:"close", what:"Form stops taking answers", name:e.name, ev:e.id});
+    if (d.report_due) items.push({date:d.report_due, kind:"report", what:"Report due", name:e.name, ev:e.id});
+    if (d.followup_date) items.push({date:d.followup_date, kind:"follow", what:"30-day follow-up", name:e.name, ev:e.id});
+  });
+  S.orgs.forEach(function(o){
+    var dup = S.events.some(function(e){ return e.organizer_id === o.id && e.event_date === o.next_event_date; });
+    if (o.next_event_date && o.stage !== "not_now" && !dup) items.push({date:o.next_event_date, kind:"org", what:"Organizer's event", name:o.name + (o.next_event_name ? " · " + o.next_event_name : ""), org:o.id});
+  });
+  return items.sort(function(a, b){ return a.date.localeCompare(b.date) || a.name.localeCompare(b.name); });
+}
+function itemBtn(it, dateText, cls){
+  return '<button type="button" class="due-item"' + (it.ev ? ' data-event="' + it.ev + '"' : ' data-org="' + it.org + '"') + '><span class="d' + (cls ? " " + cls : "") + '">' + esc(dateText) + '</span><span><span class="kind ' + it.kind + '"></span><b>' + esc(it.what) + '</b><small>' + esc(it.name) + '</small></span></button>';
+}
+var LEGEND = '<div class="legend"><span><span class="kind event"></span>Event day</span><span><span class="kind send"></span>Send form</span><span><span class="kind close"></span>Form closes</span><span><span class="kind report"></span>Report due</span><span><span class="kind follow"></span>Follow-up</span><span><span class="kind org"></span>Organizer event</span></div>';
+
+function comingUp(){
+  var list = datedItems().filter(function(it){
+    var n = daysTo(it.date);
+    return it.kind === "org" ? n >= 0 && n <= 7 : n >= -3 && n <= 14;
+  });
+  var rows = list.map(function(it){
+    var n = daysTo(it.date);
+    var t = n < 0 ? (n === -1 ? "Yesterday" : -n + " days ago") : n === 0 ? "Today" : n === 1 ? "Tomorrow" : new Date(it.date + "T12:00").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+    return itemBtn(it, t, n < 0 ? "late" : n === 0 ? "today" : "");
+  }).join("");
+  return '<div class="card due"><h2>Coming up <span class="hint">Next 2 weeks</span></h2>' + (rows || '<p class="hint" style="margin:0">Nothing due in the next two weeks.</p>') + '</div>';
+}
+
+function calendarView(){
+  var t = new Date(); t.setHours(12, 0, 0, 0);
+  if (!S.cal) S.cal = {y:t.getFullYear(), m:t.getMonth()};
+  var y = S.cal.y, m = S.cal.m, first = new Date(y, m, 1, 12), start = new Date(first); start.setDate(1 - first.getDay());
+  var iso = function(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  var today = iso(t), byDay = {};
+  datedItems().forEach(function(it){ (byDay[it.date] = byDay[it.date] || []).push(it); });
+  var cells = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(function(d){ return '<div class="dow">' + d + '</div>'; }).join("");
+  for (var i = 0; i < 42; i++) {
+    var d = new Date(start); d.setDate(start.getDate() + i);
+    if (i === 35 && d.getMonth() !== m) break;
+    var k = iso(d), its = byDay[k] || [];
+    cells += '<button type="button" class="day' + (d.getMonth() !== m ? " out" : "") + (k === today ? " today" : "") + (k === S.calSel ? " sel" : "") + '" data-day="' + k + '" aria-label="' + esc(d.toDateString() + ", " + its.length + " item" + (its.length === 1 ? "" : "s")) + '"><span class="n">' + d.getDate() + '</span>' +
+      its.slice(0, 3).map(function(it){ return '<span class="ev"><span class="kind ' + it.kind + '"></span>' + esc(it.name) + '</span>'; }).join("") + (its.length > 3 ? '<span class="ev">+' + (its.length - 3) + ' more</span>' : "") + '</button>';
+  }
+  var prefix = y + "-" + String(m + 1).padStart(2, "0");
+  var monthItems = datedItems().filter(function(it){ return S.calSel ? it.date === S.calSel : it.date.slice(0, 7) === prefix; });
+  var agenda = monthItems.map(function(it){ return itemBtn(it, new Date(it.date + "T12:00").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"}), it.date < today ? "past" : it.date === today ? "today" : ""); }).join("");
+  var title = first.toLocaleDateString("en-US", {month:"long", year:"numeric"});
+  return '<div class="card"><div class="cal-head"><button type="button" class="ghost" data-act="cal-prev" aria-label="Previous month">&lsaquo;</button><h2>' + title + '</h2><span><button type="button" class="link" data-act="cal-today">Today</button><button type="button" class="ghost" data-act="cal-next" aria-label="Next month">&rsaquo;</button></span></div>' +
+    LEGEND + '<div class="cal">' + cells + '</div>' +
+    '<div class="agenda"><h3>' + (S.calSel ? esc(new Date(S.calSel + "T12:00").toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"})) + ' <button type="button" class="link" data-act="cal-all">Show whole month</button>' : "Everything in " + esc(title)) + '</h3>' + (agenda || '<p class="hint">Nothing on ' + (S.calSel ? "this day" : "the calendar this month") + '.</p>') + '</div></div>';
 }
 
 function orgList(){
@@ -168,13 +258,17 @@ function orgList(){
     var ka = da === null ? 1e6 : da < 0 ? 1e5 + da : da, kb = db === null ? 1e6 : db < 0 ? 1e5 + db : db;
     return ka - kb || a.name.localeCompare(b.name);
   });
-  var rows = list.map(function(o){
+  var pastOrgs = [];
+  if (S.sort === "soonest") { pastOrgs = list.filter(function(o){ var n = daysTo(o.next_event_date); return n !== null && n < 0; }); list = list.filter(function(o){ return pastOrgs.indexOf(o) < 0; }); }
+  var orgRow = function(o){
     var n = daysTo(o.next_event_date);
     var when = o.next_event_date ? '<span class="when' + (n !== null && n >= 0 && n <= 7 ? " soon" : "") + '">' + esc((o.next_event_name ? o.next_event_name + " · " : "") + whenText(o.next_event_date)) + '</span>' : '<span class="hint">No event date</span>';
     var ct = '<span class="ct' + (o.contact_email ? " on" : "") + '">Email</span><span class="ct' + (o.instagram ? " on" : "") + '">IG</span><span class="ct' + (o.website ? " on" : "") + '">Web</span>';
     return '<button type="button" class="item" data-org="' + o.id + '"><div class="row"><b>' + esc(o.name) + '</b>' + chip(stageName(o.stage), o.stage) + '</div>' +
       '<div class="line">' + when + '</div><div class="line">' + ct + '<span class="by">' + (o.added_by === "claude" ? "Added by Claude" : "Added by Simone") + '</span></div></button>';
-  }).join("") || '<p class="empty">No organizers match.</p>';
+  };
+  var rows = (list.map(orgRow).join("") || (pastOrgs.length ? "" : '<p class="empty">No organizers match.</p>')) +
+    (pastOrgs.length ? '<details class="past"><summary>Event date passed (' + pastOrgs.length + ')</summary><p class="hint">Open one to set their next event date.</p>' + pastOrgs.map(orgRow).join("") + '</details>' : "");
   return counts + '<div class="row" style="margin-bottom:8px"><span class="hint">Soonest events first. Red dates are within a week.</span><button type="button" class="btn" data-act="new-org">Add organizer</button></div>' + tools + filters + rows;
 }
 
@@ -198,13 +292,18 @@ function orgForm(o){
 }
 
 function eventList(){
-  var rows = S.events.map(function(e){
+  var isPast = function(e){ var n = daysTo(e.event_date); var live = e.status === "open" && (!e.closes_at || new Date(e.closes_at) > new Date()); return !live && n !== null && n < 0; };
+  var row = function(e){
     var n = S.counts[e.id] || 0;
     var live = e.status === "open" && (!e.closes_at || new Date(e.closes_at) > new Date());
     var st = e.status === "open" && !live ? "closed (time passed)" : e.status;
     return '<button type="button" class="item" data-event="' + e.id + '"><div class="row"><b>' + esc(e.name) + '</b>' + chip(st, live ? "open" : e.status) + '</div><small>' + esc(orgName(e.organizer_id)) + (e.event_date ? " · " + day(e.event_date) : "") + " · " + n + " response" + (n === 1 ? "" : "s") + '</small></button>';
-  }).join("") || '<p class="empty">No events yet.</p>';
-  return '<div class="row" style="margin-bottom:8px"><span class="hint">Tap an event to edit it, share its link, or copy it for a repeat.</span><button type="button" class="btn" data-act="new-event">New event</button></div>' + rows;
+  };
+  var byDate = function(a, b){ return String(a.event_date || "9999").localeCompare(String(b.event_date || "9999")); };
+  var cur = S.events.filter(function(e){ return !isPast(e); }).sort(byDate), past = S.events.filter(isPast).sort(function(a, b){ return byDate(b, a); });
+  var rows = (cur.map(row).join("") || '<p class="empty">' + (S.events.length ? "No upcoming or open events." : "No events yet.") + '</p>') +
+    (past.length ? '<details class="past"><summary>Past events (' + past.length + ')</summary><p class="hint">Closed events whose date has passed. Their answers and reports stay here.</p>' + past.map(row).join("") + '</details>' : "");
+  return '<div class="row" style="margin-bottom:8px"><span class="hint">Upcoming and open events, soonest first.</span><button type="button" class="btn" data-act="new-event">New event</button></div>' + rows;
 }
 
 function eventForm(e, p){
@@ -217,7 +316,7 @@ function eventForm(e, p){
   }).join("");
   var live = e.id && e.status === "open";
   return '<div class="card"><div class="row"><h2>' + (e.id ? esc(e.name) : (e.copied_from ? "Repeat event (copy)" : "New event")) + '</h2><button type="button" class="link" data-act="cancel">Back</button></div>' +
-    (e.id ? '<div class="share card" style="background:var(--soft)"><div id="qr" aria-label="QR code for the guest form"></div><div><b>Guest link</b><br><code>' + esc(FORM_URL + e.slug) + '</code><div class="actions"><button type="button" class="ghost" data-act="copy-link">Copy link</button><button type="button" class="ghost" data-act="save-qr">Save QR image</button></div><p class="hint" style="margin-top:10px"><b>Shared-device link</b> (optional add-on only, when Woven also collects answers at the event on a shared device. Most events only need the guest link above.)<br><code>' + esc(FORM_URL + e.slug + "&ipad=1") + '</code></p><div class="actions"><button type="button" class="ghost" data-act="copy-ipad">Copy shared-device link</button></div><p class="hint">' + (live ? "The form is open." : "Guests see \"This form isn't open\" until you set it to Open.") + ' ' + (S.counts[e.id] || 0) + ' responses so far.</p></div></div>' : "") +
+    (e.id ? '<div class="share card" style="background:var(--soft)"><div id="qr" aria-label="QR code for the guest form"></div><div><b>Guest link</b><br><code>' + esc(FORM_URL + e.slug) + '</code><div class="actions"><button type="button" class="ghost" data-act="copy-link">Copy link</button><button type="button" class="ghost" data-act="save-qr">Save QR image</button></div><p class="hint" style="margin-top:10px"><b>Shared-device link</b> (optional add-on only, when Woven also collects answers at the event on a shared device. Most events only need the guest link above.)<br><code>' + esc(FORM_URL + e.slug + "&ipad=1") + '</code></p><div class="actions"><button type="button" class="ghost" data-act="copy-ipad">Copy shared-device link</button></div><p class="hint">' + (live ? "The form is open." : "Guests see \"This form isn't open\" until you set it to Open.") + ' ' + (S.counts[e.id] || 0) + ' responses so far.</p><div class="actions"><button type="button" class="btn" data-act="answers">See answers' + (S.counts[e.id] ? " (" + S.counts[e.id] + ")" : "") + '</button></div></div></div>' : "") +
     '<h3>The event</h3>' +
     '<div class="two"><div><label for="e-org">Organizer</label><select id="e-org"><option value="">None</option>' + S.orgs.map(function(o){ return '<option value="' + o.id + '"' + (e.organizer_id === o.id ? " selected" : "") + '>' + esc(o.name) + '</option>'; }).join("") + '</select></div>' +
     '<div><label for="e-type">Type</label><select id="e-type">' + ["dinner","party","panel","workshop","market","pop-up","launch","other"].map(function(k){ return '<option' + ((e.event_type || "dinner") === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select><p class="hint">Changing type on a new event fills in starter choices.</p></div></div>' +
@@ -254,6 +353,61 @@ function eventForm(e, p){
     '<div><label for="e-close">Stops taking answers at</label><input id="e-close" type="datetime-local" value="' + esc(localInput(e.closes_at)) + '"><p class="hint">Leave blank to keep it open until you close it.</p></div></div>' +
     '<div class="actions"><button type="button" class="btn" data-act="save-event">Save</button>' + (e.id ? '<button type="button" class="ghost" data-act="copy-event">Copy for a repeat</button>' : "") + '</div><p class="msg" id="fmsg"></p>' +
     (e.id ? '<div class="danger-zone">' + delBtn("event") + '</div>' : "") + '</div>';
+}
+
+var QS = [["first_time","First time at one of their events?"],["heard","How they heard about it"],["hoped","What they came hoping for"],["got","What they actually got"],["moments","Moments they'll talk about"],["could_skip","Parts they could do without"],["harder","What made it harder to enjoy"],["feels","They left feeling"],["join_again","Would join something else from them"],["invite","Would invite someone next time"]];
+var SCALE = ["Definitely","Probably","Not sure","Probably not","Definitely not"];
+function optionsFor(k, ch){
+  if (k === "first_time") return ["Yes, first time","No, I've been before"];
+  if (k === "hoped" || k === "got") return (ch.hoped || []).concat(k === "got" ? ["None of these"] : []);
+  if (k === "moments") return ch.moments || [];
+  if (k === "could_skip") return (ch.moments || []).concat(["Keep it all"]);
+  if (k === "harder") return (ch.blocks || []).filter(function(x){ return x.toLowerCase() !== "nothing"; }).concat(["Nothing"]);
+  if (k === "feels") return ch.feels || [];
+  if (k === "join_again" || k === "invite") return SCALE;
+  return [];
+}
+function answersView(){
+  var ed = S.editing, e = ed.row, ch = e.choices || {}, rs = ed.resp || [], N = rs.length, exp = (ed.priv || {}).expected_guests;
+  var head = '<div class="card"><div class="row"><h2>' + esc(e.name) + ': answers</h2><button type="button" class="link" data-act="back-event">Back to event</button></div>';
+  if (ed.loading) return head + '<p class="empty">Loading answers...</p></div>';
+  if (ed.error) return head + '<p class="msg">' + esc(ed.error) + '</p></div>';
+  var pct = function(c){ return N ? Math.round(c / N * 100) : 0; };
+  var stats = '<div class="ans-top"><div class="stat"><b>' + N + '</b><span>response' + (N === 1 ? "" : "s") + (exp ? " from about " + exp + " guests (" + Math.round(N / exp * 100) + "%)" : "") + '</span></div>';
+  var yes = function(k){ return rs.filter(function(r){ return /^(Definitely|Probably)$/.test((r.answers || {})[k] || ""); }).length; };
+  if (N) stats += '<div class="stat"><b>' + pct(rs.filter(function(r){ return (r.answers || {}).first_time === "Yes, first time"; }).length) + '%</b><span>first-timers</span></div>' +
+    '<div class="stat"><b>' + pct(yes("join_again")) + '%</b><span>would join again</span></div><div class="stat"><b>' + pct(yes("invite")) + '%</b><span>would invite someone</span></div>';
+  stats += '</div>';
+  var note = '<p class="notice">Guests were told their answers are combined before the host sees them. Share totals and themes with the organizer, not single answers or this spreadsheet.</p>';
+  var qs = QS.map(function(q){
+    var k = q[0], c = {}, order = optionsFor(k, ch).slice(), others = [];
+    rs.forEach(function(r){
+      var a = r.answers || {}, v = a[k]; (Array.isArray(v) ? v : v ? [v] : []).forEach(function(x){ if (order.indexOf(x) < 0) order.push(x); c[x] = (c[x] || 0) + 1; });
+      if (a[k + "_other"]) others.push(a[k + "_other"]);
+    });
+    if (k !== "join_again" && k !== "invite" && k !== "first_time") order.sort(function(a, b){ return (c[b] || 0) - (c[a] || 0); });
+    return '<div class="q"><h4>' + esc(q[1]) + '</h4>' + order.map(function(o){ var n = c[o] || 0; return '<div class="bar"><span>' + esc(o) + '</span><i><em style="width:' + pct(n) + '%"></em></i><span>' + n + ' · ' + pct(n) + '%</span></div>'; }).join("") +
+      (others.length ? '<p class="hint" style="margin-top:6px">Their own words:</p><ul class="quotes">' + others.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' : "") + '</div>';
+  }).join("");
+  var texts = function(key, title){ var t = rs.map(function(r){ return (r.answers || {})[key]; }).filter(Boolean); return t.length ? '<h3>' + esc(title) + ' (' + t.length + ')</h3><ul class="quotes">' + t.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : ""; };
+  var words = (ch.extra_question ? texts("extra_answer", ch.extra_question) : "") + texts("comment", "What was missing, or what they'd love to see next");
+  var em = ed.emails || [];
+  var emails = '<div class="card"><h2>Interested in Woven membership (' + em.length + ')</h2><p class="hint">Guests who left an email. These are stored apart from the answers, so they can\'t be matched to anyone\'s feedback.</p>' +
+    (em.length ? '<ol class="emails">' + em.map(function(x){ return '<li>' + esc(x.email) + '</li>'; }).join("") + '</ol><div class="actions"><button type="button" class="ghost" data-act="copy-emails">Copy all emails</button><button type="button" class="ghost" data-act="dl-emails">Download emails</button></div>' : '<p class="hint">None yet.</p>') + '<p class="msg" id="emsg"></p></div>';
+  return head + stats + (N ? note + '<div class="actions"><button type="button" class="btn" data-act="dl-answers">Download answers spreadsheet</button></div>' + '<h3>Answers</h3>' + qs + words : '<p class="hint">No answers yet. They appear here as guests send the form.</p>') + '<p class="msg" id="fmsg"></p></div>' + emails;
+}
+function csvCell(v){ v = Array.isArray(v) ? v.join("; ") : v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function download(name, text){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + text], {type:"text/csv"})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+async function openAnswers(){
+  var e = S.editing.row, priv = S.editing.priv;
+  S.editing = {kind:"answers", row:e, priv:priv, loading:true}; render();
+  var r = await sb.from("lab_responses").select("answers,answered_at,submitted_at").eq("event_id", e.id).order("answered_at", {ascending:true});
+  var m = await sb.from("lab_interest").select("email,created_on").eq("event_id", e.id).order("created_on", {ascending:true});
+  if (!S.editing || S.editing.kind !== "answers") return;
+  S.editing.loading = false;
+  if (r.error) S.editing.error = "Couldn't load the answers: " + r.error.message;
+  S.editing.resp = r.data || []; S.editing.emails = m.data || [];
+  render();
 }
 
 function drawQR(){
@@ -344,6 +498,7 @@ document.addEventListener("click", async function(ev){
   var tab = b.getAttribute("data-tab"); if (tab) { S.tab = tab; S.msg = ""; render(); return; }
   var st = b.getAttribute("data-stage"); if (st) { S.stage = st; render(); return; }
   var oid = b.getAttribute("data-org"); if (oid) { S.msg = ""; S.confirm = null; openOrg(oid); return; }
+  var dd = b.getAttribute("data-day"); if (dd) { S.calSel = S.calSel === dd ? null : dd; render(); return; }
   var eid = b.getAttribute("data-event"); if (eid) { S.msg = ""; S.confirm = null; openEvent(eid); return; }
   var act = b.getAttribute("data-act");
   if (act === "signin") {
@@ -366,6 +521,19 @@ document.addEventListener("click", async function(ev){
   else if (act === "new-event") { S.editing = {kind:"event", row:null, priv:null}; render(); fillTemplate("dinner"); }
   else if (act === "new-event-for") { var org = S.editing.row; S.tab = "events"; S.editing = {kind:"event", row:{status:"draft", organizer_id:org.id, brand_color:org.brand_color, event_type:TEMPLATES[org.kind] ? org.kind : "other", choices:{}}, priv:{sponsor:org.sponsor}}; render(); fillTemplate($("e-type").value); }
   else if (act === "save-event") saveEvent();
+  else if (act === "answers") openAnswers();
+  else if (act === "back-event") openEvent(S.editing.row.id);
+  else if (act === "cal-prev" || act === "cal-next") { var c = S.cal, nm = c.m + (act === "cal-next" ? 1 : -1); S.cal = {y:c.y + Math.floor(nm / 12), m:(nm % 12 + 12) % 12}; S.calSel = null; render(); }
+  else if (act === "cal-today") { S.cal = null; S.calSel = null; render(); }
+  else if (act === "cal-all") { S.calSel = null; render(); }
+  else if (act === "dl-answers") {
+    var ed = S.editing, cols = QS.map(function(q){ return q[0]; });
+    var hdr = ["Answered"].concat(QS.map(function(q){ return q[1]; }), QS.map(function(q){ return q[1] + " (own words)"; }), ed.row.choices && ed.row.choices.extra_question ? [ed.row.choices.extra_question] : [], ["What was missing, or what they'd love to see next"]);
+    var lines = (ed.resp || []).map(function(r){ var a = r.answers || {}; return [day((r.answered_at || r.submitted_at || "").slice(0, 10))].concat(cols.map(function(k){ return a[k]; }), cols.map(function(k){ return a[k + "_other"]; }), ed.row.choices && ed.row.choices.extra_question ? [a.extra_answer] : [], [a.comment]).map(csvCell).join(","); });
+    download(ed.row.slug + "-answers.csv", [hdr.map(csvCell).join(",")].concat(lines).join("\n")); fmsg("Spreadsheet downloaded.");
+  }
+  else if (act === "dl-emails") { var ed2 = S.editing; download(ed2.row.slug + "-interested-emails.csv", "Email\n" + (ed2.emails || []).map(function(x){ return csvCell(x.email); }).join("\n")); $("emsg").textContent = "Emails downloaded."; }
+  else if (act === "copy-emails") { try { await navigator.clipboard.writeText((S.editing.emails || []).map(function(x){ return x.email; }).join(", ")); $("emsg").textContent = "Emails copied."; } catch(e){ $("emsg").textContent = "Copy didn't work. Select the list and copy it."; } }
   else if (act === "add-part") { var d = document.createElement("div"); d.className = "prow"; d.innerHTML = '<input class="pn" placeholder="Another part" aria-label="Part name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" aria-label="Part cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button>'; $("parts").appendChild(d); }
   else if (act === "drop-part") b.closest(".prow").remove();
   else if (act === "copy-link") { try { await navigator.clipboard.writeText(FORM_URL + S.editing.row.slug); fmsg("Link copied."); } catch(e){ fmsg("Copy didn't work. Select the link and copy it."); } }

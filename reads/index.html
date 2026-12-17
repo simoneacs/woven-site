@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Village Reads &middot; Woven</title>
+<title>Village Reads &middot; Woven&trade;</title>
 <meta name="description" content="Every book finished becomes a patch on the village quilt. Anyone can add a book &mdash; at season's end, Woven members win our book giveaway.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#BC4B26">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woven">
-<meta property="og:title" content="Village Reads &middot; Woven">
+<meta property="og:title" content="Village Reads &middot; Woven&trade;">
 <meta property="og:description" content="Every book finished becomes a patch on the village quilt. Anyone can add a book &mdash; at season's end, Woven members win our book giveaway.">
 <meta property="og:url" content="https://wovenvillage.com/reads/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -452,7 +452,7 @@ QuiltView.prototype.destroy = function(){ this.ro.disconnect(); };
 
 /* ---------------- render: static pieces ---------------- */
 function renderHeader(){
-  return '<header class="wr-head"><a href="../" aria-label="Back to wovenvillage.com"><img class="wr-logo" src="../woven-lockup.png" alt="Woven"></a><p class="wr-eyebrow">The Village Network</p></header>';
+  return '<header class="wr-head"><a href="../" aria-label="Back to wovenvillage.com" style=\'display:inline-flex;color:inherit;text-decoration:none\'><img class="wr-logo" src="../woven-lockup.png" alt="Woven"><span class=\'tm-logo\' aria-hidden=\'true\' style=\'font:600 12px/1 system-ui,sans-serif;align-self:flex-start;vertical-align:top;margin-left:2px;color:inherit;position:relative;top:-2px\'>&trade;</span></a><p class="wr-eyebrow">The Village Network</p></header>';
 }
 function renderBanner(){
   var msg = S.fatalError || S.adminMessage;

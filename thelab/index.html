@@ -777,6 +777,21 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 /* comparison callout after the move */
 .vs-card .apart-callout{margin:24px 0 6px;padding:4px 0 4px 18px;border-left:3px solid var(--sienna);font-size:clamp(16px,1.8vw,19px);line-height:1.5;font-weight:600;color:var(--mahogany);max-width:68ch}
 .vs-card p.small{margin-top:14px}
+#guest .gstep[hidden]{display:none}
+#guest .gstep{animation:gin .3s ease both}
+@keyframes gin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#guest .gstep{animation:none}}
+#guest .gstep .part{border-top:0;padding-top:0;margin-bottom:10px}
+#guest .gprog{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+#guest .gbar{flex:1;height:6px;border-radius:99px;background:#EDE4D8;overflow:hidden}
+#guest .gbar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .35s ease}
+#guest #gcount{font:500 12px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7A5C4E;white-space:nowrap}
+#guest .gnav{display:flex;justify-content:space-between;gap:12px;margin-top:4px}
+#guest .gnav button{min-height:48px;padding:0 22px;border-radius:999px;font:600 15px 'DM Sans',sans-serif;cursor:pointer}
+#guest #gprev{background:transparent;border:1px solid #E0CEC0;color:#3A2218}
+#guest #gprev:disabled{opacity:.35;cursor:default}
+#guest #gnext{background:var(--brand);border:0;color:#fff;margin-left:auto}
+#guest #gnext[hidden]{display:none}
 .linkish{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mahogany,#5C3D2E);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cta.close h2{font-size:clamp(28px,4vw,40px)}
 .tm{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.08em;letter-spacing:0;font-weight:inherit}
@@ -921,12 +936,17 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
           <li><b>Private by design.</b> Guests never see costs, answers are combined, and emails are kept apart.</li>
           </ul><button type="button" class="jump" data-goto="host">See the report these answers become &rarr;</button></div>
         <p class="mid small intro">12 quick questions, about two minutes, then an optional comment. The notes marked &rarr; are for you, not guests.</p>
+        <div class="gprog"><div class="gbar"><i id="gfill"></i></div><span id="gcount" aria-live="polite"></span></div>
         <div id="qs"></div>
+        <div class="gstep" data-final>
+        <h3 class="part">Last step</h3>
         <div id="extra"></div>
         <fieldset><label for="hostnote">What was missing, or what would you love to see from us? (optional)</label><textarea id="hostnote" rows="2"></textarea></fieldset>
         <div class="optin"><label for="email">Curious about Woven membership? (optional)</label><input id="email" type="email" autocomplete="off" placeholder="you@example.com"><p class="mid small">Used only to tell you about membership. Not shared with the host or attached to your answers.</p></div>
         <p class="mid small">The host sees combined, anonymous answers. Please leave names out.</p>
         <button class="primary" type="submit">Share my feedback</button>
+        </div>
+        <div class="gnav"><button type="button" id="gprev">&larr; Back</button><button type="button" id="gnext">Next &rarr;</button></div>
         <p id="msg" role="status"></p>
       </form>
     </div>
@@ -1076,9 +1096,16 @@ function load(i){
   ["","Would you join something else from us?",["Definitely","Probably","Not sure","Probably not","Definitely not"],1],
   ["","Would you invite someone to the next offering?",["Definitely","Probably","Not sure","Probably not","Definitely not"],1]];
  $("form").reset();$("msg").textContent="";
- $("qs").innerHTML=Q.map(([sec,q,o,one,solo])=>{const btn=(t,x="")=>`<button type="button" aria-pressed="false"${x}>${t}</button>`;
-  return `${sec?`<h3 class="part">${sec}</h3>`:""}<fieldset${one?" data-one":""}><legend>${q}</legend><p class="mid small hint">${one?"Choose one":"Choose all that apply"}</p><div class="opts">${o.map(t=>btn(t)).join("")}${solo?btn(solo," data-solo"):""}${one?"":btn("Something else",' class="other"')}</div>${one?"":`<input class="write" type="text" maxlength="120" placeholder="Write it in" aria-label="Write in your own answer: ${q}" hidden>`}</fieldset>`}).join("");
+ let part="";$("qs").innerHTML=Q.map(([sec,q,o,one,solo])=>{const btn=(t,x="")=>`<button type="button" aria-pressed="false"${x}>${t}</button>`;if(sec)part=sec;
+  return `<div class="gstep"><h3 class="part">${part}</h3><fieldset${one?" data-one":""}><legend>${q}</legend><p class="mid small hint">${one?"Choose one":"Choose all that apply"}</p><div class="opts">${o.map(t=>btn(t)).join("")}${solo?btn(solo," data-solo"):""}${one?"":btn("Something else",' class="other"')}</div>${one?"":`<input class="write" type="text" maxlength="120" placeholder="Write it in" aria-label="Write in your own answer: ${q}" hidden>`}</fieldset></div>`}).join("");
+ gshow(0,1);
 }
+// The sample form shows one question at a time, like the real one guests get.
+var gi=0;
+function gshow(i,quiet){const st=[...$("form").querySelectorAll(".gstep")],N=st.length-1;gi=Math.max(0,Math.min(i,N));
+ st.forEach((s,k)=>s.hidden=k!==gi);$("gcount").textContent=gi<N?`Question ${gi+1} of ${N}`:"Last step · optional";
+ $("gfill").style.width=(gi/N*100)+"%";$("gprev").disabled=gi===0;$("gnext").hidden=gi===N;
+ if(!quiet){$("msg").textContent="";const t=$("form").getBoundingClientRect().top;if(t<0)scrollBy(0,t-80);}}
 {const FEEDS=["New to you","How people found you","Hoped for vs. got","Hoped for vs. got","Where your money landed","Where your money landed","Where your money landed","What to do next","How people left feeling","Worth the price","Want more from you, and your sponsor line","Would invite someone"];
  const tag=()=>$("qs").querySelectorAll("fieldset").forEach((f,i)=>{if(!f.querySelector(".feeds")&&FEEDS[i])f.querySelector(".hint").insertAdjacentHTML("afterend",`<p class="feeds">In the report: ${FEEDS[i]}</p>`)});
  tag();new MutationObserver(tag).observe($("qs"),{childList:true});}
@@ -1087,11 +1114,14 @@ $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  const f=b.closest("fieldset"),one=f.hasAttribute("data-one"),on=one||b.getAttribute("aria-pressed")!=="true";
  b.setAttribute("aria-pressed",on);
  if(on)f.querySelectorAll("button").forEach(x=>{if(x!==b&&(one||b.hasAttribute("data-solo")||x.hasAttribute("data-solo")))x.setAttribute("aria-pressed",false)});
- const w=f.querySelector(".write");if(w){w.hidden=f.querySelector(".other").getAttribute("aria-pressed")!=="true";if(on&&b.classList.contains("other"))w.focus();}});
+ const w=f.querySelector(".write");if(w){w.hidden=f.querySelector(".other").getAttribute("aria-pressed")!=="true";if(on&&b.classList.contains("other"))w.focus();}
+ if(one){const at=gi;setTimeout(()=>{if(gi===at)gshow(gi+1)},380);}});
+$("gprev").addEventListener("click",()=>gshow(gi-1));$("gnext").addEventListener("click",()=>gshow(gi+1));
 $("form").addEventListener("submit",e=>{e.preventDefault();const em=$("email"),qs=[...$("qs").querySelectorAll("fieldset")];
  const done=qs.every(f=>f.querySelector('[aria-pressed="true"]'));
+ const gap=qs.findIndex(f=>!f.querySelector('[aria-pressed="true"]')||(f.querySelector(".write")&&!f.querySelector(".write").hidden&&!f.querySelector(".write").value.trim()));if(gap>-1)gshow(gap,1);
  const blank=qs.some(f=>{const w=f.querySelector(".write");return w&&!w.hidden&&!w.value.trim()});
- $("msg").textContent=!done?"Choose an answer for each question.":blank?"Add your write-in, or unselect Something else.":(em.value&&!em.checkValidity())?"Check your email address, or leave it blank.":"Thank you. This is a demo, so nothing was sent or saved.";});
+ $("msg").textContent=!done?"This one still needs an answer.":blank?"Add your write-in, or unselect Something else.":(em.value&&!em.checkValidity())?"Check your email address, or leave it blank.":"Thank you. This is a demo, so nothing was sent or saved.";});
 let shown="over";
 function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over").hidden=v!=="over";$("setup").hidden=v!=="setup";$("report").hidden=v!=="host"||mine;$("pending").hidden=v!=="host"||!mine;$("guest").hidden=v!=="guest";$("events").hidden=v==="over"||v==="setup";
  [["vOver","over"],["vHost","host"],["vGuest","guest"],["vSetup","setup"]].forEach(([i,k])=>$(i).setAttribute("aria-pressed",k===v));}

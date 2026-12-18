@@ -592,6 +592,26 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 .ticker span::after{content:"\2726";margin-left:36px;color:#C8956A;font-size:.6em;vertical-align:.3em}
 @media(prefers-reduced-motion:no-preference){.ticker-track{animation:tick 38s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
 #over .zone-end{padding-top:clamp(18px,3vw,28px)}
+/* bigger opening with photo */
+@media(min-width:900px){#over .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding:clamp(36px,4.5vw,64px);padding-bottom:0;min-height:min(760px,calc(100vh - 110px));align-content:center;overflow:hidden}}
+#over .hero h1{font-size:clamp(36px,5.4vw,74px)}
+#over .hero p:first-of-type{font-size:clamp(16px,1.5vw,20px)}
+.hero-art{display:block;padding:0;align-self:stretch;min-height:440px}
+.ha-photo{position:relative;width:100%;height:100%;min-height:440px;border-radius:18px;overflow:hidden;box-shadow:0 20px 44px rgba(58,34,24,.22)}
+.ha-photo img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:center 40%;will-change:transform}
+.hero-art .ha-card{position:absolute;left:-36px;bottom:34px;max-width:270px;z-index:2}
+.hero-art .ha-chip{right:16px;bottom:auto;top:18px;z-index:2}
+.hero-ticker{grid-column:1/-1;overflow:hidden;margin:clamp(28px,4vw,44px) calc(-1*clamp(36px,4.5vw,64px)) 0;padding:15px 0;background:#5C3D2E;border-radius:0 0 12px 12px}
+.hero-ticker span{font:400 clamp(18px,2vw,24px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#F5EFE8;padding:0 16px;white-space:nowrap}
+.hero-ticker span::after{content:"\2726";margin-left:32px;color:#C8956A;font-size:.6em;vertical-align:.3em}
+@media(prefers-reduced-motion:no-preference){.hero-ticker .ticker-track{animation:tick 40s linear infinite}}
+@media(max-width:899px){.hero-art{min-height:0;margin-top:22px}.ha-photo{min-height:0;height:300px}.hero-art .ha-card{left:auto;right:-6px;bottom:-26px;max-width:230px;font-size:12.5px}.hero-ticker{margin:56px -20px 0}}
+@media(max-width:620px){.hero-art{display:block}.ha-photo{height:230px}.hero-art .ha-card{display:none}.hero-art .ha-chip{top:auto;bottom:14px;right:12px}.hero-ticker{margin:22px -18px -20px}}
+#over .how{margin-top:clamp(56px,8vw,110px)}
+.how-sticky .eyebrow{margin-top:0!important}
+.how.stepper .how-sticky .sec{font-size:clamp(24px,3.2vw,40px);max-width:none;margin-bottom:10px}
+.how.stepper .how-ex{margin-bottom:12px}
+@media(max-width:760px){.how.stepper .how-sticky .sec{font-size:24px}.how.stepper .how-ex{font-size:13.5px;gap:6px 10px}.how.stepper .stage{height:150px}}
 .linkish{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mahogany,#5C3D2E);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cta.close h2{font-size:clamp(28px,4vw,40px)}
 .tm{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.08em;letter-spacing:0;font-weight:inherit}
@@ -609,14 +629,14 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <div class="acts"><button type="button" class="btn js-intake">Tell us about your event</button><button type="button" class="btn ghost" data-goto="host">See a sample report</button></div>
 <ul class="proof" aria-label="What makes The Lab different"><li>Built around your goal</li><li>Each part weighed against what it cost</li><li>Next steps, plus a 30-day check-in</li></ul>
 </div>
-<div class="hero-art" aria-hidden="true"><div class="ha-card"><small>Sample report · made up</small><b class="ha-t">Monthly supper club</b><div class="ha-goal"><span>Goal</span>First-timers come back<em>On track</em></div><div class="ha-row"><em class="k">Keep</em>Family-style menu</div><div class="ha-row"><em class="f">Fix</em>Wait for food</div><div class="ha-row"><em class="t">Try</em>A greeter for first-timers</div><div class="ha-foot">30-day check-in booked</div></div><div class="ha-chip">No names. Answers combined.</div></div></div>
+<div class="hero-art"><div class="ha-photo"><img src="/community-toast.jpg" alt="Guests raising a toast at a Woven gathering" width="1776" height="1184" fetchpriority="high"></div><div class="ha-card" aria-hidden="true"><small>Sample report · made up</small><b class="ha-t">Monthly supper club</b><div class="ha-goal"><span>Goal</span>First-timers come back<em>On track</em></div><div class="ha-row"><em class="k">Keep</em>Family-style menu</div><div class="ha-row"><em class="f">Fix</em>Wait for food</div><div class="ha-row"><em class="t">Try</em>A greeter for first-timers</div><div class="ha-foot">30-day check-in booked</div></div><div class="ha-chip" aria-hidden="true">No names. Answers combined.</div></div>
+<div class="hero-ticker" aria-hidden="true"><div class="ticker-track"><span>Pop-ups</span><span>Supper clubs</span><span>Panels</span><span>Markets</span><span>Monthly series</span><span>Workshops</span><span>Dinners</span><span>Day parties</span><span>Brunches</span><span>Talks</span><span>Pop-ups</span><span>Supper clubs</span><span>Panels</span><span>Markets</span><span>Monthly series</span><span>Workshops</span><span>Dinners</span><span>Day parties</span><span>Brunches</span><span>Talks</span></div></div></div>
 
 <div class="grid">
-<!-- Event photos: put <img> tags inside this div. It stays hidden while empty. --><div class="s12 photo-slot event-photos top-photo"><img src="/community-toast.jpg" alt="Guests raising a toast at a Woven gathering" width="1776" height="1184"></div>
-<p class="s12 eyebrow">How it works</p><h2 class="s12 sec" id="o-works">From your goal to your next move.</h2>
+
 <div class="s12 how">
-<p class="how-ex"><span>Example · made up</span>Follow one monthly supper club, about 60 guests, through every step.</p>
-<div class="how-scroll"><div class="how-sticky"><div class="how-tabs" role="tablist" aria-label="Steps"><button type="button" role="tab" data-i="0"><i></i><span class="n">01</span><span class="l">Your goal</span></button><button type="button" role="tab" data-i="1"><i></i><span class="n">02</span><span class="l">Your form</span></button><button type="button" role="tab" data-i="2"><i></i><span class="n">03</span><span class="l">Guests answer</span></button><button type="button" role="tab" data-i="3"><i></i><span class="n">04</span><span class="l">Next steps</span></button></div>
+<div class="how-scroll"><div class="how-sticky"><p class="eyebrow">How it works</p><h2 class="sec" id="o-works">From your goal to your next move.</h2>
+<p class="how-ex"><span>Example · made up</span>Follow one monthly supper club, about 60 guests, through every step.</p><div class="how-tabs" role="tablist" aria-label="Steps"><button type="button" role="tab" data-i="0"><i></i><span class="n">01</span><span class="l">Your goal</span></button><button type="button" role="tab" data-i="1"><i></i><span class="n">02</span><span class="l">Your form</span></button><button type="button" role="tab" data-i="2"><i></i><span class="n">03</span><span class="l">Guests answer</span></button><button type="button" role="tab" data-i="3"><i></i><span class="n">04</span><span class="l">Next steps</span></button></div>
 <ol class="how-steps">
 <li class="hs"><div class="stage" aria-hidden="true"><div class="m-card"><small>Your goal</small><b>First-timers come back</b><small>You spend on</small><div class="m-tags"><i>Chef</i><i>Venue</i><i>DJ</i></div></div></div><div class="hs-body"><span class="hs-n">01</span><h3>Tell us your goal</h3><p>What you want guests to feel or do, and roughly what you spend on each part.</p><p class="unlike"><b>The Lab difference</b>Every answer is tied back to your goal and what you spend.</p></div></li>
 <li class="hs"><div class="stage ph" aria-hidden="true"><div class="m-phone"><small>Supper club</small><b>Which part made the night worth it?</b><span class="opt on">The chef's menu</span><span class="opt">The DJ</span><span class="opt">The space</span></div></div><div class="hs-body"><span class="hs-n">02</span><h3>We build your form</h3><p>About ten questions written for your event and your goal, in your brand's look. You share the link the same day or after.</p><p class="unlike"><b>The Lab difference</b>Written for your event, not picked from a template.</p></div></li>
@@ -650,14 +670,15 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <p>I'm invested in transforming how people experience Black and Brown brands, and I'm on a mission to change the narrative about what it means to invest in them. We can love supporting Black and Brown brands and hold a high standard at the same time.</p>
 <p>That's why I built Woven. Our community spaces run on trust, and trust grows when we ask the people we gather what they honestly think, then show them we listened. I want feedback to become part of the culture of our spaces: not a survey that gets filed away, but an honest loop that keeps all of us accountable to our communities.</p>
 <div class="sig"><img class="avatar" src="/thelab/founder-avatar.jpg" alt="" width="64" height="64" loading="lazy"><b>Simone A. Francis<small>Founder of Woven</small></b></div></div></div></div>
-<div class="s12 zone zone-dark zone-end" id="o-start"><div class="s12 ticker" aria-hidden="true"><div class="ticker-track"><span>Pop-ups</span><span>Supper clubs</span><span>Panels</span><span>Markets</span><span>Monthly series</span><span>Workshops</span><span>Dinners</span><span>Day parties</span><span>Brunches</span><span>Talks</span><span>Pop-ups</span><span>Supper clubs</span><span>Panels</span><span>Markets</span><span>Monthly series</span><span>Workshops</span><span>Dinners</span><span>Day parties</span><span>Brunches</span><span>Talks</span></div></div>
+<div class="s12 zone zone-dark zone-end" id="o-start">
 <div class="card s12 moves cta close"><h2>Your turn.</h2><p>Start with one experience. Tell us about it and bring the question you most need answered. It takes about a minute.</p>
 <button type="button" class="intake-btn js-intake" id="intake">Tell us about your event</button>
 <p class="alt">Prefer email? <a href="mailto:simone@wovenvillage.com">simone@wovenvillage.com</a></p><button type="button" id="see">See a sample report</button></div></div>
 <script async src="https://tally.so/widgets/embed.js"></script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var img=document.querySelector('.ha-photo img');if(!img)return;var t=0;function go(){t=0;var r=img.parentNode.getBoundingClientRect();if(r.bottom<0)return;img.style.transform='translateY('+Math.round(Math.min(r.height*0.08,scrollY*0.12))+'px) scale(1.02)'}addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(go)},{passive:true});go()})();</script>
 <script>(function(){var how=document.querySelector('#over .how');if(!how)return;var mq=matchMedia('(prefers-reduced-motion: reduce)'),tall=matchMedia('(min-height:600px)');if(mq.matches||!tall.matches)return;
 var wrap=how.querySelector('.how-scroll'),sticky=how.querySelector('.how-sticky'),steps=[].slice.call(how.querySelectorAll('.hs')),tabs=[].slice.call(how.querySelectorAll('.how-tabs button')),n=steps.length,per=0,cur=-1;
-how.classList.add('stepper');
+how.classList.add('stepper');if(sticky.offsetHeight>innerHeight-16){how.classList.remove('stepper');return}
 var off=12;function size(){per=Math.max(260,innerHeight*0.55);off=Math.max(12,Math.round((innerHeight-sticky.offsetHeight)/2));sticky.style.top=off+'px';wrap.style.height=(sticky.offsetHeight+per*(n-1)+40)+'px'}
 function set(i,f){if(i!==cur){cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i)})}tabs.forEach(function(t,k){t.style.setProperty('--p',(k<i?100:k>i?0:Math.round(f*100))+'%')})}
 function tick(){var top=wrap.getBoundingClientRect().top-off,y=Math.max(0,-top),x=y/per,i=Math.min(n-1,Math.floor(x)),f=i===n-1?Math.min(1,x-i):x-i;set(i,f)}

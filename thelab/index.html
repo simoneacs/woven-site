@@ -465,6 +465,35 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 .flow .unlike{font-size:13px;color:#7A5C4E;border-left:3px solid #C8956A;padding-left:9px;margin:0 0 12px}.flow .unlike b{color:#5C3D2E}
 .intake{background:#fff;border:1px solid #E0CEC0;border-radius:14px;padding:6px 14px;margin:14px 0 4px}.intake iframe{display:block;width:100%;border:0}
 .cta .alt{font-size:14px;color:#7A5C4E;margin:10px 0 0}
+.how-ex{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 18px;color:#7A5C4E;font-size:15px}
+.how-ex span{font:600 10.5px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#5C3D2E;color:#F5EFE8;border-radius:999px;padding:6px 11px 5px}
+.how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.hs{position:relative;background:#fff;border:1px solid #E0CEC0;border-radius:18px;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+.hs:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(92,61,46,.12)}
+.hs:not(:last-child)::after{content:"\2192";position:absolute;right:-16px;top:86px;width:28px;height:28px;border-radius:50%;background:#C8956A;color:#fff;display:grid;place-items:center;font:700 14px/1 'DM Sans',sans-serif;z-index:2;box-shadow:0 0 0 4px #F5EFE8}
+.stage{height:196px;border-radius:17px 17px 0 0;overflow:hidden;background:radial-gradient(120% 90% at 25% 15%,#FBF3EA 0,#F2E3D3 55%,#E8C4A4 140%);display:grid;place-items:center;padding:16px;border-bottom:1px solid #E0CEC0}
+.stage.ph{place-items:end center;padding-bottom:0}
+.stage small{font:600 9.5px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9C7B6A}
+.m-card{width:100%;max-width:200px;background:#fff;border-radius:12px;box-shadow:0 10px 24px rgba(92,61,46,.16);padding:13px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#3A2218;transform:rotate(-2deg)}
+.m-card.tilt{transform:rotate(2deg)}.m-card b{font-size:14px;margin-bottom:4px}
+.m-tags{display:flex;gap:5px;flex-wrap:wrap}.m-tags i{font-style:normal;background:#F5EFE8;border:1px solid #E0CEC0;border-radius:999px;padding:3px 9px}
+.m-phone{width:158px;height:172px;background:#fff;border:6px solid #3A2218;border-bottom:0;border-radius:24px 24px 0 0;padding:16px 11px 0;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:#3A2218;box-shadow:0 10px 24px rgba(92,61,46,.18)}
+.m-phone b{font-size:12.5px;line-height:1.25;margin:2px 0}
+.m-phone .opt{border:1px solid #E0CEC0;border-radius:8px;padding:5px 8px}.m-phone .opt.on{background:#5C3D2E;border-color:#5C3D2E;color:#F5EFE8}
+.m-phone .bar{height:6px;background:#F5EFE8;border-radius:99px;overflow:hidden}.m-phone .bar i{display:block;width:70%;height:100%;background:#C8956A}
+.m-phone .lock{font-size:10.5px;color:#2D5A4F;background:#E1F5EE;border-radius:6px;padding:5px 7px}
+.m-card .r{display:flex;align-items:center;gap:7px}
+.m-card .r em{font:600 9.5px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#fff;border-radius:4px;padding:4px 6px;min-width:34px;text-align:center}
+.r.keep em{background:#2D5A4F}.r.fix em{background:#C8956A}.r.try em{background:#5C3D2E}
+.hs-body{padding:18px 18px 20px;display:flex;flex-direction:column;flex:1}
+.hs-n{font:400 30px/1 Anton,sans-serif;color:#C8956A}
+.hs h3{margin:6px 0 6px;font-size:18px;color:#3A2218}
+.hs p{margin:0 0 14px;font-size:14.5px;color:#3A2218}
+.how .unlike{margin:auto 0 0;font-size:13px;color:#7A5C4E;background:#F7EBDF;border-radius:10px;padding:10px 12px}
+.how .unlike b{display:block;font:600 10.5px/1.2 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5C3D2E;margin-bottom:4px}
+@media(max-width:1020px){.how-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.hs::after{display:none}}
+@media(max-width:620px){.how-steps{grid-template-columns:1fr;gap:26px}.hs:not(:last-child)::after{display:grid;content:"\2193";right:auto;top:auto;left:50%;bottom:-23px;transform:translateX(-50%)}.stage{height:180px}}
+@media(prefers-reduced-motion:reduce){.hs,.hs:hover{transition:none;transform:none}}
 .linkish{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mahogany,#5C3D2E);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cta.close h2{font-size:clamp(28px,4vw,40px)}
 .tm{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.08em;letter-spacing:0;font-weight:inherit}
@@ -486,11 +515,14 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <div class="grid">
 <!-- Event photos: put <img> tags inside this div. It stays hidden while empty. --><div class="s12 photo-slot event-photos top-photo"><img src="/community-toast.jpg" alt="Guests raising a toast at a Woven gathering" width="1776" height="1184"></div>
 <h2 class="s12 sec" id="o-works">How it works</h2>
-<p class="s12 howlead">One made-up example runs through every step: <b>a monthly supper club with about 60 guests.</b></p>
-<div class="card s3 flow"><div class="step">1</div><h3>Tell us your goal</h3><p>What you want guests to feel or do, and roughly what you spend on each part.</p><p class="unlike"><b>Not in a free survey:</b> it never asks what you're trying to do or what it costs.</p><div class="peek" aria-hidden="true"><small>Supper club · made up</small><span class="chip">Goal: first-timers come back</span><span class="chip">Spends on: chef, venue, DJ</span></div></div>
-<div class="card s3 flow"><div class="step">2</div><h3>We build your form</h3><p>About ten questions written for your event and your goal, in your brand's look. You share the link the same day or after.</p><p class="unlike"><b>Not in a free survey:</b> no generic template. Every question ties back to your goal.</p><div class="peek" aria-hidden="true"><small>Supper club · made up</small><b>Would you come to the next one?</b><span class="opt on">Definitely</span><span class="opt">Probably</span><span class="opt">Not sure</span></div></div>
-<div class="card s3 flow"><div class="step">3</div><h3>Guests answer</h3><p>About two minutes on their phone. No names, and answers are combined before you see them.</p><p class="unlike"><b>Not in a free survey:</b> guests are more honest when no one can pick out their answers.</p><div class="peek" aria-hidden="true"><small>Supper club · made up</small><span class="bar"><i style="width:70%"></i></span><span class="cap">Question 7 of 10 · no names</span></div></div>
-<div class="card s3 flow"><div class="step">4</div><h3>You get next steps</h3><p>A short report on what to keep, fix and try, matched to what you spend. Then a 30-day check-in.</p><p class="unlike"><b>Not in a free survey:</b> you get decisions, not a pile of answers, and someone checks in.</p><div class="peek" aria-hidden="true"><small>Supper club · made up</small><span class="row"><em>Keep</em>the family-style menu</span><span class="row"><em>Fix</em>the wait for food</span><span class="row"><em>Try</em>a greeter for first-timers</span></div></div>
+<div class="s12 how">
+<p class="how-ex"><span>Example · made up</span>Follow one monthly supper club, about 60 guests, through every step.</p>
+<ol class="how-steps">
+<li class="hs"><div class="stage" aria-hidden="true"><div class="m-card"><small>Your goal</small><b>First-timers come back</b><small>You spend on</small><div class="m-tags"><i>Chef</i><i>Venue</i><i>DJ</i></div></div></div><div class="hs-body"><span class="hs-n">01</span><h3>Tell us your goal</h3><p>What you want guests to feel or do, and roughly what you spend on each part.</p><p class="unlike"><b>Not in a free survey</b>It never asks what you're trying to do or what it costs.</p></div></li>
+<li class="hs"><div class="stage ph" aria-hidden="true"><div class="m-phone"><small>Supper club</small><b>Would you come to the next one?</b><span class="opt on">Definitely</span><span class="opt">Probably</span><span class="opt">Not sure</span></div></div><div class="hs-body"><span class="hs-n">02</span><h3>We build your form</h3><p>About ten questions written for your event and your goal, in your brand's look. You share the link the same day or after.</p><p class="unlike"><b>Not in a free survey</b>No generic template. Every question ties back to your goal.</p></div></li>
+<li class="hs"><div class="stage ph" aria-hidden="true"><div class="m-phone"><small>Question 7 of 10</small><span class="bar"><i></i></span><b>What would make you bring a friend?</b><span class="lock">No names. Combined with everyone's.</span><span class="opt">Type your answer</span></div></div><div class="hs-body"><span class="hs-n">03</span><h3>Guests answer</h3><p>About two minutes on their phone. No names, and answers are combined before you see them.</p><p class="unlike"><b>Not in a free survey</b>Guests are more honest when no one can pick out their answers.</p></div></li>
+<li class="hs"><div class="stage" aria-hidden="true"><div class="m-card tilt"><small>Your next steps</small><span class="r keep"><em>Keep</em>Family-style menu</span><span class="r fix"><em>Fix</em>Wait for food</span><span class="r try"><em>Try</em>A greeter for first-timers</span></div></div><div class="hs-body"><span class="hs-n">04</span><h3>You get next steps</h3><p>A short report on what to keep, fix and try, matched to what you spend. Then a 30-day check-in.</p><p class="unlike"><b>Not in a free survey</b>You get decisions, not a pile of answers, and someone checks in.</p></div></li>
+</ol></div>
 <p class="s12 mid small seeboth"><button type="button" class="linkish" data-goto="host">See a full sample report</button> <span aria-hidden="true">·</span> <button type="button" class="linkish" data-goto="guest">Try the sample guest form</button></p>
 <h2 class="s12 sec" id="o-get">What you get</h2>
 <div class="card s12" data-show="4" data-more="See all 8" data-less="Show fewer"><div class="roi head"><span>What you learn</span><span>The decision it informs</span></div><div class="roi"><b>What each part cost next to how guests valued it</b><span>What to carry forward or reconsider</span></div><div class="roi"><b>What people hoped for next to what they got</b><span>Whether your promotion and your experience match</span></div><div class="roi"><b>How new and returning guests found you</b><span>Where to spend promotion time and money</span></div><div class="roi"><b>What was missing or made it harder to enjoy</b><span>What to address first</span></div><div class="roi"><b>Who wants more from you</b><span>Whether there is an audience for what you build next</span></div><div class="roi"><b>Who would invite someone</b><span>How much your guests could grow your audience</span></div><div class="roi"><b>Feedback for your collaborators</b><span>What guests said about your speakers, vendors, DJs, chefs, and other partners, shaped so you can share it with each of them</span></div><div class="roi"><b>Comments and themes, read together</b><span>Why people answered the way they did</span></div></div>

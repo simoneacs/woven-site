@@ -508,7 +508,7 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <main class="wrap">
   <section id="over">
 <div class="hero"><h1>Your guests know what worked. <span class="u">Do you?</span></h1><p>The Lab by Woven turns what your guests say into what to do next.</p><p class="examples">A pop-up, a dinner, a panel, a market, your monthly series. If you gather people, it's built for you.</p>
-<div class="acts"><a class="btn" href="mailto:simone@wovenvillage.com">Email us</a><button type="button" class="btn ghost" data-goto="host">See a sample report</button></div>
+<div class="acts"><button type="button" class="btn js-intake">Tell us about your event</button><button type="button" class="btn ghost" data-goto="host">See a sample report</button></div>
 <ul class="proof" aria-label="What makes The Lab different"><li>Built around your goal</li><li>Each part weighed against what it cost</li><li>Next steps, plus a 30-day check-in</li></ul>
 <p class="citywide"><span class="soonpill">Being built</span> How does your event stack up against others like it across New York City? We're building the way to find out.</p></div>
 <nav id="menu" aria-label="Overview sections"><button type="button" data-to="o-works">How it works</button><button type="button" data-to="o-get">What you get</button><button type="button" data-to="o-build">Building together</button><button type="button" data-to="o-diff">What sets us apart</button><button type="button" data-to="o-faq">Questions</button><button type="button" data-to="o-start">Get started</button></nav>
@@ -551,10 +551,10 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <div class="sig"><img class="avatar" src="/thelab/founder-avatar.jpg" alt="" width="64" height="64" loading="lazy"><b>Simone A. Francis<small>Founder of Woven</small></b></div></div></div>
 <h2 class="s12 sec" id="o-start">Get started</h2>
 <div class="card s12 moves cta close"><h2>Your turn.</h2><p>Start with one experience. Tell us about it and bring the question you most need answered. It takes about a minute.</p>
-<button type="button" class="intake-btn" id="intake">Tell us about your event</button>
+<button type="button" class="intake-btn js-intake" id="intake">Tell us about your event</button>
 <p class="alt">Prefer email? <a href="mailto:simone@wovenvillage.com">simone@wovenvillage.com</a></p><button type="button" id="see">See a sample report</button></div>
 <script async src="https://tally.so/widgets/embed.js"></script>
-<script>document.getElementById('intake').addEventListener('click',function(){if(window.Tally&&Tally.openPopup){Tally.openPopup('9N1RRK',{layout:'modal',width:560,hideTitle:true,overlay:true})}else{window.open('https://tally.so/r/9N1RRK','_blank','noopener')}});</script>
+<script>document.querySelectorAll('.js-intake').forEach(function(el){el.addEventListener('click',function(){if(window.Tally&&Tally.openPopup){Tally.openPopup('9N1RRK',{layout:'modal',width:560,hideTitle:true,overlay:true})}else{window.open('https://tally.so/r/9N1RRK','_blank','noopener')}})});</script>
 </div>
 </section>
   <section id="setup" hidden>

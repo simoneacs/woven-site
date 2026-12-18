@@ -87,6 +87,7 @@ var uuid = function(){
 // Standard "how did you hear" list used at every event, so results can be compared.
 var HEARD = ["Friend or family","Instagram","TikTok","Email or newsletter","An organization or partner","An event page like Posh or Eventbrite","Flyer or poster","Walked by"];
 var SCALE = ["Definitely","Probably","Not sure","Probably not","Definitely not"];
+var WORTH = ["More than worth it","Worth it","Not quite","It was free"];
 var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 var slug = (new URLSearchParams(location.search).get("e") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
@@ -114,11 +115,18 @@ function questions(ch, platform){
     {sec:"The experience", key:"got", q:"What did you actually get?", o:list(ch.hoped), solo:"None of these"},
     {sec:"The experience", key:"moments", q:"Which moments will you talk about?", o:list(ch.moments)},
     {sec:"The experience", key:"could_skip", q:"Which parts could you do without?", o:list(ch.moments), solo:"Keep it all"},
+    {sec:"The experience", key:"pay_extra", q:"Which part would you pay extra for?", o:list(ch.moments), solo:"None of these"},
     {sec:"How it felt", key:"harder", q:"What made it harder to enjoy?", o:list(ch.blocks).filter(function(x){ return x.toLowerCase() !== "nothing"; }), solo:"Nothing"},
     {sec:"How it felt", key:"feels", q:"You left feeling...", o:list(ch.feels)},
+    {sec:"Looking ahead", key:"worth", q:"Was it worth what you paid?", o:WORTH, one:true},
     {sec:"Looking ahead", key:"join_again", q:"Would you join something else from us?", o:SCALE, one:true},
     {sec:"Looking ahead", key:"invite", q:"Would you invite someone to the next offering?", o:SCALE, one:true}
-  ];
+  ].concat(special(ch));
+}
+// The organizer's own question. With answer choices it is a choice screen; without, guests write an answer on the last screen.
+function special(ch){
+  var q = typeof ch.extra_question === "string" ? ch.extra_question.trim() : "", o = uniq(list(ch.extra_options));
+  return q && o.length ? [{sec:"From the host", key:"special", q:q, o:o, one:!ch.extra_multi}] : [];
 }
 
 function buildScreens(){
@@ -126,13 +134,14 @@ function buildScreens(){
   questions(ch, event.rsvp_platform).forEach(function(q){ s.push({type:"choice", q:q}); });
   var xq = typeof ch.extra_question === "string" ? ch.extra_question.trim() : "";
   var fields = [];
-  if (xq) fields.push({key:"extra_answer", q:xq});
+  QCOUNT = s.length - 1;
+  if (xq && !special(ch).length) fields.push({key:"extra_answer", q:xq});
   fields.push({key:"comment", q:"What was missing, or what would you love to see next?"});
   s.push({type:"texts", fields:fields});
   s.push({type:"email"});
   return s;
 }
-var QCOUNT = 10;
+var QCOUNT = 12;
 
 function progress(){
   var total = screens.length - 1, n = Math.max(0, cur);
@@ -161,15 +170,15 @@ function choiceHtml(q){
 function render(dir){
   var sc = screens[cur], h = "";
   if (sc.type === "welcome") {
-    h = '<p class="kicker">The Lab by Woven</p><h1>' + esc(event.name) + '</h1><p class="lede">' + esc(event.welcome || "You were in the room. Tell us what resonated, what was missing, and what you'd love to see next.") + '</p>' +
+    h = '<p class="kicker">The Lab by Woven</p><h1>' + esc(event.name) + '</h1><p class="lede">' + esc(event.welcome || "You were there. Tell us what resonated, what was missing, and what you'd love to see next.") + '</p>' +
       '<div class="actions"><button type="button" class="ok" data-act="next">Start</button><span class="enter">press Enter &#8629;</span></div>' +
-      '<p class="fine">10 quick questions, about 2 minutes. Your answers stay anonymous and are combined with everyone else\'s before the host sees them.</p>';
+      '<p class="fine">' + QCOUNT + ' quick questions, about 2 minutes. Your answers stay anonymous and are combined with everyone else\'s before the host sees them.</p>';
   } else if (sc.type === "choice") {
     var q = sc.q;
     h = '<p class="kicker">' + esc(q.sec) + '</p><label class="q" id="ql">' + esc(q.q) + '</label><p class="hint">' + (q.one ? "Choose one" : "Choose as many as you like") + '</p>' + choiceHtml(q) +
       (q.one ? '' : '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><span class="enter">press Enter &#8629;</span></div>') + '<p class="msg" role="status"></p>';
   } else if (sc.type === "texts") {
-    h = '<p class="kicker">One more thing <span>Optional</span></p><p class="q">Anything else you\'d like to share?</p><p class="hint">Answer one, both, or neither.</p>' +
+    h = '<p class="kicker">One more thing <span>Optional</span></p><p class="q">Anything else you\'d like to share?</p><p class="hint">' + (sc.fields.length > 1 ? "Answer one, both, or neither." : "Write as much or as little as you like.") + '</p>' +
       sc.fields.map(function(f){ return '<label class="sub" for="ta-' + f.key + '">' + esc(f.q) + '</label><textarea id="ta-' + f.key + '" data-text="' + f.key + '" rows="2" maxlength="1000" placeholder="Type your answer here">' + esc(texts[f.key] || "") + '</textarea>'; }).join("") +
       '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><button type="button" class="skip" data-act="skip">Skip</button></div><p class="msg" role="status"></p>';
   } else if (sc.type === "email") {
@@ -357,7 +366,7 @@ async function start(){
   if (!ipad && saved && saved.id === event.id && saved.cur > 0 && Date.now() - saved.at < 6 * 3600 * 1000) {
     answers = saved.answers || {}; others = saved.others || {}; texts = saved.texts || {};
     resumeAt = Math.min(saved.cur, screens.length - 1);
-    $("main").innerHTML = '<div class="screen"><p class="kicker">Welcome back</p><h1>Pick up where you left off?</h1><p class="lede">You answered ' + answeredCount() + ' of 10 questions.</p>' +
+    $("main").innerHTML = '<div class="screen"><p class="kicker">Welcome back</p><h1>Pick up where you left off?</h1><p class="lede">You answered ' + answeredCount() + ' of ' + QCOUNT + ' questions.</p>' +
       '<div class="actions"><button type="button" class="ok" data-act="resume">Continue</button><button type="button" class="skip" data-act="restart">Start over</button></div>' +
       '<p class="fine">Not you? Tap Start over and the earlier answers are cleared from this phone.</p></div>';
     progress();

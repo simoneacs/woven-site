@@ -310,7 +310,7 @@ function eventForm(e, p){
   e = e || {status:"draft", choices:{}}; p = p || {};
   var ch = e.choices || {}, costs = p.part_costs || {};
   var moments = (ch.moments && ch.moments.length) ? ch.moments : tmplFor(e.event_type || "dinner").moments;
-  var hoped = (ch.hoped || []).filter(function(x){ return x !== p.goal_signal; });
+  var hoped = (ch.hoped || []).filter(function(x){ return x !== p.goal_signal && x !== p.goal2_signal; });
   var partRows = moments.concat(["", ""]).slice(0, Math.max(moments.length + 1, 4)).map(function(m, i){
     return '<div class="prow"><input class="pn" placeholder="Part ' + (i + 1) + '" value="' + esc(m) + '" aria-label="Part ' + (i + 1) + ' name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" value="' + esc(costs[m] != null ? costs[m] : "") + '" aria-label="Part ' + (i + 1) + ' cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button></div>';
   }).join("");
@@ -327,10 +327,13 @@ function eventForm(e, p){
     '<div><label for="e-guests">Expected guests</label><input id="e-guests" type="number" min="0" value="' + esc(p.expected_guests) + '"></div></div>' +
     '<div class="two"><div><label for="e-color">Brand color</label><input id="e-color" type="color" value="' + esc(e.brand_color || "#5C3D2E") + '"></div>' +
     '<div><label for="e-plat">Where guests RSVP or buy tickets</label><input id="e-plat" placeholder="Posh" value="' + esc(e.rsvp_platform) + '"></div></div>' +
-    '<label for="e-welcome">Welcome line (optional)</label><p class="hint">Leave blank to use: You were in the room. Tell us what resonated, what was missing, and what you\'d love to see next.</p><input id="e-welcome" value="' + esc(e.welcome) + '">' +
+    '<label for="e-welcome">Welcome line (optional)</label><p class="hint">Leave blank to use: You were there. Tell us what resonated, what was missing, and what you\'d love to see next.</p><input id="e-welcome" value="' + esc(e.welcome) + '">' +
     '<h3>What success looks like (private)</h3>' +
-    '<label for="p-goal">Their goal</label><input id="p-goal" placeholder="Guests meet someone new" value="' + esc(p.goal) + '">' +
-    '<label for="p-signal">What a guest would say if the goal happened</label><p class="hint">Short phrase. It becomes the first answer choice under "What did you come hoping for?"</p><input id="p-signal" placeholder="Meet new people" value="' + esc(p.goal_signal) + '">' +
+    '<p class="hint">Up to two goals. Each guest phrase becomes an answer choice under "What did you come hoping for?" and "What did you actually get?", so the report can show whether each goal happened.</p>' +
+    '<div class="two"><div><label for="p-goal">Goal 1</label><input id="p-goal" placeholder="Guests meet someone new" value="' + esc(p.goal) + '"></div>' +
+    '<div><label for="p-signal">What a guest would say if it happened</label><input id="p-signal" placeholder="Meet new people" value="' + esc(p.goal_signal) + '"></div></div>' +
+    '<div class="two"><div><label for="p-goal2">Goal 2 (optional)</label><input id="p-goal2" placeholder="First-timers want to come back" value="' + esc(p.goal2) + '"></div>' +
+    '<div><label for="p-signal2">What a guest would say if it happened</label><input id="p-signal2" placeholder="Find a group I want to keep seeing" value="' + esc(p.goal2_signal) + '"></div></div>' +
     '<div class="two"><div><label for="p-ask">The one thing they most want to know</label><input id="p-ask" value="' + esc(p.key_question) + '"></div>' +
     '<div><label for="p-next">What they are building toward</label><input id="p-next" value="' + esc(p.building_toward) + '"></div></div>' +
     '<label for="p-new">Anything new they are trying this time</label><input id="p-new" value="' + esc(p.new_this_time) + '">' +
@@ -340,11 +343,14 @@ function eventForm(e, p){
     '<label for="c-heard">Extra places it was promoted</label><p class="hint">Added to the standard list: friend or family, Instagram, TikTok, email or newsletter, an organization or partner, the RSVP site above, flyer or poster, and walked by.</p><input id="c-heard" value="' + esc((ch.heard_extra || []).join(", ")) + '">' +
     '<label for="c-blocks">What could make it harder to enjoy</label><input id="c-blocks" value="' + esc((ch.blocks || []).join(", ")) + '">' +
     '<label for="c-feels">Feelings to check</label><input id="c-feels" value="' + esc((ch.feels || []).join(", ")) + '">' +
-    '<label for="c-extra">One extra question for guests (optional)</label><input id="c-extra" placeholder="What would you like to see from us?" value="' + esc(ch.extra_question) + '">' +
+    '<h3>Their own question (optional)</h3><p class="hint">One question the organizer wants to ask their guests specifically. Add answer choices to make it a pick-from-a-list question that shows up as a chart in the answers. Leave choices blank and guests write an answer instead.</p>' +
+    '<label for="c-extra">The question</label><input id="c-extra" placeholder="Which day works best for the next one?" value="' + esc(ch.extra_question) + '">' +
+    '<div class="two"><div><label for="c-xopts">Answer choices (optional)</label><p class="hint">Separate with commas.</p><input id="c-xopts" placeholder="Friday, Saturday, Sunday" value="' + esc((ch.extra_options || []).join(", ")) + '"></div>' +
+    '<div><label for="c-xmulti">Guests can choose</label><p class="hint">&nbsp;</p><select id="c-xmulti"><option value="0">One answer</option><option value="1"' + (ch.extra_multi ? " selected" : "") + '>As many as they like</option></select></div></div>' +
     '<h3>Reporting (private)</h3>' +
     '<div class="two"><div><label for="p-sponsor">Sponsor or funder who will see results</label><input id="p-sponsor" value="' + esc(p.sponsor) + '"></div>' +
     '<div><label for="p-cares">What they care about</label><input id="p-cares" value="' + esc(p.sponsor_cares) + '"></div></div>' +
-    '<div class="three"><div><label for="p-send">Send the form to guests by</label><p class="hint">We suggest the same day or the next.</p><input id="p-send" type="date" value="' + esc(p.send_form_by) + '"></div>' +
+    '<div class="three"><div><label for="p-send">Send the form to guests by</label><p class="hint">We suggest the same day or after.</p><input id="p-send" type="date" value="' + esc(p.send_form_by) + '"></div>' +
     '<div><label for="p-due">Report promised by</label><p class="hint spacer">&nbsp;</p><input id="p-due" type="date" value="' + esc(p.report_due) + '"></div>' +
     '<div><label for="p-follow">30-day follow-up</label><p class="hint spacer">&nbsp;</p><input id="p-follow" type="date" value="' + esc(p.followup_date) + '"></div></div>' +
     '<label for="p-notes">Private notes</label><textarea id="p-notes" rows="2" placeholder="Access needs, sensitive topics, who to talk to">' + esc(p.notes) + '</textarea>' +
@@ -355,13 +361,20 @@ function eventForm(e, p){
     (e.id ? '<div class="danger-zone">' + delBtn("event") + '</div>' : "") + '</div>';
 }
 
-var QS = [["first_time","First time at one of their events?"],["heard","How they heard about it"],["hoped","What they came hoping for"],["got","What they actually got"],["moments","Moments they'll talk about"],["could_skip","Parts they could do without"],["harder","What made it harder to enjoy"],["feels","They left feeling"],["join_again","Would join something else from them"],["invite","Would invite someone next time"]];
+var QS = [["first_time","First time at one of their events?"],["heard","How they heard about it"],["hoped","What they came hoping for"],["got","What they actually got"],["moments","Moments they'll talk about"],["could_skip","Parts they could do without"],["pay_extra","Part they'd pay extra for"],["harder","What made it harder to enjoy"],["feels","They left feeling"],["worth","Was it worth what they paid"],["join_again","Would join something else from them"],["invite","Would invite someone next time"]];
 var SCALE = ["Definitely","Probably","Not sure","Probably not","Definitely not"];
+var WORTH = ["More than worth it","Worth it","Not quite","It was free"];
+// The organizer's own question counts as a choice question only when it has answer choices.
+function hasSpecial(ch){ return !!(ch.extra_question && (ch.extra_options || []).length); }
+function qsFor(ch){ return hasSpecial(ch) ? QS.concat([["special", ch.extra_question]]) : QS; }
 function optionsFor(k, ch){
   if (k === "first_time") return ["Yes, first time","No, I've been before"];
   if (k === "hoped" || k === "got") return (ch.hoped || []).concat(k === "got" ? ["None of these"] : []);
   if (k === "moments") return ch.moments || [];
   if (k === "could_skip") return (ch.moments || []).concat(["Keep it all"]);
+  if (k === "pay_extra") return (ch.moments || []).concat(["None of these"]);
+  if (k === "worth") return WORTH;
+  if (k === "special") return ch.extra_options || [];
   if (k === "harder") return (ch.blocks || []).filter(function(x){ return x.toLowerCase() !== "nothing"; }).concat(["Nothing"]);
   if (k === "feels") return ch.feels || [];
   if (k === "join_again" || k === "invite") return SCALE;
@@ -376,21 +389,28 @@ function answersView(){
   var stats = '<div class="ans-top"><div class="stat"><b>' + N + '</b><span>response' + (N === 1 ? "" : "s") + (exp ? " from about " + exp + " guests (" + Math.round(N / exp * 100) + "%)" : "") + '</span></div>';
   var yes = function(k){ return rs.filter(function(r){ return /^(Definitely|Probably)$/.test((r.answers || {})[k] || ""); }).length; };
   if (N) stats += '<div class="stat"><b>' + pct(rs.filter(function(r){ return (r.answers || {}).first_time === "Yes, first time"; }).length) + '%</b><span>first-timers</span></div>' +
+    (rs.some(function(r){ return (r.answers || {}).worth; }) ? (function(){ var paid = rs.filter(function(r){ var w = (r.answers || {}).worth; return w && w !== "It was free"; }), ok = paid.filter(function(r){ return /worth it$/i.test(r.answers.worth); }).length; return '<div class="stat"><b>' + (paid.length ? Math.round(ok / paid.length * 100) + "%" : "Free") + '</b><span>' + (paid.length ? "of those who paid said worth it" : "everyone who answered came free") + '</span></div>'; })() : "") +
     '<div class="stat"><b>' + pct(yes("join_again")) + '%</b><span>would join again</span></div><div class="stat"><b>' + pct(yes("invite")) + '%</b><span>would invite someone</span></div>';
   stats += '</div>';
+  // Each goal: share of guests who said they got its phrase. Same rule as the report: half or more is on track.
+  var pv = ed.priv || {}, goals = [[pv.goal, pv.goal_signal], [pv.goal2, pv.goal2_signal]].filter(function(g){ return g[0] && g[1]; });
+  if (N && goals.length) stats += '<h3>Their goals</h3>' + goals.map(function(g){
+    var hit = rs.filter(function(r){ var v = (r.answers || {}).got; return Array.isArray(v) && v.indexOf(g[1]) > -1; }).length, p2 = pct(hit);
+    return '<div class="q"><h4>' + esc(g[0]) + ' <span class="hint">' + (p2 >= 50 ? "On track" : p2 >= 33 ? "Partway" : "Not yet") + '</span></h4><div class="bar"><span>Said they got: ' + esc(g[1]) + '</span><i><em style="width:' + p2 + '%"></em></i><span>' + hit + ' · ' + p2 + '%</span></div></div>';
+  }).join("");
   var note = '<p class="notice">Guests were told their answers are combined before the host sees them. Share totals and themes with the organizer, not single answers or this spreadsheet.</p>';
-  var qs = QS.map(function(q){
+  var qs = qsFor(ch).map(function(q){
     var k = q[0], c = {}, order = optionsFor(k, ch).slice(), others = [];
     rs.forEach(function(r){
       var a = r.answers || {}, v = a[k]; (Array.isArray(v) ? v : v ? [v] : []).forEach(function(x){ if (order.indexOf(x) < 0) order.push(x); c[x] = (c[x] || 0) + 1; });
       if (a[k + "_other"]) others.push(a[k + "_other"]);
     });
-    if (k !== "join_again" && k !== "invite" && k !== "first_time") order.sort(function(a, b){ return (c[b] || 0) - (c[a] || 0); });
-    return '<div class="q"><h4>' + esc(q[1]) + '</h4>' + order.map(function(o){ var n = c[o] || 0; return '<div class="bar"><span>' + esc(o) + '</span><i><em style="width:' + pct(n) + '%"></em></i><span>' + n + ' · ' + pct(n) + '%</span></div>'; }).join("") +
+    if (["join_again","invite","first_time","worth"].indexOf(k) < 0) order.sort(function(a, b){ return (c[b] || 0) - (c[a] || 0); });
+    return '<div class="q"><h4>' + (k === "special" ? "Their own question: " : "") + esc(q[1]) + '</h4>' + order.map(function(o){ var n = c[o] || 0; return '<div class="bar"><span>' + esc(o) + '</span><i><em style="width:' + pct(n) + '%"></em></i><span>' + n + ' · ' + pct(n) + '%</span></div>'; }).join("") +
       (others.length ? '<p class="hint" style="margin-top:6px">Their own words:</p><ul class="quotes">' + others.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' : "") + '</div>';
   }).join("");
   var texts = function(key, title){ var t = rs.map(function(r){ return (r.answers || {})[key]; }).filter(Boolean); return t.length ? '<h3>' + esc(title) + ' (' + t.length + ')</h3><ul class="quotes">' + t.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : ""; };
-  var words = (ch.extra_question ? texts("extra_answer", ch.extra_question) : "") + texts("comment", "What was missing, or what they'd love to see next");
+  var words = (ch.extra_question && !hasSpecial(ch) ? texts("extra_answer", "Their own question: " + ch.extra_question) : "") + texts("comment", "What was missing, or what they'd love to see next");
   var em = ed.emails || [];
   var emails = '<div class="card"><h2>Interested in Woven membership (' + em.length + ')</h2><p class="hint">Guests who left an email. These are stored apart from the answers, so they can\'t be matched to anyone\'s feedback.</p>' +
     (em.length ? '<ol class="emails">' + em.map(function(x){ return '<li>' + esc(x.email) + '</li>'; }).join("") + '</ol><div class="actions"><button type="button" class="ghost" data-act="copy-emails">Copy all emails</button><button type="button" class="ghost" data-act="dl-emails">Download emails</button></div>' : '<p class="hint">None yet.</p>') + '<p class="msg" id="emsg"></p></div>';
@@ -449,21 +469,24 @@ async function saveEvent(){
     var n = r.querySelector(".pn").value.trim(), c = r.querySelector(".pc").value;
     if (n && parts.indexOf(n) < 0) { parts.push(n); if (c !== "") costs[n] = +c; }
   });
-  var signal = $("p-signal").value.trim().replace(/,/g, "");
-  var hoped = csv([signal, $("c-hoped").value].join(","));
+  var signal = $("p-signal").value.trim().replace(/,/g, ""), signal2 = $("p-signal2").value.trim().replace(/,/g, "");
+  var hoped = csv([signal, signal2, $("c-hoped").value].join(","));
   var closeVal = $("e-close").value;
   var ev = {organizer_id:$("e-org").value || null, event_type:$("e-type").value, name:$("e-name").value.trim(), slug:slugify($("e-slug").value),
     event_date:$("e-date").value || null, is_recurring:$("e-rec").value === "1", brand_color:$("e-color").value,
     rsvp_platform:$("e-plat").value.trim() || null, welcome:$("e-welcome").value.trim() || null, status:$("e-status").value,
     closes_at:closeVal ? new Date(closeVal).toISOString() : null, copied_from:e.copied_from || null,
-    choices:{hoped:hoped, heard_extra:csv($("c-heard").value), moments:parts, blocks:csv($("c-blocks").value), feels:csv($("c-feels").value), extra_question:$("c-extra").value.trim()}};
+    choices:{hoped:hoped, heard_extra:csv($("c-heard").value), moments:parts, blocks:csv($("c-blocks").value), feels:csv($("c-feels").value), extra_question:$("c-extra").value.trim(), extra_options:csv($("c-xopts").value), extra_multi:$("c-xmulti").value === "1"}};
   if (!ev.name) return fmsg("Add the name guests see.");
+  if ($("p-goal2").value.trim() && !signal2) return fmsg("Add what a guest would say if goal 2 happened.");
+  if (ev.choices.extra_options.length && !ev.choices.extra_question) return fmsg("Add their own question, or clear its answer choices.");
+  if (ev.choices.extra_options.length === 1) return fmsg("Give their own question at least two answer choices, or none.");
   if (!ev.slug) return fmsg("Add a link name.");
   if (ev.status === "open") {
     if (parts.length < 2) return fmsg("Add at least two parts of the experience before opening the form.");
     if (!hoped.length || !ev.choices.blocks.length || !ev.choices.feels.length) return fmsg("Fill in the answer choices before opening the form.");
   }
-  var priv = {part_costs:costs, goal:$("p-goal").value.trim() || null, goal_signal:signal || null, key_question:$("p-ask").value.trim() || null,
+  var priv = {part_costs:costs, goal:$("p-goal").value.trim() || null, goal_signal:signal || null, goal2:$("p-goal2").value.trim() || null, goal2_signal:signal2 || null, key_question:$("p-ask").value.trim() || null,
     building_toward:$("p-next").value.trim() || null, new_this_time:$("p-new").value.trim() || null, expected_guests:$("e-guests").value ? +$("e-guests").value : null,
     sponsor:$("p-sponsor").value.trim() || null, sponsor_cares:$("p-cares").value.trim() || null, send_form_by:$("p-send").value || null, report_due:$("p-due").value || null,
     followup_date:$("p-follow").value || null, notes:$("p-notes").value.trim() || null};
@@ -527,9 +550,9 @@ document.addEventListener("click", async function(ev){
   else if (act === "cal-today") { S.cal = null; S.calSel = null; render(); }
   else if (act === "cal-all") { S.calSel = null; render(); }
   else if (act === "dl-answers") {
-    var ed = S.editing, cols = QS.map(function(q){ return q[0]; });
-    var hdr = ["Answered"].concat(QS.map(function(q){ return q[1]; }), QS.map(function(q){ return q[1] + " (own words)"; }), ed.row.choices && ed.row.choices.extra_question ? [ed.row.choices.extra_question] : [], ["What was missing, or what they'd love to see next"]);
-    var lines = (ed.resp || []).map(function(r){ var a = r.answers || {}; return [day((r.answered_at || r.submitted_at || "").slice(0, 10))].concat(cols.map(function(k){ return a[k]; }), cols.map(function(k){ return a[k + "_other"]; }), ed.row.choices && ed.row.choices.extra_question ? [a.extra_answer] : [], [a.comment]).map(csvCell).join(","); });
+    var ed = S.editing, ech = ed.row.choices || {}, eqs = qsFor(ech), cols = eqs.map(function(q){ return q[0]; }), xtext = ech.extra_question && !hasSpecial(ech);
+    var hdr = ["Answered"].concat(eqs.map(function(q){ return q[1]; }), eqs.map(function(q){ return q[1] + " (own words)"; }), xtext ? [ech.extra_question] : [], ["What was missing, or what they'd love to see next"]);
+    var lines = (ed.resp || []).map(function(r){ var a = r.answers || {}; return [day((r.answered_at || r.submitted_at || "").slice(0, 10))].concat(cols.map(function(k){ return a[k]; }), cols.map(function(k){ return a[k + "_other"]; }), xtext ? [a.extra_answer] : [], [a.comment]).map(csvCell).join(","); });
     download(ed.row.slug + "-answers.csv", [hdr.map(csvCell).join(",")].concat(lines).join("\n")); fmsg("Spreadsheet downloaded.");
   }
   else if (act === "dl-emails") { var ed2 = S.editing; download(ed2.row.slug + "-interested-emails.csv", "Email\n" + (ed2.emails || []).map(function(x){ return csvCell(x.email); }).join("\n")); $("emsg").textContent = "Emails downloaded."; }
@@ -543,7 +566,7 @@ document.addEventListener("click", async function(ev){
     var src = S.editing.row, sp = S.editing.priv || {};
     S.editing = {kind:"event", row:{organizer_id:src.organizer_id, event_type:src.event_type, name:src.name, slug:src.slug + "-2", is_recurring:src.is_recurring, brand_color:src.brand_color,
       rsvp_platform:src.rsvp_platform, welcome:src.welcome, status:"draft", copied_from:src.id, choices:JSON.parse(JSON.stringify(src.choices || {}))},
-      priv:{part_costs:sp.part_costs, goal:sp.goal, goal_signal:sp.goal_signal, key_question:sp.key_question, building_toward:sp.building_toward, expected_guests:sp.expected_guests, sponsor:sp.sponsor, sponsor_cares:sp.sponsor_cares}};
+      priv:{part_costs:sp.part_costs, goal:sp.goal, goal_signal:sp.goal_signal, goal2:sp.goal2, goal2_signal:sp.goal2_signal, key_question:sp.key_question, building_toward:sp.building_toward, expected_guests:sp.expected_guests, sponsor:sp.sponsor, sponsor_cares:sp.sponsor_cares}};
     render(); fmsg("This is a copy. Update the date, link name, and anything new, then save.");
   }
 });

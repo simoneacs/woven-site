@@ -38,7 +38,7 @@ button:disabled{opacity:.5;cursor:default}
 .filters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
 .filters button{border:1px solid var(--line);background:var(--card);font-size:11px;padding:4px 8px;min-height:26px}
 .filters button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
-.counts{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:10px}
+.counts{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:10px}
 .counts div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
 .counts b{display:block;font-size:16px}.counts span{font-size:10px;color:var(--mid)}
 h2{font-size:14px;margin:0 0 8px}
@@ -143,7 +143,8 @@ input[type=color]{height:46px;padding:4px}
 .counts{gap:10px;margin-bottom:16px}
 .counts div{border:0;border-radius:16px;padding:12px 6px 10px;box-shadow:0 6px 18px rgba(58,34,24,.06);position:relative;overflow:hidden}
 .counts div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}
-.counts div:nth-child(1)::after{background:var(--linen)}.counts div:nth-child(2)::after,.counts div:nth-child(3)::after{background:var(--sienna)}.counts div:nth-child(4)::after,.counts div:nth-child(5)::after{background:var(--ok)}
+.counts div:nth-child(1)::after{background:var(--linen)}.counts div:nth-child(2)::after,.counts div:nth-child(3)::after,.counts div:nth-child(4)::after{background:var(--sienna)}.counts div:nth-child(5)::after,.counts div:nth-child(6)::after{background:var(--ok)}
+.item.st-no_reply::before{background:#8A2E1F}.chip.no_reply{background:#F7E1DC;color:#8A2E1F}
 .counts b{font:400 30px/1 Anton,sans-serif;color:var(--ink)}
 .counts span{font:500 10.5px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .filters{gap:6px;margin-bottom:14px}
@@ -197,7 +198,7 @@ var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, fun
 var csv = function(t){ var s = {}; return String(t || "").split(",").map(function(x){ return x.trim(); }).filter(function(x){ var k = x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); };
 var day = function(d){ return d ? new Date(d + "T12:00").toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : ""; };
 
-var STAGES = [["suggested","Suggested"],["contacted","Contacted"],["replied","Replied"],["yes","Yes"],["booked","Booked"],["not_now","Not now"]];
+var STAGES = [["suggested","Suggested"],["contacted","Contacted"],["no_reply","No reply"],["replied","Replied"],["yes","Yes"],["booked","Booked"],["not_now","Not now"]];
 var KINDS = ["market","dinner","party","panel","workshop","launch","pop-up","series","other"];
 var FEELS = "Connected, Inspired, Relaxed, Rushed, Underwhelmed";
 // Starter answer choices by event type. Every choice can be edited before the form opens.
@@ -379,6 +380,8 @@ function orgForm(o){
     '<label for="o-name">Name</label><input id="o-name" value="' + esc(o.name) + '">' +
     '<div class="two"><div><label for="o-stage">Stage</label><select id="o-stage">' + STAGES.map(function(s){ return '<option value="' + s[0] + '"' + (o.stage === s[0] ? " selected" : "") + '>' + s[1] + '</option>'; }).join("") + '</select></div>' +
     '<div><label for="o-kind">Type</label><select id="o-kind"><option value="">Not set</option>' + KINDS.map(function(k){ return '<option' + (o.kind === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select></div></div>' +
+    '<div class="two"><div><label for="o-track">What you are tracking</label><select id="o-track"><option value="event">One event</option><option value="partner"' + (o.track === "partner" ? " selected" : "") + '>A brand or organizer (long-term)</option></select></div>' +
+    '<div><label for="o-contacted">Last reached out</label><input id="o-contacted" type="date" value="' + esc(o.contacted_on) + '"><p class="hint">Set when you choose Contacted. After 14 days with no reply it moves to No reply.</p></div></div>' +
     (o.id && (o.contact_email || o.instagram || o.website) ? '<p class="contacts">' + (o.contact_email ? '<a href="mailto:' + esc(o.contact_email) + '">Email</a>' : '') + (o.instagram ? '<a href="' + esc(igUrl(o.instagram)) + '" target="_blank" rel="noopener">Instagram</a>' : '') + (o.website ? '<a href="' + esc(webUrl(o.website)) + '" target="_blank" rel="noopener">Website</a>' : '') + '</p>' : '') +
     '<div class="two"><div><label for="o-next">Next event</label><input id="o-next" value="' + esc(o.next_event_name) + '"></div><div><label for="o-nextdate">Event date</label><input id="o-nextdate" type="date" value="' + esc(o.next_event_date) + '"></div></div>' +
     '<div class="two"><div><label for="o-email">Email</label><input id="o-email" type="email" value="' + esc(o.contact_email) + '"></div><div><label for="o-ig">Instagram</label><input id="o-ig" placeholder="@handle" value="' + esc(o.instagram) + '"></div></div>' +
@@ -554,7 +557,7 @@ function fmsg(t){ var m = $("fmsg"); if (m) m.textContent = t; }
 async function saveOrg(){
   var o = S.editing.row || {};
   var row = {name:$("o-name").value.trim(), stage:$("o-stage").value, kind:$("o-kind").value || null, contact:$("o-contact").value.trim() || null,
-    sponsor:$("o-sponsor").value.trim() || null, contact_email:$("o-email").value.trim() || null, instagram:$("o-ig").value.trim() || null, website:$("o-web").value.trim() || null, next_event_name:$("o-next").value.trim() || null, next_event_date:$("o-nextdate").value || null, brand_color:(!o.brand_color && $("o-color").value.toLowerCase() === "#5c3d2e") ? null : $("o-color").value, source_url:$("o-source").value.trim() || null, notes:$("o-notes").value.trim() || null};
+    sponsor:$("o-sponsor").value.trim() || null, contact_email:$("o-email").value.trim() || null, instagram:$("o-ig").value.trim() || null, website:$("o-web").value.trim() || null, next_event_name:$("o-next").value.trim() || null, next_event_date:$("o-nextdate").value || null, brand_color:(!o.brand_color && $("o-color").value.toLowerCase() === "#5c3d2e") ? null : $("o-color").value, source_url:$("o-source").value.trim() || null, track:$("o-track").value, contacted_on:$("o-contacted").value || null, notes:$("o-notes").value.trim() || null};
   if (!row.name) return fmsg("Add a name.");
   if (row.contact_email && !$("o-email").checkValidity()) return fmsg("Check the email address.");
   fmsg("Saving...");

@@ -701,6 +701,82 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 #guest textarea,#guest input[type=email]{border-radius:14px;min-height:52px;font-size:16px}
 #guest .optin{border-radius:16px;padding:18px}
 #guest .sec{font:500 12px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C8956A;margin-top:8px}
+/* what sets us apart: visual */
+#over .vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,28px);align-items:stretch;margin-bottom:8px}
+.vs-side{border-radius:22px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.vs-free{background:#ECE6DF;border:1px dashed #CDBFB2}
+.vs-lab{background:#3D2719;color:#F5EFE8;box-shadow:0 24px 50px rgba(58,34,24,.25)}
+.vs-h{margin:0;font:500 12px/1 Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8C7B6E}
+.vs-lab .vs-h{color:#E8C4A4}
+.vs-cap{margin:auto 0 0;font:400 clamp(24px,2.6vw,34px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#9C8B7E}
+.vs-lab .vs-cap{color:#F5EFE8}
+.vs-sheet{position:relative;background:#F7F4F0;border-radius:12px;padding:10px;font-size:12.5px;color:#8C7B6E;filter:grayscale(1)}
+.vs-sheet .r{display:grid;grid-template-columns:.6fr .4fr .7fr 1.4fr;border-bottom:1px solid #E2DAD2}
+.vs-sheet .r:last-of-type{border-bottom:0}
+.vs-sheet i{font-style:normal;padding:7px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-sheet .h i{font-weight:700;color:#A89A8E;font-size:11px}
+.vs-sheet .pie{position:absolute;right:12px;bottom:-16px;width:58px;height:58px;border-radius:50%;background:conic-gradient(#BDB2A8 0 40%,#D6CDC4 0 70%,#E6DFD8 0);border:3px solid #ECE6DF}
+.vs-rep{background:#fff;color:#3A2218;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.vs-rep small{font:500 10.5px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9C7B6A}
+.vr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:8px 10px;background:#F5EFE8;border-radius:10px}
+.vr em{grid-row:span 2;font:500 11px/1 Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;padding:6px 8px;border-radius:6px;color:#fff}
+.vr em.k{background:#2D5A4F}.vr em.f{background:#C8956A}.vr em.t{background:#5C3D2E}
+.vr b{font-size:14px}.vr span{font-size:12px;color:#7A5C4E}
+.vs-mid{display:grid;place-items:center}
+.vs-mid span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#C8956A;color:#fff;font:400 20px/1 Anton,sans-serif;text-transform:uppercase;box-shadow:0 10px 24px rgba(200,149,106,.4)}
+#over .vs-card{background:#fff;border:1px solid var(--border);border-radius:22px;padding:clamp(18px,3vw,36px)}
+.vs-rows{list-style:none;margin:0;padding:0}
+.vs-rows li{display:grid;grid-template-columns:48px minmax(0,1fr) 40px minmax(0,1.25fr);gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--border)}
+.vs-rows li:first-child{padding-top:4px}
+.vs-rows .ic{width:48px;height:48px;border-radius:14px;background:#F5EFE8;display:grid;place-items:center;color:#5C3D2E}
+.vs-rows .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vs-rows li.star .ic{background:#E1F5EE;color:#2D5A4F}
+.vs-rows small{display:block;font:500 10.5px/1 Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.vs-rows .was{color:#9C7B6A;font-size:14.5px;line-height:1.45}
+.vs-rows .was small{color:#B4A091}
+.vs-rows .now{font-weight:600;color:#3A2218;font-size:15.5px;line-height:1.45;background:#F5EFE8;border-radius:14px;padding:14px 16px}
+.vs-rows .now small{color:#C8956A}
+.vs-rows li.star .now{background:#E1F5EE}.vs-rows li.star .now small{color:#2D5A4F}
+.vs-rows .arr{height:2px;background:linear-gradient(90deg,#E0CEC0,#C8956A);position:relative;transform-origin:left}
+.vs-rows .arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid #C8956A;border-right:0}
+@media(prefers-reduced-motion:no-preference){
+ .vs-card.rvi .vs-rows li{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+ .vs-card.rvi .vs-rows .arr{transform:scaleX(0);transition:transform .6s ease .25s}
+ .vs-card.rvi.in .vs-rows li{opacity:1;transform:none}.vs-card.rvi.in .vs-rows .arr{transform:none}
+ .vs-card.rvi.in .vs-rows li:nth-child(2){transition-delay:.15s}.vs-card.rvi.in .vs-rows li:nth-child(3){transition-delay:.3s}.vs-card.rvi.in .vs-rows li:nth-child(4){transition-delay:.45s}
+ .vs.rvi .vs-lab{transform:translateY(24px);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1) .2s,opacity .7s ease .2s}
+ .vs.rvi .vs-mid span{transform:scale(.3);transition:transform .5s cubic-bezier(.3,1.6,.5,1) .5s}
+ .vs.rvi.in .vs-lab{transform:none;opacity:1}.vs.rvi.in .vs-mid span{transform:none}
+}
+@media(max-width:760px){#over .vs{grid-template-columns:1fr}.vs-mid{margin:-26px 0;position:relative;z-index:1}.vs-mid span{width:48px;height:48px;font-size:17px}
+ .vs-rows li{grid-template-columns:40px minmax(0,1fr);gap:10px 14px}.vs-rows .ic{width:40px;height:40px;grid-row:span 2}.vs-rows .arr{display:none}.vs-rows .now{grid-column:2}}
+
+/* beyond the numbers: match other report cards */
+#report .reason{background:#fff;border:1px solid var(--border);border-radius:20px;padding:clamp(20px,2.4vw,30px)}
+#report .reason .gaptop{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+#report .money{border:1px solid var(--border);border-left:4px solid #C8956A}
+#report .money p:not(.mid):not(.diffnote){font-size:16px;line-height:1.6}
+#report #spend.more .sp{grid-template-columns:1.5fr repeat(5,1fr)}
+@media(max-width:720px){#report #spend.more .sp{grid-template-columns:repeat(3,1fr)}}
+/* report: goals up front */
+#report .goals{padding:clamp(22px,3vw,36px);border:2px solid #C8956A;background:linear-gradient(135deg,#fff 55%,#F8EEE4)}
+#report .goals-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;margin-bottom:16px}
+#report .goals-h h2{font:400 clamp(26px,3vw,36px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:var(--mahogany)}
+#goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.gl{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.gl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.gl-top b{font-size:clamp(17px,1.6vw,20px);line-height:1.3;color:#3A2218}
+.gs{flex:none;font:500 11px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+.gs.good{background:#E1F5EE;color:#1D4C40}.gs.mid{background:#F8EEE4;color:#8A5A36}.gs.low{background:#F5E1DC;color:#8A3A2A}
+.gl-row{display:flex;align-items:center;gap:14px;margin:14px 0 8px}
+.gl-pc{font:400 clamp(36px,3.6vw,48px)/1 Anton,sans-serif;color:var(--mahogany);min-width:2.6ch}
+.gl-bar{position:relative;flex:1;height:10px;background:#F0E6DC;border-radius:99px}
+.gl-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#C8956A,#5C3D2E)}
+.gl-bar em{position:absolute;top:-5px;bottom:-5px;width:2px;background:#9C7B6A;opacity:.6}
+@media(prefers-reduced-motion:no-preference){#report:not([hidden]) .gl-bar i{animation:glgrow 1.1s cubic-bezier(.2,.8,.2,1) .3s both}@keyframes glgrow{from{width:0}}}
+/* comparison callout after the move */
+.vs-card .apart-callout{margin:24px 0 6px;padding:4px 0 4px 18px;border-left:3px solid var(--sienna);font-size:clamp(16px,1.8vw,19px);line-height:1.5;font-weight:600;color:var(--mahogany);max-width:68ch}
+.vs-card p.small{margin-top:14px}
 .linkish{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mahogany,#5C3D2E);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cta.close h2{font-size:clamp(28px,4vw,40px)}
 .tm{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.08em;letter-spacing:0;font-weight:inherit}
@@ -741,7 +817,12 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <ol class="path"><li><span class="when">Now</span><b>Your report</b>What worked, what didn't, and what to do next, for every event.</li><li><span class="when">When you host again</span><b>Compare with yourself</b>See what changed from one event to the next.</li><li class="soon"><span class="when">Being built</span><b>Compare across New York City</b>Know whether your results are strong for an event like yours, learn what guests value at similar events, and show sponsors and funders where you stand.</li></ol>
 <p class="mid small">Join early and your feedback shapes which comparisons we build first. Comparisons only use combined, anonymous answers, and only once enough similar events take part.</p></div></div>
 <p class="s12 eyebrow">What sets us apart</p><h2 class="s12 sec" id="o-diff">Free tools collect answers. We start where they stop.</h2>
-<div class="card s12"><div class="roi head"><span>A free form</span><span>The Lab by Woven<sup class="tm">&trade;</sup></span></div><div class="roi star"><span>Broad benchmarks from other surveys, some for a fee</span><b>Planned: as more organizers join, whether your results are strong for an event like yours, compared with similar events across New York City (combined, anonymous)</b></div><div class="roi"><span>A template, or whatever you think to ask</span><b>Questions built around your goal, with one answer that shows whether it happened</b></div><div class="roi"><span>Charts and counts of each answer. Grouping comments into themes is often a paid feature.</span><b>Each part of your event next to what it cost and how guests valued it, with the comments read together</b></div><div class="roi"><span>Results you read and act on alone</span><b>A report with next steps and how you'll know each one worked, then a 30-day check-in on what you've put to use</b></div><p class="apart-callout">A free form tells you what guests said. The Lab tells you what to do about it. If you just want to say thank you, a free form is enough. If you're deciding what to build, fund, or change next, that's where we come in.</p><p class="mid small">Based on a December 2026 look at Google Forms, Tally, Typeform, SurveyMonkey, Luma, Eventbrite and Posh. Features and plans change.</p></div>
+<div class="s12 vs" aria-hidden="true">
+<div class="vs-side vs-free"><p class="vs-h">A free form</p><div class="vs-sheet"><div class="r h"><i>Q1</i><i>Q2</i><i>Q3</i><i>Q4</i></div><div class="r"><i>Yes</i><i>4</i><i>Food</i><i>It was good!</i></div><div class="r"><i>No</i><i>3</i><i>DJ</i><i>long wait</i></div><div class="r"><i>Yes</i><i>5</i><i>Food</i><i>loved it</i></div><div class="r"><i>Yes</i><i>2</i><i>Space</i><i>—</i></div><div class="r"><i>No</i><i>4</i><i>Food</i><i>too loud</i></div><div class="pie"></div></div><p class="vs-cap">What guests said.</p></div>
+<div class="vs-mid"><span>vs</span></div>
+<div class="vs-side vs-lab"><p class="vs-h">The Lab by Woven<sup class="tm">&trade;</sup></p><div class="vs-rep"><small>Illustrative</small><div class="vr"><em class="k">Keep</em><b>Shared tables</b><span>$200 · 63% called it a moment</span></div><div class="vr"><em class="f">Fix</em><b>Wait for food</b><span>42% named it</span></div><div class="vr"><em class="t">Try</em><b>A greeter for first-timers</b><span>Check in 30 days</span></div></div><p class="vs-cap">What to do about it.</p></div>
+</div>
+<div class="card s12 vs-card"><ol class="vs-rows"><li class="star"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="was"><small>A free form</small>Broad benchmarks from other surveys, some for a fee</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>Planned: as more organizers join, whether your results are strong for an event like yours, compared with similar events across New York City (combined, anonymous)</b></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="was"><small>A free form</small>A template, or whatever you think to ask</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>Questions built around your goal, with one answer that shows whether it happened</b></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><span class="was"><small>A free form</small>Charts and counts of each answer. Grouping comments into themes is often a paid feature.</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>Each part of your event next to what it cost and how guests valued it, with the comments read together</b></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 4-4M4 15l2 2 4-4M13 7h7M13 15h7"/></svg></span><span class="was"><small>A free form</small>Results you read and act on alone</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>A report with next steps and how you'll know each one worked, then a 30-day check-in on what you've put to use</b></li></ol><p class="apart-callout">A free form tells you what guests said. The Lab tells you what to do about it. If you just want to say thank you, a free form is enough. If you're deciding what to build, fund, or change next, that's where we come in.</p><p class="mid small">Based on a December 2026 look at Google Forms, Tally, Typeform, SurveyMonkey, Luma, Eventbrite and Posh. Features and plans change.</p></div>
 <p class="s12 ctarow"><button type="button" class="cta-sm js-intake">Tell us about your event</button></p>
 <div class="s12 zone zone-white"><p class="s12 eyebrow">Questions</p><h2 class="s12 sec" id="o-faq">Questions, answered.</h2>
 <div class="s7 whylist faq">
@@ -776,7 +857,7 @@ function set(i,f){if(i!==cur){cur=i;steps.forEach(function(s,k){s.classList.togg
 function tick(){var top=wrap.getBoundingClientRect().top-off,y=Math.max(0,-top),x=y/per,i=Math.min(n-1,Math.floor(x)),f=i===n-1?Math.min(1,x-i):x-i;set(i,f)}
 tabs.forEach(function(t,k){t.addEventListener('click',function(){var r=wrap.getBoundingClientRect().top+scrollY-off;scrollTo({top:r+k*per+2,behavior:'smooth'})})});
 var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',function(){size();tick()});size();tick()})();</script>
-<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=[].slice.call(document.querySelectorAll('#over .eyebrow,#over .sec,#over .grid .card,#over .ctarow,#over .whylist,#over .build .path'));els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('rvi')});var t=0;function check(){t=0;els=els.filter(function(el){if(!el.classList.contains('rvi'))return false;if(el.getBoundingClientRect().top<innerHeight*0.94){el.classList.add('in');return false}return true});if(!els.length){removeEventListener('scroll',on);removeEventListener('resize',on)}}function on(){if(!t)t=requestAnimationFrame(check)}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);check()})();</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=[].slice.call(document.querySelectorAll('#over .eyebrow,#over .sec,#over .grid .card,#over .ctarow,#over .whylist,#over .build .path,#over .vs'));els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('rvi')});var t=0;function check(){t=0;els=els.filter(function(el){if(!el.classList.contains('rvi'))return false;if(el.getBoundingClientRect().top<innerHeight*0.94){el.classList.add('in');return false}return true});if(!els.length){removeEventListener('scroll',on);removeEventListener('resize',on)}}function on(){if(!t)t=requestAnimationFrame(check)}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);check()})();</script>
 <script>document.querySelectorAll('.js-intake').forEach(function(el){el.addEventListener('click',function(){if(window.Tally&&Tally.openPopup){Tally.openPopup('9N1RRK',{layout:'modal',width:560,hideTitle:true,overlay:true})}else{window.open('https://tally.so/r/9N1RRK','_blank','noopener')}})});</script>
 </div>
 </section>
@@ -807,12 +888,14 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
     <div class="top"><div><span class="tag" id="rtag">Sample data</span><h1 class="host"></h1><p class="mid" id="meta"></p></div><p class="mid small" id="rnote">Illustrative example, not real event data</p></div>
     <div class="lens"><span><b>What to look for:</b> parts marked <span class="diff">The Lab difference</span> are what a free form doesn't give you.</span><button type="button" class="jump" data-goto="guest">See the guest form behind this report &rarr;</button></div>
     <div class="grid">
+      <div class="card s12 goals" id="goalcard"><div class="goals-h"><h2>Your goals</h2><p class="mid small">Set with you before the event. On track means half or more said it happened.</p></div><div id="goals"></div></div>
       <div class="card s12 line"><h2>The bottom line</h2><p class="diffnote"><span class="diff">The Lab difference</span> Measured against the goal the host named before the event.</p><p id="bottom"></p><p class="mid small" id="goal"></p></div>
       <div id="kpis" style="display:contents"></div>
       <h2 class="s12 sec" id="nexth">What to do next</h2><p class="diffnote s12"><span class="diff">The Lab difference</span> Each step comes with the number to beat next time.</p>
       <div class="s12 plan" id="plan"></div>
       <h2 class="s12 sec">Your spend</h2>
       <div class="card s12"><h2>Where your money landed</h2><p class="diffnote"><span class="diff">The Lab difference</span> Weighs what each part cost against what guests remembered.</p><p class="mid small" id="costnote">Costs come from the host beforehand. These are sample figures.</p><div id="spend"></div><p class="mid small">Resonated: half or more called it a moment and under 10% could do without it. Reconsider: a quarter or more could do without it and under 35% called it a moment. Everything else: mixed. A signal to discuss, not a verdict.</p></div>
+      <div class="card s12" id="worthcard"><h2>Was it worth the price?</h2><p class="diffnote"><span class="diff">The Lab difference</span>Price is read next to what guests valued and what they would pay extra for, not asked on its own.</p><div id="worth"></div><p class="insight" id="worthnote"></p></div>
       <h2 class="s12 sec">What guests told us</h2>
       <div class="card s6"><h2>Hoped for vs. got</h2><p class="diffnote"><span class="diff">The Lab difference</span> Asks what guests came for and what they got, so you see the gap.</p><p class="mid small">Guests who answered. Pale bar: came hoping for it. Solid bar: got it.</p><div id="gap"></div></div>
       <div class="card s6"><h2>How people found you</h2><p class="diffnote"><span class="diff">The Lab difference</span> Splits new guests from returning ones by where they heard about you.</p><p class="mid small">Where to put promotion time and money</p><div id="heard"></div><p class="insight" id="heardnote"></p></div>
@@ -837,7 +920,7 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
           <li><b>Quick on a phone.</b> One question at a time, about two minutes, and it keeps answers if the signal drops.</li>
           <li><b>Private by design.</b> Guests never see costs, answers are combined, and emails are kept apart.</li>
           </ul><button type="button" class="jump" data-goto="host">See the report these answers become &rarr;</button></div>
-        <p class="mid small intro">10 quick questions, about two minutes, then an optional comment. The notes marked &rarr; are for you, not guests.</p>
+        <p class="mid small intro">12 quick questions, about two minutes, then an optional comment. The notes marked &rarr; are for you, not guests.</p>
         <div id="qs"></div>
         <div id="extra"></div>
         <fieldset><label for="hostnote">What was missing, or what would you love to see from us? (optional)</label><textarea id="hostnote" rows="2"></textarea></fieldset>
@@ -861,8 +944,10 @@ const hosts=[
 {name:"Harbor & Fig Dinner",c:"#1F4B63",t:"#EAF1F5",meta:"Recurring community dinner · 24 of 40 guests answered (60%)",n:24,
  bottom:"Guests valued the shared tables most. The wait and the closing remarks are what to address first.",
  goalText:"Your goal: guests meet someone new. 14 of 24 (58%) say they did.",
+ goals:[["Guests meet someone new",14,24,"said they met someone new"],["First-timers want to come back",12,14,"of first-timers said they would definitely or probably come again"]],
  came:21,got:19,first:14,invite:18,
- moments:[["Arrival and welcome",6,3,150],["First course",9,1,900],["Shared table conversation",15,0,200],["Closing remarks",5,9,300]],
+ moments:[["Arrival and welcome",6,3,150],["First course",9,1,900],["Shared table conversation",15,0,200],["Closing remarks",5,9,300]],more:[1,11,6,0],
+ worth:[["More than worth it",9],["Worth it",11],["Not quite",4],["It was free",0]],worthnote:"20 of 24 (83%) said the dinner was worth what they paid. The first course cost the most, and 11 would pay extra for it, so a premium seat or course could cover the cost.",
  hoped:[["Meet new people",15,14],["Good food",11,17],["Learn something",6,4],["Try something new",8,9]],
  heard:[["Friend or family",13,9],["Instagram",8,4],["Host email",5,0],["Flyer or poster",1,1]],
  heardnote:"9 of 14 new guests found you through friends or family. Build personal invitations into your next promotion.",
@@ -878,8 +963,10 @@ const hosts=[
 {name:"Marigold Hour Party",c:"#6B2D5C",t:"#F5EBF2",meta:"Recurring party · 36 of 90 guests answered (40%)",n:36,
  bottom:"The DJ set carried the night. The lines and the photo booth are what to address first.",
  goalText:"Your goal: guests meet someone new. 12 of 36 (33%) say they did.",
+ goals:[["Guests meet someone new",12,36,"said they met someone new"],["Guests bring a friend next time",27,36,"said they would definitely or probably invite someone"]],
  came:31,got:30,first:21,invite:27,
- moments:[["Arrival and door",3,2,200],["DJ set",25,0,500],["Dance floor",17,1,150],["Photo booth",7,12,450]],
+ moments:[["Arrival and door",3,2,200],["DJ set",25,0,500],["Dance floor",17,1,150],["Photo booth",7,12,450]],more:[2,18,5,0],
+ worth:[["More than worth it",10],["Worth it",17],["Not quite",9],["It was free",0]],worthnote:"27 of 36 (75%) said the party was worth what they paid. Half would pay extra for the DJ set and none for the photo booth, the second most expensive part.",
  hoped:[["Dance to good music",30,29],["Meet new people",18,12],["Celebrate with friends",20,26],["Food and drinks",9,6]],
  heard:[["Friend or family",20,12],["Instagram",15,10],["Group chat",8,4],["Flyer or poster",2,1]],
  heardnote:"12 of 21 new guests found you through friends or family. Give guests an easy invite to pass along.",
@@ -895,8 +982,10 @@ const hosts=[
 {name:"Open Ledger Panel",once:true,c:"#2F5233",t:"#EDF3EC",meta:"One-time panel · 28 of 60 guests answered (47%)",n:28,
  bottom:"The conversation and audience questions resonated. Guests wanted more time to ask and more advice to take with them.",
  goalText:"Your goal: guests leave with advice they can use. 15 of 28 (54%) say they did.",
+ goals:[["Guests leave with advice they can use",15,28,"said they got advice they can use"],["Guests want a follow-up session",23,28,"said they would definitely or probably join something else"]],
  came:23,got:25,first:19,invite:20,
- moments:[["Check-in and welcome",2,1,100],["Opening presentation",3,11,400],["Panel conversation",18,0,800],["Audience questions",15,0,0],["Reception",11,3,350]],
+ moments:[["Check-in and welcome",2,1,100],["Opening presentation",3,11,400],["Panel conversation",18,0,800],["Audience questions",15,0,0],["Reception",11,3,350]],more:[0,0,9,7,4],
+ worth:[["More than worth it",4],["Worth it",6],["Not quite",1],["It was free",17]],worthnote:"17 of 28 came for free. 9 would pay for more of the panel conversation and 7 for longer audience questions, a sign a paid follow-up session could work.",
  hoped:[["Practical advice",24,15],["Learn from the speakers",18,23],["Meet new people",16,13],["Find resources",10,5]],
  heard:[["LinkedIn",12,9],["Friend or colleague",10,7],["Host email",9,3],["Instagram",4,3]],
  heardnote:"9 of 19 new guests found you on LinkedIn. Put new-audience effort there.",
@@ -959,11 +1048,14 @@ function load(i){
  $("rnote").textContent=h.custom&&!h.practice?"":"Illustrative example, not real event data";
  $("costnote").textContent="Costs come from the host beforehand."+(h.custom&&!h.practice?"":" These are sample figures.");
  for(const[id,k]of[["meta","meta"],["bottom","bottom"],["goal","goalText"],["room","room"],["res","res"],["sponsor","sponsor"],["heardnote","heardnote"]])$(id).textContent=h[k];
+ {const G=h.goals||[];$("goalcard").hidden=!G.length;$("goal").hidden=!!G.length;
+  $("goals").innerHTML=G.map(([l,v,of,says])=>{const pc=of?Math.round(100*v/of):0,st=pc>=50?["On track","good"]:pc>=33?["Partway","mid"]:["Not yet","low"];
+   return `<div class="gl"><div class="gl-top"><b>${l}</b><span class="gs ${st[1]}">${st[0]}</span></div><div class="gl-row"><span class="gl-pc">${pc}%</span><div class="gl-bar"><i style="width:${pc}%"></i><em style="left:50%"></em></div></div><p class="mid small">${v} of ${of} ${says}</p></div>`}).join("");}
  $("kpis").innerHTML=[["Want more from you",h.came,"said definitely or probably"],["Got what they came for",h.got,"got at least one thing they hoped for"],["New to you",h.first,"were with you for the first time"],["Would invite someone",h.invite||0,"would definitely or probably invite someone"]].map(([a,v,c])=>`<div class="card s3 kpi"><h2>${a}</h2><div class="num">${amt(v,n)}</div><p class="mid small">${v} of ${n} ${c}</p></div>`).join("");
  $("nexth").textContent=h.once?"What to do with this":"What to do next";
  $("followup").textContent=h.once?"What have you put to use? We look at how these findings are informing what you are building now.":"What have you put to use? We look at what changed, and compare answers when you host it again.";
  $("plan").innerHTML=h.plan.map((a,k)=>`<article class="card act2"><div class="head"><span class="n${h.once?" word":""}">${h.once?a[4]:"0"+(k+1)}</span><span class="chip">${a[3]}</span></div><h3>${a[0]}</h3><p class="do">${a[2]}</p><dl><dt>Why</dt><dd>${a[1]}</dd>${h.once?"":`<dt>It worked if</dt><dd>${a[4]}</dd>`}</dl></article>`).join("");
- $("spend").innerHTML=h.moments.map(([l,m,d,c])=>{const[v,k]=verdict(m,d,n);return `<div class="sp"><b>${l}</b><div><small>${h.custom&&!h.practice?"Cost":"Sample cost"}</small>${c===""?"Not given":"$"+(+c).toLocaleString("en-US")}</div><div><small>Called it a moment</small>${amt(m,n)}</div><div><small>Could do without</small>${amt(d,n)}</div><div><span class="chip ${k}">${v}</span></div></div>`}).join("");
+ $("spend").innerHTML=h.moments.map(([l,m,d,c],i)=>{const[v,k]=verdict(m,d,n);return `<div class="sp"><b>${l}</b><div><small>${h.custom&&!h.practice?"Cost":"Sample cost"}</small>${c===""?"Not given":"$"+(+c).toLocaleString("en-US")}</div><div><small>Called it a moment</small>${amt(m,n)}</div><div><small>Could do without</small>${amt(d,n)}</div>${h.more?`<div><small>Would pay extra</small>${amt(h.more[i]||0,n)}</div>`:""}<div><span class="chip ${k}">${v}</span></div></div>`}).join("");$("spend").classList.toggle("more",!!h.more);$("worthcard").hidden=!h.worth;if(h.worth){$("worth").innerHTML=bars(h.worth,n);$("worthnote").textContent=h.worthnote||""}
  $("gap").innerHTML=h.hoped.map(([l,a,b])=>`<div class="bar"><div><span>${l}</span><span>${amt(a,n)} hoped, ${amt(b,n)} got</span></div>${track(a,n,"pale")}${track(b,n)}</div>`).join("");
  $("heard").innerHTML=h.heard.map(([l,a,f])=>`<div class="bar"><div><span>${l}</span><span>${a} guest${a===1?"":"s"}, ${f} new</span></div>${track(a,n)}</div>`).join("");
  $("moments").innerHTML=bars(h.moments,n);$("feels").innerHTML=bars(h.feels,n);$("blocks").innerHTML=bars(h.blocks,n);
@@ -977,15 +1069,17 @@ function load(i){
   ["The experience","What did you actually get?",names(h.hoped),0,"None of these"],
   ["","Which moments will you talk about?",names(h.moments)],
   ["","Which parts could you do without?",names(h.moments),0,"Keep it all"],
+  ["","Which part would you pay extra for?",names(h.moments),0,"None of these"],
   ["","What made it harder to enjoy?",names(h.blocks).filter(x=>x!=="Nothing"),0,"Nothing"],
   ["","You left feeling...",names(h.feels)],
-  ["Looking ahead","Would you join something else from us?",["Definitely","Probably","Not sure","Probably not","Definitely not"],1],
+  ["Looking ahead","Was it worth what you paid?",["More than worth it","Worth it","Not quite","It was free"],1],
+  ["","Would you join something else from us?",["Definitely","Probably","Not sure","Probably not","Definitely not"],1],
   ["","Would you invite someone to the next offering?",["Definitely","Probably","Not sure","Probably not","Definitely not"],1]];
  $("form").reset();$("msg").textContent="";
  $("qs").innerHTML=Q.map(([sec,q,o,one,solo])=>{const btn=(t,x="")=>`<button type="button" aria-pressed="false"${x}>${t}</button>`;
   return `${sec?`<h3 class="part">${sec}</h3>`:""}<fieldset${one?" data-one":""}><legend>${q}</legend><p class="mid small hint">${one?"Choose one":"Choose all that apply"}</p><div class="opts">${o.map(t=>btn(t)).join("")}${solo?btn(solo," data-solo"):""}${one?"":btn("Something else",' class="other"')}</div>${one?"":`<input class="write" type="text" maxlength="120" placeholder="Write it in" aria-label="Write in your own answer: ${q}" hidden>`}</fieldset>`}).join("");
 }
-{const FEEDS=["New to you","How people found you","Hoped for vs. got","Hoped for vs. got","Where your money landed","Where your money landed","What to do next","How people left feeling","Want more from you, and your sponsor line","Would invite someone"];
+{const FEEDS=["New to you","How people found you","Hoped for vs. got","Hoped for vs. got","Where your money landed","Where your money landed","Where your money landed","What to do next","How people left feeling","Worth the price","Want more from you, and your sponsor line","Would invite someone"];
  const tag=()=>$("qs").querySelectorAll("fieldset").forEach((f,i)=>{if(!f.querySelector(".feeds")&&FEEDS[i])f.querySelector(".hint").insertAdjacentHTML("afterend",`<p class="feeds">In the report: ${FEEDS[i]}</p>`)});
  tag();new MutationObserver(tag).observe($("qs"),{childList:true});}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){view(g.dataset.goto);scrollTo(0,0);}});
@@ -997,7 +1091,7 @@ $("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
 $("form").addEventListener("submit",e=>{e.preventDefault();const em=$("email"),qs=[...$("qs").querySelectorAll("fieldset")];
  const done=qs.every(f=>f.querySelector('[aria-pressed="true"]'));
  const blank=qs.some(f=>{const w=f.querySelector(".write");return w&&!w.hidden&&!w.value.trim()});
- $("msg").textContent=!done?"Choose an answer for each of the ten questions.":blank?"Add your write-in, or unselect Something else.":(em.value&&!em.checkValidity())?"Check your email address, or leave it blank.":"Thank you. This is a demo, so nothing was sent or saved.";});
+ $("msg").textContent=!done?"Choose an answer for each question.":blank?"Add your write-in, or unselect Something else.":(em.value&&!em.checkValidity())?"Check your email address, or leave it blank.":"Thank you. This is a demo, so nothing was sent or saved.";});
 let shown="over";
 function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over").hidden=v!=="over";$("setup").hidden=v!=="setup";$("report").hidden=v!=="host"||mine;$("pending").hidden=v!=="host"||!mine;$("guest").hidden=v!=="guest";$("events").hidden=v==="over"||v==="setup";
  [["vOver","over"],["vHost","host"],["vGuest","guest"],["vSetup","setup"]].forEach(([i,k])=>$(i).setAttribute("aria-pressed",k===v));}
@@ -1068,6 +1162,7 @@ function report(v,R){
   meta:[once?"One-time":"Recurring",v.sType,day(v.sDate),size?`${n} of ${size} guests answered (${pct(n,size)}%)`:`${n} guests answered`].filter(Boolean).join(" · "),
   bottom:R.bottom||"Add your bottom line in Setup, under After: add results.",
   goalText:`Your goal: ${v.sGoal}. ${g(`hoped|${sig}|1`)} of ${n} said they got: ${sig}.`,
+  goals:[[esc(v.sGoal),g(`hoped|${sig}|1`),n,`said they got: ${esc(sig)}`]],
   moments:v.parts.map(([l,c])=>[esc(l),g(`moments|${l}|0`),g(`moments|${l}|1`),c]),
   hoped:L.hoped.map(l=>[esc(l),g(`hoped|${l}|0`),g(`hoped|${l}|1`)]),heard,
   heardnote:src&&src[1]?`Most first-time guests who answered came through ${src[0]} (${src[1]} of ${g("first")}).`:"",

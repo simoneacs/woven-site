@@ -19,7 +19,7 @@
 /* Layout: app bar, then a dashboard grid (KPI row, charts, insights, actions); guest survey sits in a narrow column. Single light look. */
 :root{--bg:#F7F5F2;--card:#fff;--ink:#241A15;--mid:#6B5D55;--line:#E8E1DA;--soft:#F1EDE8;--mahogany:#5C3D2E;--moss:#2D5A4F;--pale:#E1F5EE;--brand:#1F4B63;--tint:#EAF1F5;color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'DM Sans',system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{background:var(--card);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding-block:12px}
 .logo{font:600 17px 'DM Sans',system-ui,sans-serif;color:var(--mahogany)}
@@ -514,27 +514,84 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 #over .eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:#C8956A}
 #over .eyebrow+.sec{margin-top:0;font-size:clamp(26px,3.6vw,42px);line-height:1.05;max-width:24ch}
 #over .eyebrow+.sec::before{display:none}
-#over .band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:clamp(8px,2vw,20px) 0 clamp(36px,5vw,56px);margin:26px 0 4px;background:var(--bb);box-shadow:0 0 0 100vmax var(--bb);clip-path:inset(0 -100vmax)}
-#over .band+.band{margin-top:-16px}#over .band-white{--bb:#fff}
-#over .band-dark{--bb:#3D2719}
-#over .band-dark .sec{color:#F5EFE8}#over .band-dark .eyebrow{color:#E8C4A4}#over .band-dark .eyebrow::before{background:#E8C4A4}
-#over .band-dark .build{background:transparent;border:0;padding:0;box-shadow:none}
-#over .band-dark .build .lead{color:#F5EFE8}#over .band-dark .build>p.mid{color:#E8C4A4}
-#over .band-white #o-get+.card .roi:not(.head){background:#FBF7F2}
+#over .zone{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding:clamp(8px,2vw,20px) 0 clamp(36px,5vw,56px);margin:26px 0 4px;background:var(--bb);box-shadow:0 0 0 100vmax var(--bb);clip-path:inset(0 -100vmax)}
+#over .zone+.zone{margin-top:-16px}#over .zone-white{--bb:#fff}
+#over .zone-dark{--bb:#3D2719}
+#over .zone-dark .sec{color:#F5EFE8}#over .zone-dark .eyebrow{color:#E8C4A4}#over .zone-dark .eyebrow::before{background:#E8C4A4}
+#over .zone-dark .build{background:transparent;border:0;padding:0;box-shadow:none}
+#over .zone-dark .build .lead{color:#F5EFE8}#over .zone-dark .build>p.mid{color:#E8C4A4}
+#over .zone-white #o-get+.card .roi:not(.head){background:#FBF7F2}
 @media(min-width:961px){#o-get+.card{grid-template-columns:repeat(3,minmax(0,1fr))}}
-#over .band-white .why-item{background:#FBF7F2}
 .ctarow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:6px 0 0}
 #over .cta-sm{min-height:46px;padding:0 22px;border-radius:999px;border:0;background:#5C3D2E;color:#F5EFE8;font:600 14.5px/1 'DM Sans',sans-serif;cursor:pointer;margin-right:4px}
 #over .cta-sm:hover{background:#3A2218}
-#over .band-end{padding:clamp(40px,7vw,80px) 0;margin-bottom:-48px;position:relative;overflow:visible}
-#over .band-end .card.cta{background:transparent!important;padding:0 0 4px;position:relative;z-index:1}
-.pol{margin:0;background:#fff;padding:7px 7px 22px;border-radius:4px;box-shadow:0 14px 30px rgba(0,0,0,.35);width:clamp(130px,13vw,170px)}
-.pol img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
-@media(min-width:980px){.pol{position:absolute;top:50%}.pol-l{left:2%;transform:translateY(-56%) rotate(-6deg)}.pol-r{right:2%;transform:translateY(-44%) rotate(5deg)}}
-@media(max-width:979px){#over .band-end{justify-items:center}.pol{grid-column:span 6;width:min(150px,40vw)}.pol-l{justify-self:end;transform:rotate(-5deg)}.pol-r{justify-self:start;transform:rotate(4deg)}#over .band-end .card.cta{grid-column:1/-1}}
+#over .zone-end{padding:clamp(40px,7vw,80px) 0;margin-bottom:-48px;position:relative;overflow:visible}
+#over .zone-end .card.cta{background:transparent!important;padding:0 0 4px;position:relative;z-index:1}
 .rvi{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rvi.in{opacity:1;transform:none}
 .hs.rvi:nth-child(2){transition-delay:.08s}.hs.rvi:nth-child(3){transition-delay:.16s}.hs.rvi:nth-child(4){transition-delay:.24s}
 .hs.rvi.in:hover{transform:translateY(-3px)}
+/* motion pass */
+.how-tabs{display:none}
+.how.stepper .how-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.how-tabs button{position:relative;display:flex;align-items:baseline;gap:8px;min-height:46px;padding:14px 2px 6px;background:none;border:0;text-align:left;cursor:pointer;color:#9C7B6A;font:600 15px/1.2 'DM Sans',sans-serif}
+.how-tabs button i{position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:#E0CEC0;overflow:hidden}
+.how-tabs button i::after{content:"";position:absolute;inset:0;width:var(--p,0%);background:#C8956A}
+.how-tabs .n{font:400 16px/1 Anton,sans-serif;color:#C8956A}
+.how-tabs button[aria-selected="true"]{color:#3A2218}
+.how.stepper .how-scroll{position:relative}
+.how.stepper .how-sticky{position:sticky;top:12px;padding:6px 0 10px}
+.how.stepper .how-steps{display:grid;grid-template-columns:1fr;gap:0}
+.how.stepper .hs{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.how.stepper .hs.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.how.stepper .hs::after{display:none!important}
+.how.stepper .hs:hover{transform:none;box-shadow:none}
+.how.stepper .stage{height:auto;min-height:340px;border-radius:17px 0 0 17px;border-bottom:0;border-right:1px solid #E0CEC0}
+.how.stepper .stage .m-card{max-width:260px;font-size:14px;transform:rotate(-2deg) scale(1.08)}
+.how.stepper .stage .m-card.tilt{transform:rotate(2deg) scale(1.08)}
+.how.stepper .stage.ph .m-phone{width:200px;height:250px;font-size:13px}
+.how.stepper .stage.ph .m-phone b{font-size:15px}
+.how.stepper .hs-body{padding:clamp(22px,3vw,40px);justify-content:center}
+.how.stepper .hs-n{font-size:44px}
+.how.stepper .hs h3{font:400 clamp(26px,3vw,36px)/1.05 Anton,sans-serif;text-transform:uppercase;color:#5C3D2E;margin:8px 0 10px}
+.how.stepper .hs p{font-size:16px}
+.how.stepper .how .unlike,.how.stepper .unlike{margin-top:14px}
+.how.stepper .hs.on .m-card,.how.stepper .hs.on .m-phone{animation:pop .6s ease both}
+@keyframes pop{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@media(max-width:760px){
+ .how.stepper .how-tabs{gap:6px}.how-tabs .l{display:none}.how-tabs button{justify-content:center}
+ .how.stepper .hs{grid-template-columns:1fr}
+ .how.stepper .stage{min-height:0;height:170px;border-radius:17px 17px 0 0;border-right:0;border-bottom:1px solid #E0CEC0}
+ .how.stepper .stage .m-card{transform:rotate(-2deg)}.how.stepper .stage .m-card.tilt{transform:rotate(2deg)}
+ .how.stepper .stage.ph .m-phone{width:158px;height:150px;font-size:11.5px}.how.stepper .stage.ph .m-phone b{font-size:12.5px}
+ .how.stepper .hs-body{padding:16px 18px 18px}.how.stepper .hs-n{font-size:30px}
+ .how.stepper .hs h3{font-size:24px;margin:4px 0 6px}.how.stepper .hs p{font-size:14.5px;margin-bottom:10px}
+ .how.stepper .unlike{margin-top:4px}
+}
+/* hero report card builds itself */
+@media(prefers-reduced-motion:no-preference){
+ .ha-card>*{animation:pop .5s ease both}
+ .ha-card>:nth-child(2){animation-delay:.1s}.ha-card>:nth-child(3){animation-delay:.25s}.ha-card>:nth-child(4){animation-delay:.45s}.ha-card>:nth-child(5){animation-delay:.6s}.ha-card>:nth-child(6){animation-delay:.75s}.ha-card>:nth-child(7){animation-delay:.95s}
+ .ha-chip{animation:pop .5s ease 1.2s both,float 4s ease-in-out 1.7s infinite}
+ @keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+}
+/* Building together: the path draws itself */
+#over .zone-dark .build .path{position:relative;padding-top:18px}
+#over .zone-dark .build .path::before,#over .zone-dark .build .path::after{content:"";position:absolute;left:0;top:0;height:3px;border-radius:3px}
+#over .zone-dark .build .path::before{right:0;background:rgba(232,196,164,.22)}
+#over .zone-dark .build .path::after{width:0;background:linear-gradient(90deg,#C8956A,#E8C4A4);transition:width 1.6s ease .2s}
+#over .zone-dark .build .path.in::after,#over .zone-dark .build .path:not(.rvi)::after{width:100%}
+.build .path.rvi li{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.build .path.rvi.in li{opacity:1;transform:none}
+.build .path.rvi.in li:nth-child(2){transition-delay:.45s}.build .path.rvi.in li:nth-child(3){transition-delay:.9s}
+.build .path li.soon .when::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#2D5A4F;margin-right:6px;vertical-align:1px}
+@media(prefers-reduced-motion:no-preference){.build .path li.soon .when::before{animation:pulse 1.8s ease-out infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,90,79,.5)}100%{box-shadow:0 0 0 9px rgba(45,90,79,0)}}}
+/* closing: moving strip of event types */
+.ticker{overflow:hidden;margin:0 calc(50% - 50vw) 8px;padding:14px 0;border-top:1px solid rgba(232,196,164,.25);border-bottom:1px solid rgba(232,196,164,.25);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker-track{display:flex;width:max-content;gap:0}
+.ticker span{font:400 clamp(20px,2.4vw,28px)/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#E8C4A4;padding:0 18px;white-space:nowrap}
+.ticker span::after{content:"\2726";margin-left:36px;color:#C8956A;font-size:.6em;vertical-align:.3em}
+@media(prefers-reduced-motion:no-preference){.ticker-track{animation:tick 38s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
+#over .zone-end{padding-top:clamp(18px,3vw,28px)}
 .linkish{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mahogany,#5C3D2E);font:600 14px 'DM Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cta.close h2{font-size:clamp(28px,4vw,40px)}
 .tm{font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.08em;letter-spacing:0;font-weight:inherit}
@@ -559,23 +616,24 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <p class="s12 eyebrow">How it works</p><h2 class="s12 sec" id="o-works">From your goal to your next move.</h2>
 <div class="s12 how">
 <p class="how-ex"><span>Example · made up</span>Follow one monthly supper club, about 60 guests, through every step.</p>
+<div class="how-scroll"><div class="how-sticky"><div class="how-tabs" role="tablist" aria-label="Steps"><button type="button" role="tab" data-i="0"><i></i><span class="n">01</span><span class="l">Your goal</span></button><button type="button" role="tab" data-i="1"><i></i><span class="n">02</span><span class="l">Your form</span></button><button type="button" role="tab" data-i="2"><i></i><span class="n">03</span><span class="l">Guests answer</span></button><button type="button" role="tab" data-i="3"><i></i><span class="n">04</span><span class="l">Next steps</span></button></div>
 <ol class="how-steps">
 <li class="hs"><div class="stage" aria-hidden="true"><div class="m-card"><small>Your goal</small><b>First-timers come back</b><small>You spend on</small><div class="m-tags"><i>Chef</i><i>Venue</i><i>DJ</i></div></div></div><div class="hs-body"><span class="hs-n">01</span><h3>Tell us your goal</h3><p>What you want guests to feel or do, and roughly what you spend on each part.</p><p class="unlike"><b>The Lab difference</b>Every answer is tied back to your goal and what you spend.</p></div></li>
 <li class="hs"><div class="stage ph" aria-hidden="true"><div class="m-phone"><small>Supper club</small><b>Which part made the night worth it?</b><span class="opt on">The chef's menu</span><span class="opt">The DJ</span><span class="opt">The space</span></div></div><div class="hs-body"><span class="hs-n">02</span><h3>We build your form</h3><p>About ten questions written for your event and your goal, in your brand's look. You share the link the same day or after.</p><p class="unlike"><b>The Lab difference</b>Written for your event, not picked from a template.</p></div></li>
 <li class="hs"><div class="stage ph" aria-hidden="true"><div class="m-phone"><small>Question 7 of 10</small><span class="bar"><i></i></span><b>What almost made you leave early?</b><span class="lock">No names. Combined with everyone's.</span><span class="opt">Type your answer</span></div></div><div class="hs-body"><span class="hs-n">03</span><h3>Guests answer</h3><p>About two minutes on their phone. No names, and answers are combined before you see them.</p><p class="unlike"><b>The Lab difference</b>Answers are combined before you see them, so guests can be honest even at a small event.</p></div></li>
 <li class="hs"><div class="stage" aria-hidden="true"><div class="m-card tilt"><small>Your next steps</small><span class="r keep"><em>Keep</em>Family-style menu</span><span class="r fix"><em>Fix</em>Wait for food</span><span class="r try"><em>Try</em>A greeter for first-timers</span></div></div><div class="hs-body"><span class="hs-n">04</span><h3>You get next steps</h3><p>A short report on what to keep, fix and try, matched to what you spend. Then a 30-day check-in.</p><p class="unlike"><b>The Lab difference</b>You get decisions and a 30-day check-in, not a spreadsheet.</p></div></li>
-</ol></div>
+</ol></div></div></div>
 <p class="s12 ctarow"><button type="button" class="cta-sm js-intake">Tell us about your event</button><button type="button" class="linkish" data-goto="host">See a full sample report</button><button type="button" class="linkish" data-goto="guest">Try the sample guest form</button></p>
-<div class="s12 band band-white"><p class="s12 eyebrow">What you get</p><h2 class="s12 sec" id="o-get">Answers you don't have today.</h2>
+<div class="s12 zone zone-white"><p class="s12 eyebrow">What you get</p><h2 class="s12 sec" id="o-get">Answers you don't have today.</h2>
 <div class="card s12"><div class="roi head"><span>What you learn</span><span>The decision it informs</span></div><div class="roi"><b>What each part cost next to how guests valued it</b><span>What to carry forward or reconsider</span></div><div class="roi"><b>What people hoped for next to what they got</b><span>Whether your promotion and your experience match</span></div><div class="roi"><b>How new and returning guests found you</b><span>Where to spend promotion time and money</span></div><div class="roi"><b>What was missing or made it harder to enjoy</b><span>What to address first</span></div><div class="roi"><b>Who would invite someone</b><span>How much your guests could grow your audience</span></div><div class="roi"><b>Feedback for your collaborators</b><span>What guests said about your speakers, vendors, DJs, chefs, and other partners, shaped so you can share it with each of them</span></div></div></div>
-<div class="s12 band band-dark"><p class="s12 eyebrow">What we're building together</p><h2 class="s12 sec" id="o-build">Every event makes the next one smarter.</h2>
+<div class="s12 zone zone-dark"><p class="s12 eyebrow">What we're building together</p><h2 class="s12 sec" id="o-build">Every event makes the next one smarter.</h2>
 <div class="card s12 build"><p class="lead">Every event that joins The Lab adds to a shared, anonymous view of what guests say about events across New York City.</p>
 <ol class="path"><li><span class="when">Now</span><b>Your report</b>What worked, what didn't, and what to do next, for every event.</li><li><span class="when">When you host again</span><b>Compare with yourself</b>See what changed from one event to the next.</li><li class="soon"><span class="when">Being built</span><b>Compare across New York City</b>Know whether your results are strong for an event like yours, learn what guests value at similar events, and show sponsors and funders where you stand.</li></ol>
 <p class="mid small">Join early and your feedback shapes which comparisons we build first. Comparisons only use combined, anonymous answers, and only once enough similar events take part.</p></div></div>
 <p class="s12 eyebrow">What sets us apart</p><h2 class="s12 sec" id="o-diff">Free tools collect answers. We start where they stop.</h2>
 <div class="card s12"><div class="roi head"><span>A free form</span><span>The Lab by Woven<sup class="tm">&trade;</sup></span></div><div class="roi star"><span>Broad benchmarks from other surveys, some for a fee</span><b>Planned: as more organizers join, whether your results are strong for an event like yours, compared with similar events across New York City (combined, anonymous)</b></div><div class="roi"><span>A template, or whatever you think to ask</span><b>Questions built around your goal, with one answer that shows whether it happened</b></div><div class="roi"><span>Charts and counts of each answer. Grouping comments into themes is often a paid feature.</span><b>Each part of your event next to what it cost and how guests valued it, with the comments read together</b></div><div class="roi"><span>Results you read and act on alone</span><b>A report with next steps and how you'll know each one worked, then a 30-day check-in on what you've put to use</b></div><p class="apart-callout">A free form tells you what guests said. The Lab tells you what to do about it. If you just want to say thank you, a free form is enough. If you're deciding what to build, fund, or change next, that's where we come in.</p><p class="mid small">Based on a December 2026 look at Google Forms, Tally, Typeform, SurveyMonkey, Luma, Eventbrite and Posh. Features and plans change.</p></div>
 <p class="s12 ctarow"><button type="button" class="cta-sm js-intake">Tell us about your event</button></p>
-<div class="s12 band band-white"><p class="s12 eyebrow">Questions</p><h2 class="s12 sec" id="o-faq">Questions, answered.</h2>
+<div class="s12 zone zone-white"><p class="s12 eyebrow">Questions</p><h2 class="s12 sec" id="o-faq">Questions, answered.</h2>
 <div class="s7 whylist faq">
 <details class="why-item" open><summary><h3>Who is The Lab for?</h3></summary><p><b>Open to everyone who gathers people, with a commitment to working with Black and Brown organizers.</b> One-time or recurring, you leave with next steps. Even if you never host this exact event again, you'll know what your people responded to.</p></details>
 <details class="why-item"><summary><h3>Does it work for a small event?</h3></summary><p>Yes. Under 40 guests, you get a short form, counts and themes, and a sponsor-ready summary. From 40 to 150, the form and a full report. Over 150, we add a reminder plan to help more guests answer.</p></details>
@@ -592,12 +650,20 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 <p>I'm invested in transforming how people experience Black and Brown brands, and I'm on a mission to change the narrative about what it means to invest in them. We can love supporting Black and Brown brands and hold a high standard at the same time.</p>
 <p>That's why I built Woven. Our community spaces run on trust, and trust grows when we ask the people we gather what they honestly think, then show them we listened. I want feedback to become part of the culture of our spaces: not a survey that gets filed away, but an honest loop that keeps all of us accountable to our communities.</p>
 <div class="sig"><img class="avatar" src="/thelab/founder-avatar.jpg" alt="" width="64" height="64" loading="lazy"><b>Simone A. Francis<small>Founder of Woven</small></b></div></div></div></div>
-<div class="s12 band band-dark band-end" id="o-start"><figure class="pol pol-l" aria-hidden="true"><img src="/community-1.jpg" alt="" width="1800" height="1200" loading="lazy"></figure><figure class="pol pol-r" aria-hidden="true"><img src="/community-toast.jpg" alt="" width="1776" height="1184" loading="lazy"></figure>
+<div class="s12 zone zone-dark zone-end" id="o-start"><div class="s12 ticker" aria-hidden="true"><div class="ticker-track"><span>Pop-ups</span><span>Supper clubs</span><span>Panels</span><span>Markets</span><span>Monthly series</span><span>Workshops</span><span>Dinners</span><span>Day parties</span><span>Brunches</span><span>Talks</span><span>Pop-ups</span><span>Supper clubs</span><span>Panels</span><span>Markets</span><span>Monthly series</span><span>Workshops</span><span>Dinners</span><span>Day parties</span><span>Brunches</span><span>Talks</span></div></div>
 <div class="card s12 moves cta close"><h2>Your turn.</h2><p>Start with one experience. Tell us about it and bring the question you most need answered. It takes about a minute.</p>
 <button type="button" class="intake-btn js-intake" id="intake">Tell us about your event</button>
 <p class="alt">Prefer email? <a href="mailto:simone@wovenvillage.com">simone@wovenvillage.com</a></p><button type="button" id="see">See a sample report</button></div></div>
 <script async src="https://tally.so/widgets/embed.js"></script>
-<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=[].slice.call(document.querySelectorAll('#over .eyebrow,#over .sec,#over .hs,#over .grid .card,#over .ctarow,#over .whylist'));els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('rvi')});var t=0;function check(){t=0;els=els.filter(function(el){if(!el.classList.contains('rvi'))return false;if(el.getBoundingClientRect().top<innerHeight*0.94){el.classList.add('in');return false}return true});if(!els.length){removeEventListener('scroll',on);removeEventListener('resize',on)}}function on(){if(!t)t=requestAnimationFrame(check)}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);check()})();</script>
+<script>(function(){var how=document.querySelector('#over .how');if(!how)return;var mq=matchMedia('(prefers-reduced-motion: reduce)'),tall=matchMedia('(min-height:600px)');if(mq.matches||!tall.matches)return;
+var wrap=how.querySelector('.how-scroll'),sticky=how.querySelector('.how-sticky'),steps=[].slice.call(how.querySelectorAll('.hs')),tabs=[].slice.call(how.querySelectorAll('.how-tabs button')),n=steps.length,per=0,cur=-1;
+how.classList.add('stepper');
+var off=12;function size(){per=Math.max(260,innerHeight*0.55);off=Math.max(12,Math.round((innerHeight-sticky.offsetHeight)/2));sticky.style.top=off+'px';wrap.style.height=(sticky.offsetHeight+per*(n-1)+40)+'px'}
+function set(i,f){if(i!==cur){cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i)});tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i)})}tabs.forEach(function(t,k){t.style.setProperty('--p',(k<i?100:k>i?0:Math.round(f*100))+'%')})}
+function tick(){var top=wrap.getBoundingClientRect().top-off,y=Math.max(0,-top),x=y/per,i=Math.min(n-1,Math.floor(x)),f=i===n-1?Math.min(1,x-i):x-i;set(i,f)}
+tabs.forEach(function(t,k){t.addEventListener('click',function(){var r=wrap.getBoundingClientRect().top+scrollY-off;scrollTo({top:r+k*per+2,behavior:'smooth'})})});
+var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick()})},{passive:true});addEventListener('resize',function(){size();tick()});size();tick()})();</script>
+<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=[].slice.call(document.querySelectorAll('#over .eyebrow,#over .sec,#over .grid .card,#over .ctarow,#over .whylist,#over .build .path'));els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('rvi')});var t=0;function check(){t=0;els=els.filter(function(el){if(!el.classList.contains('rvi'))return false;if(el.getBoundingClientRect().top<innerHeight*0.94){el.classList.add('in');return false}return true});if(!els.length){removeEventListener('scroll',on);removeEventListener('resize',on)}}function on(){if(!t)t=requestAnimationFrame(check)}addEventListener('scroll',on,{passive:true});addEventListener('resize',on);check()})();</script>
 <script>document.querySelectorAll('.js-intake').forEach(function(el){el.addEventListener('click',function(){if(window.Tally&&Tally.openPopup){Tally.openPopup('9N1RRK',{layout:'modal',width:560,hideTitle:true,overlay:true})}else{window.open('https://tally.so/r/9N1RRK','_blank','noopener')}})});</script>
 </div>
 </section>

@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{--m:#5C3D2E;--ink:#241A15;--mid:#6B5D55;--line:#E6DFD8;--bg:#F7F5F2;--card:#fff;--soft:#F3EEE8;--ok:#1D4C40;--okbg:#E1F5EE;--warn:#7A4B00;--warnbg:#FBEBD0}
 *{box-sizing:border-box}
@@ -98,11 +98,89 @@ details.past{margin-top:10px}details.past summary{cursor:pointer;font-weight:700
 .notice{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:12px;margin:8px 0}
 .emails{font-size:12px;word-break:break-all;margin:6px 0 0;padding-left:18px}
 @media(max-width:520px){.two,.three{grid-template-columns:1fr}.three .spacer{display:none}.counts{grid-template-columns:repeat(3,1fr)}}
+
+/* Brand layer: The Lab look. Sits on top of the base styles above. */
+:root{--m:#5C3D2E;--ink:#3A2218;--mid:#7A5C4E;--line:#E0CEC0;--bg:#F5EFE8;--card:#fff;--soft:#EDE4D8;--sienna:#C8956A;--linen:#E8C4A4;--ok:#2D5A4F;--okbg:#E1F5EE}
+body{font-size:15px;line-height:1.5;background:var(--bg)}
+.wrap{max-width:940px;padding:0 max(16px,env(safe-area-inset-left)) 80px}
+header{margin:0 calc(-1*max(16px,env(safe-area-inset-left))) 22px;padding:22px max(20px,env(safe-area-inset-left)) 20px;background:var(--m);color:#F5EFE8;border-radius:0 0 26px 26px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,149,106,.35),transparent 70%);pointer-events:none}
+header b{display:block;font:400 34px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.5px;color:#F5EFE8}
+header span{display:block;font:500 11px/1.4 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--linen);margin-top:8px}
+header .ghost{background:transparent;border-color:rgba(245,239,232,.35);color:#F5EFE8;position:relative;z-index:1}
+button{font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px}
+.btn{background:var(--m);color:#fff;padding:10px 20px;box-shadow:0 6px 16px rgba(92,61,46,.22)}
+.btn:hover{background:#4A2F23}
+.ghost{background:#fff;border:1px solid var(--line)}
+.ghost:hover{border-color:var(--m)}
+.link{border-radius:6px;min-height:36px}
+.tabs{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:18px;box-shadow:0 4px 14px rgba(58,34,24,.05)}
+.tabs button{font:500 13px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.tabs button[aria-pressed=true]{background:var(--m);color:#F5EFE8;box-shadow:none}
+.card{border:0;border-radius:22px;padding:22px;margin-bottom:16px;box-shadow:0 1px 0 rgba(58,34,24,.04),0 14px 34px rgba(58,34,24,.07)}
+h2{font:400 24px/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.3px;color:var(--ink);margin:0 0 12px}
+h2 .hint{font:500 11px Oswald,sans-serif;letter-spacing:.14em;color:var(--sienna)}
+h3{font:500 12px Oswald,sans-serif;letter-spacing:.16em;color:var(--sienna);margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--soft)}
+.card>h3:first-of-type{border-top:0;padding-top:0}
+label{font-size:13.5px;margin:12px 0 5px}
+.hint{font-size:12.5px;margin:0 0 5px}
+input,select,textarea{font-size:15px;padding:10px 12px;border-radius:12px;min-height:46px;border-color:var(--line);background:#FFFDFB}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sienna);box-shadow:0 0 0 3px rgba(200,149,106,.22)}
+input[type=color]{height:46px;padding:4px}
+.two,.three{gap:0 16px}
+.item{border:0;border-radius:18px;padding:16px 18px 14px 22px;margin-bottom:10px;position:relative;box-shadow:0 1px 0 rgba(58,34,24,.04),0 8px 22px rgba(58,34,24,.06);transition:transform .15s ease,box-shadow .15s ease;min-height:0}
+.item:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(58,34,24,.1)}
+.item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--line)}
+.item.st-suggested::before{background:var(--linen)}.item.st-contacted::before,.item.st-replied::before{background:var(--sienna)}.item.st-yes::before,.item.st-booked::before,.item.ev-open::before{background:var(--ok)}.item.st-not_now::before{background:#CDBFB4}.item.lead::before{background:var(--m)}
+.item b{font-size:16px;letter-spacing:-.01em}
+.item .row{align-items:flex-start}.item .row b{min-width:0;overflow-wrap:anywhere}.item .row .chip{flex:0 0 auto}
+.item small,.item .hint{font-size:12.5px}
+.chip{font:600 10.5px/1 Oswald,sans-serif;letter-spacing:.12em;padding:6px 10px}
+.chip.draft,.chip.contacted,.chip.replied{background:#F6E6D6;color:#8A5A36}
+.chip.lead{background:var(--m);color:#F5EFE8}
+.when{font-size:12.5px}.ct{font-size:10.5px;border-radius:999px;padding:3px 8px}
+.by{font-size:11.5px}
+.counts{gap:10px;margin-bottom:16px}
+.counts div{border:0;border-radius:16px;padding:12px 6px 10px;box-shadow:0 6px 18px rgba(58,34,24,.06);position:relative;overflow:hidden}
+.counts div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}
+.counts div:nth-child(1)::after{background:var(--linen)}.counts div:nth-child(2)::after,.counts div:nth-child(3)::after{background:var(--sienna)}.counts div:nth-child(4)::after,.counts div:nth-child(5)::after{background:var(--ok)}
+.counts b{font:400 30px/1 Anton,sans-serif;color:var(--ink)}
+.counts span{font:500 10.5px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.filters{gap:6px;margin-bottom:14px}
+.filters button{border-radius:999px;font-size:12.5px;padding:6px 14px;min-height:38px}
+.tools{grid-template-columns:1fr 190px 170px;gap:8px;margin-bottom:12px}
+.due-item{grid-template-columns:118px 1fr;padding:12px 4px;min-height:52px;border-radius:0;border-top-color:var(--soft)}
+.due-item:hover b{color:var(--m);text-decoration:underline}
+.lead-box .msg:empty{display:none}
+.due-item .d{font:500 12px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.due-item small{font-size:12.5px}
+.cal .day{border:0;background:#FFFDFB;box-shadow:inset 0 0 0 1px var(--soft);border-radius:10px;min-height:74px;font-size:11px;padding:5px 6px}
+.cal .day.today{box-shadow:inset 0 0 0 2px var(--m)}.cal .day.sel{background:#F6E6D6}
+.cal .dow{font:500 11px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.share code{font-size:12.5px;border-radius:8px;padding:6px 8px;background:var(--bg)}
+#qr{border-radius:16px;border:0;box-shadow:0 6px 18px rgba(58,34,24,.08)}
+.stat{background:var(--bg);border-radius:16px;padding:14px 16px}.stat b{font:400 30px/1 Anton,sans-serif;margin-bottom:4px}
+.bar i{height:12px;background:var(--soft)}.bar i em{background:linear-gradient(90deg,var(--m),#7A5240)}
+.q h4{font-size:14px}.quotes li{border-radius:14px;padding:12px 14px;font-size:14px;background:var(--bg)}
+.notice{border-radius:14px;padding:12px 14px;font-size:13.5px;background:#F6E6D6;color:#6E4526}
+.empty{padding:28px}
+details.past summary{font:500 12px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;min-height:44px;display:flex;align-items:center}
+.msg{font-size:14px}
+.lead-box{background:linear-gradient(135deg,#5C3D2E,#3A2218);color:#F5EFE8}
+.lead-box h2{color:#F5EFE8}.lead-box .hint{color:var(--linen)}
+.lead-box form{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.lead-box input{flex:1 1 280px;background:rgba(255,255,255,.08);border-color:rgba(245,239,232,.25);color:#F5EFE8}
+.lead-box input::placeholder{color:rgba(245,239,232,.55)}
+.lead-box .btn{background:var(--sienna);color:#3A2218;box-shadow:none}
+.lead-box .msg{color:var(--linen)}
+.lead-box .waiting{margin:12px 0 0;font-size:13.5px;color:#F5EFE8}
+.lead-box .waiting b{color:var(--linen)}
+@media(max-width:520px){header b{font-size:28px}.tools{grid-template-columns:1fr 1fr}.counts{grid-template-columns:repeat(3,1fr)}.card{padding:18px;border-radius:18px}.due-item{grid-template-columns:92px 1fr}.cal .day{min-height:46px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><b>The Lab setup</b><br><span>Private. Only the Woven admin account can see this.</span></div><button type="button" class="ghost" id="signout" hidden>Sign out</button></header>
+<header><div><b>The Lab</b><span>Admin &middot; Only the Woven admin account can see this</span></div><button type="button" class="ghost" id="signout" hidden>Sign out</button></header>
 <div id="app"><p class="empty">Loading...</p></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -134,6 +212,29 @@ var TEMPLATES = {
 var tmplFor = function(type){ return TEMPLATES[type] || (type === "pop-up" ? TEMPLATES.market : type === "launch" ? TEMPLATES.party : TEMPLATES.other); };
 
 var S = {cal:null, calSel:null, dates:{}, tab:"organizers", stage:"all", sort:"soonest", by:"all", q:"", orgs:[], events:[], counts:{}, editing:null, msg:"", confirm:null};
+
+// A link pasted here waits as a "Needs details" organizer until Claude fills it in.
+var LEAD = "NEEDS DETAILS.";
+var ASK = "Fill in my Lab links";
+function isLead(o){ return String(o.notes || "").indexOf(LEAD) === 0; }
+function leadBox(){
+  var w = S.orgs.filter(isLead).length;
+  return '<div class="card lead-box"><h2>Add from a link</h2><p class="hint">Paste a link to an event page, ticket page, Instagram post or article. It saves here as a lead. Then tell Claude "' + ASK + '" and it pulls the organizer, event date, contacts, sponsors and an outreach angle into the lead.</p>' +
+    '<form id="leadf" novalidate><input id="lead-url" type="url" inputmode="url" placeholder="https://posh.vip/e/..." aria-label="Event link"><button type="submit" class="btn">Save link</button></form><p class="msg" id="lmsg" role="status"></p>' +
+    (w ? '<p class="waiting"><b>' + w + ' link' + (w === 1 ? "" : "s") + ' waiting for details.</b> In Claude, say "' + ASK + '". <button type="button" class="link" data-act="copy-ask" style="color:#E8C4A4">Copy that</button></p>' : "") + '</div>';
+}
+async function saveLead(){
+  var el = $("lead-url"), url = el.value.trim(), m = $("lmsg");
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  var host; try { host = new URL(url).hostname.replace(/^www\./, ""); if (/\s/.test(url) || !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host)) throw 0; } catch(e){ m.textContent = "That doesn't look like a link. Copy the full address from the page."; return; }
+  var dup = S.orgs.find(function(o){ return o.source_url && o.source_url.replace(/\/$/, "") === url.replace(/\/$/, ""); });
+  if (dup) { m.textContent = "Already saved as " + dup.name + "."; return; }
+  m.textContent = "Saving...";
+  var r = await sb.from("lab_organizers").insert({name:"New link · " + host, stage:"suggested", source_url:url, notes:LEAD + " Saved from a link on " + new Date().toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) + ". Claude fills in the rest.", added_by:"simone"});
+  if (r.error) { m.textContent = "Couldn't save: " + r.error.message; return; }
+  await loadAll(); S.tab = "organizers"; S.msg = ""; render(); var m2 = $("lmsg"); if (m2) m2.textContent = "Saved. Tell Claude \"" + ASK + "\" when you're ready.";
+}
+document.addEventListener("submit", function(ev){ if (ev.target.id === "leadf") { ev.preventDefault(); saveLead(); } });
 
 function chip(t, cls){ return '<span class="chip ' + esc(cls || "") + '">' + esc(t) + '</span>'; }
 function stageName(k){ var s = STAGES.find(function(x){ return x[0] === k; }); return s ? s[1] : k; }
@@ -264,12 +365,12 @@ function orgList(){
     var n = daysTo(o.next_event_date);
     var when = o.next_event_date ? '<span class="when' + (n !== null && n >= 0 && n <= 7 ? " soon" : "") + '">' + esc((o.next_event_name ? o.next_event_name + " · " : "") + whenText(o.next_event_date)) + '</span>' : '<span class="hint">No event date</span>';
     var ct = '<span class="ct' + (o.contact_email ? " on" : "") + '">Email</span><span class="ct' + (o.instagram ? " on" : "") + '">IG</span><span class="ct' + (o.website ? " on" : "") + '">Web</span>';
-    return '<button type="button" class="item" data-org="' + o.id + '"><div class="row"><b>' + esc(o.name) + '</b>' + chip(stageName(o.stage), o.stage) + '</div>' +
+    return '<button type="button" class="item st-' + esc(o.stage) + (isLead(o) ? " lead" : "") + '" data-org="' + o.id + '"><div class="row"><b>' + esc(o.name) + '</b>' + (isLead(o) ? chip("Needs details", "lead") : chip(stageName(o.stage), o.stage)) + '</div>' +
       '<div class="line">' + when + '</div><div class="line">' + ct + '<span class="by">' + (o.added_by === "claude" ? "Added by Claude" : "Added by Simone") + '</span></div></button>';
   };
   var rows = (list.map(orgRow).join("") || (pastOrgs.length ? "" : '<p class="empty">No organizers match.</p>')) +
     (pastOrgs.length ? '<details class="past"><summary>Event date passed (' + pastOrgs.length + ')</summary><p class="hint">Open one to set their next event date.</p>' + pastOrgs.map(orgRow).join("") + '</details>' : "");
-  return counts + '<div class="row" style="margin-bottom:8px"><span class="hint">Soonest events first. Red dates are within a week.</span><button type="button" class="btn" data-act="new-org">Add organizer</button></div>' + tools + filters + rows;
+  return leadBox() + counts + '<div class="row" style="margin-bottom:8px"><span class="hint">Soonest events first. Red dates are within a week.</span><button type="button" class="btn" data-act="new-org">Add organizer</button></div>' + tools + filters + rows;
 }
 
 function orgForm(o){
@@ -285,7 +386,7 @@ function orgForm(o){
     '<div class="two"><div><label for="o-sponsor">Sponsor or funder</label><input id="o-sponsor" value="' + esc(o.sponsor) + '"></div>' +
     '<div><label for="o-color">Brand color</label><input id="o-color" type="color" value="' + esc(o.brand_color || "#5C3D2E") + '"></div></div>' +
     '<label for="o-source">Source link</label><input id="o-source" type="url" value="' + esc(o.source_url) + '">' +
-    '<label for="o-notes">Notes</label><textarea id="o-notes" rows="4">' + esc(o.notes) + '</textarea>' +
+    '<label for="o-notes">Notes</label><textarea id="o-notes" rows="7">' + esc(o.notes) + '</textarea>' +
     (o.id ? '<p class="hist" id="hist">Loading stage history...</p>' : "") +
     '<div class="actions"><button type="button" class="btn" data-act="save-org">Save</button>' + (o.id ? '<button type="button" class="ghost" data-act="new-event-for">Create an event for them</button>' : "") + '</div><p class="msg" id="fmsg"></p>' +
     (o.id ? '<div class="danger-zone"><p class="hint">' + (o.added_by === "claude" ? "Added by Claude" : "Added by Simone") + (o.created_at ? " on " + new Date(o.created_at).toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : "") + '</p>' + delBtn("org") + '</div>' : "") + '</div>';
@@ -297,7 +398,7 @@ function eventList(){
     var n = S.counts[e.id] || 0;
     var live = e.status === "open" && (!e.closes_at || new Date(e.closes_at) > new Date());
     var st = e.status === "open" && !live ? "closed (time passed)" : e.status;
-    return '<button type="button" class="item" data-event="' + e.id + '"><div class="row"><b>' + esc(e.name) + '</b>' + chip(st, live ? "open" : e.status) + '</div><small>' + esc(orgName(e.organizer_id)) + (e.event_date ? " · " + day(e.event_date) : "") + " · " + n + " response" + (n === 1 ? "" : "s") + '</small></button>';
+    return '<button type="button" class="item' + (live ? " ev-open" : "") + '" data-event="' + e.id + '"><div class="row"><b>' + esc(e.name) + '</b>' + chip(st, live ? "open" : e.status) + '</div><small>' + esc(orgName(e.organizer_id)) + (e.event_date ? " · " + day(e.event_date) : "") + " · " + n + " response" + (n === 1 ? "" : "s") + '</small></button>';
   };
   var byDate = function(a, b){ return String(a.event_date || "9999").localeCompare(String(b.event_date || "9999")); };
   var cur = S.events.filter(function(e){ return !isPast(e); }).sort(byDate), past = S.events.filter(isPast).sort(function(a, b){ return byDate(b, a); });
@@ -316,7 +417,7 @@ function eventForm(e, p){
   }).join("");
   var live = e.id && e.status === "open";
   return '<div class="card"><div class="row"><h2>' + (e.id ? esc(e.name) : (e.copied_from ? "Repeat event (copy)" : "New event")) + '</h2><button type="button" class="link" data-act="cancel">Back</button></div>' +
-    (e.id ? '<div class="share card" style="background:var(--soft)"><div id="qr" aria-label="QR code for the guest form"></div><div><b>Guest link</b><br><code>' + esc(FORM_URL + e.slug) + '</code><div class="actions"><button type="button" class="ghost" data-act="copy-link">Copy link</button><button type="button" class="ghost" data-act="save-qr">Save QR image</button></div><p class="hint" style="margin-top:10px"><b>Shared-device link</b> (optional add-on only, when Woven also collects answers at the event on a shared device. Most events only need the guest link above.)<br><code>' + esc(FORM_URL + e.slug + "&ipad=1") + '</code></p><div class="actions"><button type="button" class="ghost" data-act="copy-ipad">Copy shared-device link</button></div><p class="hint">' + (live ? "The form is open." : "Guests see \"This form isn't open\" until you set it to Open.") + ' ' + (S.counts[e.id] || 0) + ' responses so far.</p><div class="actions"><button type="button" class="btn" data-act="answers">See answers' + (S.counts[e.id] ? " (" + S.counts[e.id] + ")" : "") + '</button></div></div></div>' : "") +
+    (e.id ? '<div class="share card" style="background:var(--soft)"><div id="qr" aria-label="QR code for the guest form"></div><div><b>Guest link</b><br><code>' + esc(FORM_URL + e.slug) + '</code><div class="actions"><button type="button" class="ghost" data-act="copy-link">Copy link</button><button type="button" class="ghost" data-act="save-qr">Save QR image</button></div><p class="hint" style="margin-top:10px"><b>Shared-device link</b> (optional add-on only, when Woven also collects answers at the event on a shared device. Most events only need the guest link above.)<br><code>' + esc(FORM_URL + e.slug + "&ipad=1") + '</code></p><div class="actions"><button type="button" class="ghost" data-act="copy-ipad">Copy shared-device link</button></div><p class="hint">' + (live ? "The form is open." : "Guests see \"This form isn't open\" until you set it to Open.") + ' ' + (S.counts[e.id] || 0) + ' response' + (S.counts[e.id] === 1 ? '' : 's') + ' so far.</p><div class="actions"><button type="button" class="btn" data-act="answers">See answers' + (S.counts[e.id] ? " (" + S.counts[e.id] + ")" : "") + '</button></div></div></div>' : "") +
     '<h3>The event</h3>' +
     '<div class="two"><div><label for="e-org">Organizer</label><select id="e-org"><option value="">None</option>' + S.orgs.map(function(o){ return '<option value="' + o.id + '"' + (e.organizer_id === o.id ? " selected" : "") + '>' + esc(o.name) + '</option>'; }).join("") + '</select></div>' +
     '<div><label for="e-type">Type</label><select id="e-type">' + ["dinner","party","panel","workshop","market","pop-up","launch","other"].map(function(k){ return '<option' + ((e.event_type || "dinner") === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select><p class="hint">Changing type on a new event fills in starter choices.</p></div></div>' +
@@ -529,6 +630,7 @@ document.addEventListener("click", async function(ev){
     var r = await sb.auth.signInWithPassword({email:$("em").value.trim(), password:$("pw").value});
     if (r.error) signInView("Sign-in failed. Check your email and password.");
   }
+  else if (act === "copy-ask") { try { await navigator.clipboard.writeText(ASK); b.textContent = "Copied"; } catch(e){ b.textContent = ASK; } }
   else if (act === "cancel") { S.editing = null; S.confirm = null; render(); }
   else if (act === "confirm-delete") { S.confirm = b.getAttribute("data-kind"); render(); }
   else if (act === "cancel-delete") { S.confirm = null; render(); }

@@ -962,7 +962,19 @@ footer.mfoot{border-top:1px solid rgba(244,236,221,.18)}
   }
   window.addEventListener("resize", layout);
 
+  // Browser Back support: the photo wall and the site share one address, so picking a photo
+  // adds a history step. Back then returns to the photo wall instead of leaving for Google.
+  var leaveTimers=[];
+  function introState(){ return history.state && history.state.wovenIntro; }
+  function setIntroState(v,push){ try{ history[push?"pushState":"replaceState"]({wovenIntro:v},""); }catch(e){} }
+  function showSite(){
+    leaveTimers.forEach(clearTimeout); leaveTimers=[];
+    splash.classList.add("gone"); splash.style.display="none"; document.body.style.overflow="";
+  }
+
   function build(){
+    leaveTimers.forEach(clearTimeout); leaveTimers=[];
+    if(introState()!=="site") setIntroState("wall",false);
     splash.classList.remove("gone"); splash.classList.remove("leaving");
     splash.style.display=""; splash.style.opacity="1"; spfield.innerHTML=""; floats=[];
     document.body.style.overflow="hidden";
@@ -1010,6 +1022,7 @@ footer.mfoot{border-top:1px solid rgba(244,236,221,.18)}
 
   function enter(rec){
     if(splash.classList.contains("leaving"))return;
+    if(introState()!=="site") setIntroState("site",true);
     splash.classList.add("leaving"); rec.f.classList.add("chosen");
     rec.dr.style.animationPlayState="paused"; rec.f.style.zIndex=300;
     rec.f.style.transition="transform .8s cubic-bezier(.34,1.05,.4,1)";
@@ -1018,14 +1031,19 @@ footer.mfoot{border-top:1px solid rgba(244,236,221,.18)}
     rec.f.style.transform="translate(-50%,-50%)";
     rec.ci.style.transform="rotate(0deg) scale(2.0)";
     floats.forEach(function(x){ if(x!==rec) x.f.style.opacity="0"; });
-    setTimeout(function(){                                          // one continuous gesture: the photo keeps growing gently while the whole intro dissolves into the site over the SAME 1.4s, so it reads as a true crossfade
+    leaveTimers.push(setTimeout(function(){                         // one continuous gesture: the photo keeps growing gently while the whole intro dissolves into the site over the SAME 1.4s, so it reads as a true crossfade
       rec.ci.style.transition="transform 1.5s cubic-bezier(.4,0,.2,1)";
       rec.ci.style.transform="rotate(0deg) scale(3.4)";
       window.scrollTo(0,0); document.body.style.overflow="";
-    }, 600);
-    setTimeout(function(){ splash.style.opacity="0"; splash.classList.add("gone"); }, 1550);   // zoom first, THEN fade the intro away
-    setTimeout(function(){ splash.style.display="none"; }, 2650);
+    }, 600));
+    leaveTimers.push(setTimeout(function(){ splash.style.opacity="0"; splash.classList.add("gone"); }, 1550));   // zoom first, THEN fade the intro away
+    leaveTimers.push(setTimeout(function(){ splash.style.display="none"; }, 2650));
   }
+
+  window.addEventListener("popstate",function(){
+    if(introState()==="wall") build();
+    else if(introState()==="site") showSite();
+  });
 
   document.getElementById("spreplay").onclick=build;
   window.addEventListener("scroll",function(){

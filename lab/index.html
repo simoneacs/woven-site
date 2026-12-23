@@ -3,68 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Share your feedback | The Lab by Woven&trade;</title>
+<title>Add your color | The Lab by Woven&trade;</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F3EF">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#5C3D2E;--tint:#F5EFE8;--ink:#241A15;--mid:#6B5D55;--line:#E3DBD3;--bg:#FAF8F5}
+:root{--bg:#F5F3EF;--ink:#16131C;--body:#3A3542;--mid:#6B6475;--soft:#EEEAE4;--track:#E4DFD7;--sky:#E9E5DE;--grey:#DDD7CD;--back:#CFC8BD;
+ --orange:#FF8A3D;--yellow:#FFC53D;--teal:#3DB5A6;--blue:#8E8BFF;--pink:#FF5C7A;
+ --display:'Bricolage Grotesque',system-ui,sans-serif;--text:Inter,system-ui,sans-serif;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.top{position:fixed;inset:0 0 auto;z-index:5;background:var(--bg)}
-.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .35s ease}
-.brandline{display:flex;justify-content:space-between;gap:12px;align-items:center;max-width:620px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-left));font-size:12px;color:var(--mid)}
-.brandline b{color:var(--brand);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-main{min-height:100%;display:flex;padding:72px max(20px,env(safe-area-inset-left)) 110px}
-.screen{width:100%;max-width:620px;margin:auto;animation:in .35s ease both}
-.screen.back{animation-name:inBack}
-@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes inBack{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.screen{animation:none}.bar i{transition:none}}
-.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 10px;display:flex;align-items:center;gap:8px}
-.kicker span{color:var(--mid);letter-spacing:0;text-transform:none;font-weight:500}
-h1{font-size:clamp(26px,6vw,36px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px}
-.q{font-size:clamp(21px,5vw,27px);line-height:1.25;letter-spacing:-.02em;font-weight:700;margin:0 0 6px;display:block}
-.hint{margin:0 0 18px;color:var(--mid);font-size:14px}
-.lede{font-size:17px;color:var(--mid);margin:0 0 24px}
-.opts{display:grid;gap:9px;max-width:460px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:500 16px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--brand) 5%,#fff);border:1px solid color-mix(in srgb,var(--brand) 28%,#fff);border-radius:8px;min-height:50px;padding:9px 12px;cursor:pointer;transition:background .15s,border-color .15s}
-.opt:hover{background:color-mix(in srgb,var(--brand) 11%,#fff)}
-.opt .key{flex:0 0 auto;width:24px;height:24px;border-radius:5px;border:1px solid color-mix(in srgb,var(--brand) 40%,#fff);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--brand);background:#fff}
-.opt .tick{margin-left:auto;opacity:0;font-weight:700}
-.opt[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
-.opt[aria-pressed="true"] .key{background:#ffffff26;border-color:#ffffff66;color:#fff}
-.opt[aria-pressed="true"] .tick{opacity:1}
-input[type=text],input[type=email],textarea{width:100%;max-width:520px;font:20px 'DM Sans',system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:2px solid color-mix(in srgb,var(--brand) 35%,#fff);padding:8px 2px;border-radius:0;resize:none}
-input:focus,textarea:focus{outline:none;border-bottom-color:var(--brand)}
-.write{margin-top:12px;font-size:17px!important}
-.actions{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
-.ok{font:700 16px 'DM Sans',system-ui,sans-serif;background:var(--brand);color:#fff;border:0;border-radius:8px;min-height:46px;padding:0 22px;cursor:pointer}
-.ok:disabled{opacity:.6}
-.enter{font-size:12px;color:var(--mid)}
-.skip{font:600 15px 'DM Sans',system-ui,sans-serif;background:none;border:0;color:var(--mid);text-decoration:underline;cursor:pointer;padding:8px}
-.sub{display:block;font-weight:700;font-size:16px;margin:18px 0 2px}
-.msg{min-height:1.4em;margin:12px 0 0;font-size:14px;font-weight:700;color:var(--brand)}
-.fine{font-size:13px;color:var(--mid);margin:12px 0 0;max-width:460px}
-.nav{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:2px;z-index:5}
-.nav button{width:42px;height:38px;border:0;background:var(--brand);color:#fff;font-size:18px;cursor:pointer}
-.nav button:first-child{border-radius:6px 0 0 6px}.nav button:last-child{border-radius:0 6px 6px 0}
-.nav button:disabled{opacity:.35;cursor:default}
-.foot{max-width:620px;margin:-70px auto 0;padding:0 max(20px,env(safe-area-inset-left)) 30px;font-size:12px;color:var(--mid);position:relative}
-.foot a{color:inherit}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--text);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{height:100vh;height:100dvh;max-width:620px;margin:0 auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2,p{margin:0}
+h1{font:800 42px/1 var(--display);letter-spacing:-.03em}
+h2{font:700 23px/1.18 var(--display);letter-spacing:-.02em}
+h1:focus,h2:focus{outline:none}
+h1,h2,.lede,.done-row span,.kcard b,.it-label{overflow-wrap:anywhere}
+button{font-family:var(--text);color:var(--ink);border:0;cursor:pointer;transition:transform .15s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [hidden]{display:none!important}
-@media (hover:none){.opt .key{display:none}.enter{display:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* top line */
+.brand{display:flex;align-items:center;gap:8px;padding:18px 20px 12px;flex:none}
+.brand i{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center;color:#fff;font:800 13px var(--display)}
+.brand b{font:700 16px var(--display);letter-spacing:-.01em}
+.brand span{font-size:12px;color:var(--mid)}
+.brand .demo{margin-left:auto;border:1px solid rgba(22,19,28,.14);border-radius:999px;padding:3px 10px}
+.segs{display:flex;gap:4px;padding:0 20px 12px;flex:none}
+.segs div{flex:1;height:4px;border-radius:2px;background:rgba(22,19,28,.1);overflow:hidden}
+.segs i{display:block;height:100%;width:0;border-radius:2px;background:var(--ink);transition:width .5s var(--ease)}
+
+/* the city */
+.sky{--k:1;position:relative;margin:0 16px;height:calc(160px*var(--k));border-radius:24px;background:var(--sky);overflow:hidden;flex:none;transition:height .5s var(--ease)}
+.sky.tall{height:calc(220px*var(--k))}
+.sky-t{position:absolute;left:18px;right:18px;top:16px;z-index:2;display:none}
+.sky.tall .sky-t{display:block}
+.sky-t b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:800 22px/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.sky-t.long b{font-size:18px}
+.sky-t span{display:block;font-size:12px;font-weight:500;color:var(--mid);margin-top:3px}
+.rowb{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:center}
+.backs{gap:calc(6px*var(--k));opacity:.55}.front{gap:calc(4px*var(--k))}
+.rowb>div{flex:none;width:calc(var(--w)*var(--k)*1px);height:calc(var(--h)*var(--k)*1px)}
+.backs>div{background:var(--back)}
+.bd{position:relative;background:var(--grey);overflow:hidden;transform-origin:50% 100%;animation:grow .9s var(--ease) both}
+.bd .c{position:absolute;left:0;right:0;bottom:0;height:0;opacity:0;transition:height 1.2s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.bd .f{position:absolute;left:-160%;width:420%;aspect-ratio:1;bottom:-6%;background:var(--grey);border-radius:43%;transition:bottom 1.2s cubic-bezier(.22,1,.36,1);animation:spin 6s linear infinite}
+.round{border-radius:999px 999px 0 0}.flat{border-radius:6px 6px 0 0}
+.slant{clip-path:polygon(0 14%,100% 0,100% 100%,0 100%)}
+.peak{clip-path:polygon(50% 0,100% 16%,100% 100%,0 100%,0 16%)}
+.step{clip-path:polygon(0 16%,28% 16%,28% 0,72% 0,72% 16%,100% 16%,100% 100%,0 100%)}
+.spire{clip-path:polygon(50% 0,58% 10%,58% 18%,100% 18%,100% 100%,0 100%,0 18%,42% 18%,42% 10%)}
+.dot{position:absolute;bottom:30px;border-radius:50%;opacity:0}
+.sky.live .dot{animation:float 5s ease-out infinite}
+.toast{position:absolute;right:14px;top:12px;z-index:3;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;opacity:0}
+
+/* the activity */
+.body{flex:1;min-height:0;overflow:auto;padding:22px 20px calc(16px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.screen{display:flex;flex-direction:column;gap:12px}
+.enter{animation:rise .5s var(--ease) both}
+.drop{animation:drop .45s var(--spring) both}
+.kick{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.kick i{width:12px;height:12px;border-radius:4px;flex:none}
+.note{font-size:14px;color:var(--mid)}
+.fine{font-size:12px;line-height:1.5;color:var(--mid)}
+.lede{font-size:16px;line-height:1.55;color:var(--body)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tiles span{font-size:13px;font-weight:500;padding:7px 12px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.08)}
+.big{min-height:56px;width:100%;margin-top:8px;border-radius:18px;background:var(--ink);color:#fff;font-size:16px;font-weight:700}
+.plain{min-height:44px;background:none;color:var(--mid);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.it{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 1px 2px rgba(22,19,28,.05)}
+.it>div{flex:1;min-width:0}.it-label{font-size:15px;font-weight:600}
+.pips{display:flex;gap:4px;margin-top:7px}
+.pips i{width:24px;max-width:18%;height:8px;border-radius:4px;background:var(--soft);transition:background .25s ease,transform .3s var(--spring)}
+.pips i.on{background:var(--orange);transform:scaleY(1.25)}
+.it button{width:44px;height:44px;flex:none;border-radius:14px;background:var(--soft);font-size:20px}
+.it button.add{background:var(--orange);font-weight:700}
+.stack{position:relative;height:210px;margin-bottom:6px}
+.stack .under{position:absolute;inset:10px 18px -6px;border-radius:26px;background:var(--sky)}
+.kcard{position:absolute;inset:0;background:#fff;border-radius:26px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 0 2px var(--edge,rgba(22,19,28,.08)),0 18px 36px rgba(22,19,28,.1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .45s var(--spring),box-shadow .2s}
+.kcard.drag{transition:box-shadow .2s;cursor:grabbing}
+.kcard small{font-size:12px;color:var(--mid)}
+.kcard b{font:800 31px/1.05 var(--display);letter-spacing:-.02em;max-width:100%}
+.tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;flex:none}
+.tag.idle{color:var(--mid);box-shadow:inset 0 0 0 1px rgba(22,19,28,.14)}
+.two{display:flex;gap:10px}
+.two button{flex:1;height:52px;border-radius:16px;background:var(--soft);font-size:15px;font-weight:600}
+.two .keep{background:var(--yellow);font-weight:700}
+.done-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 14px;font-size:14px}
+.dial{position:relative;width:220px;height:220px;align-self:center}
+.dial svg{position:absolute;inset:0;transform:rotate(135deg)}
+.dial .arc{transition:stroke-dasharray .35s var(--ease)}
+.dial span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 40px;font:800 28px/1.05 var(--display);letter-spacing:-.02em}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mid)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border-radius:14px;font-size:14px;font-weight:500;text-align:left;overflow-wrap:anywhere;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.1)}
+.chips button[aria-pressed=true],.chips button[aria-expanded=true]{background:var(--blue);box-shadow:none}
+.chips.own button[aria-pressed=true]{background:var(--ink);color:#fff}
+.line{display:flex;gap:8px}
+.line button{height:48px;padding:0 16px;flex:none;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
+input[type=text],input[type=email],textarea{width:100%;min-width:0;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.15);color:var(--ink);font:500 16px/1.45 var(--text)}
+input[type=text],input[type=email]{flex:1;height:48px;padding:0 14px}
+textarea{padding:14px;min-height:140px;resize:vertical}
+::placeholder{color:#6B6475;opacity:1}
+.bagwrap{align-self:center;width:240px;margin-top:10px}
+.bagwrap svg{display:block}
+.bag{position:relative;margin-top:-2px;min-height:180px;background:#fff;border:2px solid var(--ink);border-radius:6px 6px 28px 28px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden;transform-origin:50% 0;box-shadow:0 14px 24px rgba(22,19,28,.1)}
+.bag::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--soft);border-bottom:2px solid var(--ink)}
+.bag>b{font:800 18px var(--display);letter-spacing:-.02em;margin-top:6px}
+.bag .in{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.bag .in span{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--blue);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;rotate:-2deg}
+.bag .in span:nth-child(2){rotate:2deg}.bag .in span:nth-child(3){rotate:-1deg}
+.bag small{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--mid)}
+.slots{display:flex;gap:6px}.slots i{width:22px;height:6px;border-radius:3px;background:var(--track);transition:background .3s ease}.slots i.on{background:var(--blue)}
+.join{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(22,19,28,.05)}
+.join label{font:700 18px/1.2 var(--display)}.join p{font-size:13px;line-height:1.5;color:var(--mid)}
+.join input{background:var(--bg);flex:1 1 200px}.join .line{flex-wrap:wrap}.join .line button{flex:1 0 auto}
+.join .ok{font-size:15px;font-weight:600;color:var(--ink)}
+.join .err:empty{display:none}.join .err{color:#A3213D;font-weight:600}
+@media(max-width:359px){h1{font-size:36px}}
+
+.nav{display:flex;align-items:center;gap:10px;flex:none;padding:12px 20px max(22px,env(safe-area-inset-bottom));border-top:1px solid rgba(22,19,28,.08)}
+.nav button{height:52px;border-radius:16px}
+.nav .prev{width:52px;background:var(--soft);font-size:18px}
+.nav span{flex:1;text-align:center;font-size:13px;color:var(--mid)}
+.nav .next{padding:0 24px;background:var(--ink);color:#fff;font-size:15px;font-weight:700}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes drop{from{opacity:0;transform:translateY(-34px) scale(.8)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-120px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}button:active{transform:none}}
 </style>
 </head>
 <body>
-<div class="top"><div class="bar"><i id="barFill"></i></div><div class="brandline"><b id="evName">The Lab by Woven</b><span id="count"></span></div></div>
-<main id="main"><div class="screen"><p class="lede">Loading...</p></div></main>
-<div class="nav" id="nav" hidden><button type="button" id="up" aria-label="Previous question">&#8593;</button><button type="button" id="down" aria-label="Next question">&#8595;</button></div>
-<div class="foot">The Lab by <a href="https://wovenvillage.com">Woven</a>&trade;</div>
+<div class="app">
+  <div class="brand"><i aria-hidden="true">L</i><b>The Lab</b><span>by Woven&trade;</span><span class="demo" id="demoTag" hidden>Demo</span></div>
+  <div class="segs" id="segs" aria-hidden="true" hidden></div>
+  <div class="sky tall" id="sky" hidden>
+    <div class="sky-t" id="skyT"><b id="evName"></b><span id="skyLabel"></span></div>
+    <div id="dots" aria-hidden="true"></div>
+    <span class="toast" id="toast" aria-hidden="true">+ color</span>
+    <div class="rowb backs" id="backs" aria-hidden="true"></div>
+    <div class="rowb front" id="front" aria-hidden="true"></div>
+  </div>
+  <main class="body" id="main"><p class="note">Loading...</p></main>
+  <div class="nav" id="nav" hidden><button type="button" class="prev" id="prev" aria-label="Back">&larr;</button><span id="stepLabel"></span><button type="button" class="next" id="next">Next</button></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 (function(){
@@ -77,301 +169,380 @@ var $ = function(id){ return document.getElementById(id); };
 var esc = function(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 var store = {
   get: function(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
-  set: function(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } }
+  set: function(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
 var uuid = function(){
   if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
   return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function(c){ return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
 };
+var calm = function(){ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
 
-// Standard "how did you hear" list used at every event, so results can be compared.
-var HEARD = ["Friend or family","Instagram","TikTok","Email or newsletter","An organization or partner","An event page like Posh or Eventbrite","Flyer or poster","Walked by"];
-var SCALE = ["Definitely","Probably","Not sure","Probably not","Definitely not"];
-var WORTH = ["More than worth it","Worth it","Not quite","It was free"];
-var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+var COLORS = ["#FF8A3D","#FFC53D","#3DB5A6","#8E8BFF","#FF5C7A"];
+var SWIPES = 5, BAG_MAX = 3;
+var WORDS = ["Like an outsider","Still warming up","Comfortable","Connected","Like family"];
+// Used when an event has no bag list of its own. The setup page keeps the same list.
+var BAG = ["A new friend","A work connection","A sense of belonging","A good laugh","A full belly","A recipe","A new skill","An idea","Inspiration","A new perspective","A business card","A brand I want to support","A playlist","Time for myself","Something to tell a friend about","A reason to come back"];
+// Sample events for the Lab page. Nothing typed in a demo is sent or saved.
+var DEMOS = {
+  dinner:{name:"Harbor & Fig Dinner", choices:{host_name:"Harbor & Fig", spend:["The conversation","The chef's menu","The people","The space","The DJ"], cards:["The family-style menu","Seating with strangers","The wait for food","The DJ's set"]}},
+  party:{name:"Marigold Hour Party", choices:{host_name:"Marigold Hour", spend:["The DJ set","The dance floor","The people","The space","The photo booth"], cards:["The DJ set","The line at the door","The photo booth","The line at the bar"]}},
+  panel:{name:"Open Ledger Panel", choices:{host_name:"Open Ledger", spend:["The panel conversation","Audience questions","The opening presentation","The people","The reception"], cards:["The opening presentation","Time for audience questions","The panel conversation","The reception"]}}
+};
 
-var slug = (new URLSearchParams(location.search).get("e") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
-var ipad = /^(1|true|yes)$/i.test(new URLSearchParams(location.search).get("ipad") || "");
-var event = null, sent = false;
-var screens = [], cur = 0, answers = {}, others = {}, texts = {};
+var params = new URLSearchParams(location.search), flag = function(k){ return /^(1|true|yes)$/i.test(params.get(k) || ""); };
+var slug = (params.get("e") || "").toLowerCase().replace(/[^a-z0-9-]/g, "");
+var ipad = flag("ipad");
+var demo = params.has("demo") ? (DEMOS.hasOwnProperty(params.get("demo")) ? params.get("demo") : "dinner") : "";
+var event = null, cfg = null, steps = [], S = null;
 
-function list(a){ return Array.isArray(a) ? a.map(function(x){ return String(x).trim(); }).filter(Boolean) : []; }
-function uniq(a){ var s = {}; return a.filter(function(x){ var k = x.toLowerCase(); if (s[k]) return false; s[k] = 1; return true; }); }
-
-function brand(hex){
-  if (!/^#[0-9a-f]{6}$/i.test(hex || "")) return;
-  var rgb = [1,3,5].map(function(i){ return parseInt(hex.slice(i, i+2), 16); });
-  while (.299*rgb[0] + .587*rgb[1] + .114*rgb[2] > 130) rgb = rgb.map(function(v){ return v * .85; });
-  var c = "#" + rgb.map(function(v){ return Math.round(v).toString(16).padStart(2, "0"); }).join("");
-  document.documentElement.style.setProperty("--brand", c);
+function list(a){ var s = {}; return (Array.isArray(a) ? a : []).map(function(x){ return String(x).trim(); }).filter(function(x){ var k = "_" + x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); }
+function fresh(){ return {step:0, spend:{}, keep:{}, mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
+function setup(){
+  var ch = event.choices || {}, host = String(ch.host_name || "").trim();
+  var parts = list(ch.spend).length ? list(ch.spend) : list(ch.moments);
+  cfg = {
+    host: host || "the host", Host: host || "The host", named: !!host,
+    spend: parts,
+    cards: list(ch.cards).length ? list(ch.cards) : parts,
+    bag: list(ch.bag).length ? list(ch.bag) : BAG,
+    ownQ: typeof ch.extra_question === "string" ? ch.extra_question.trim() : "",
+    ownOpts: list(ch.extra_options), ownMulti: !!ch.extra_multi
+  };
+  steps = ["welcome"].concat(cfg.spend.length ? ["spend"] : [], cfg.cards.length ? ["keep"] : [], ["mood","bag"], cfg.ownQ ? ["own"] : [], ["message","thanks"]);
 }
+var at = function(){ return steps[S.step]; };
+var swipesUsed = function(){ return cfg.spend.reduce(function(n, k){ return n + (S.spend[k] || 0); }, 0); };
+var nextCard = function(){ return cfg.cards.findIndex(function(c){ return !S.keep[c]; }); };
 
-function questions(ch, platform){
-  var heard = HEARD.map(function(x){ return x === HEARD[5] && platform ? platform : x; });
-  return [
-    {sec:"Getting here", key:"first_time", q:"Is this your first time at one of our events?", o:["Yes, first time","No, I've been before"], one:true},
-    {sec:"Getting here", key:"heard", q:"How did you hear about it?", o:uniq(heard.concat(list(ch.heard_extra)))},
-    {sec:"Getting here", key:"hoped", q:"What did you come hoping for?", o:list(ch.hoped)},
-    {sec:"The experience", key:"got", q:"What did you actually get?", o:list(ch.hoped), solo:"None of these"},
-    {sec:"The experience", key:"moments", q:"Which moments will you talk about?", o:list(ch.moments)},
-    {sec:"The experience", key:"could_skip", q:"Which parts could you do without?", o:list(ch.moments), solo:"Keep it all"},
-    {sec:"The experience", key:"pay_extra", q:"Which part would you pay extra for?", o:list(ch.moments), solo:"None of these"},
-    {sec:"How it felt", key:"harder", q:"What made it harder to enjoy?", o:list(ch.blocks).filter(function(x){ return x.toLowerCase() !== "nothing"; }), solo:"Nothing"},
-    {sec:"How it felt", key:"feels", q:"You left feeling...", o:list(ch.feels)},
-    {sec:"Looking ahead", key:"worth", q:"Was it worth what you paid?", o:WORTH, one:true},
-    {sec:"Looking ahead", key:"join_again", q:"Would you join something else from us?", o:SCALE, one:true},
-    {sec:"Looking ahead", key:"invite", q:"Would you invite someone to the next offering?", o:SCALE, one:true}
-  ].concat(special(ch));
+// ---------- The city ----------
+// Each activity owns two buildings. They fill from how much of it was answered, never from what was answered.
+var BUILD = [[24,70,"round"],[34,112,"step"],[26,84,"slant"],[40,138,"spire"],[30,96,"flat"],[36,120,"peak"],[22,64,"round"],[32,104,"slant"],[26,78,"flat"],[28,92,"peak"]];
+var BACKS = [[30,120,"flat"],[26,150,"spire"],[40,104,"step"],[24,160,"peak"],[36,130,"round"],[28,146,"slant"],[42,112,"flat"],[26,154,"peak"],[34,124,"step"]];
+function buildCity(){
+  $("backs").innerHTML = BACKS.map(function(b){ return '<div class="' + b[2] + '" style="--w:' + b[0] + ';--h:' + Math.round(b[1] * .92) + '"></div>'; }).join("");
+  $("front").innerHTML = BUILD.map(function(b, i){ return '<div class="bd ' + b[2] + '" style="--w:' + b[0] + ';--h:' + b[1] + ';animation-delay:' + i * 60 + 'ms"><div class="c" style="background:' + COLORS[i >> 1] + '"></div><div class="f" style="animation-duration:' + (5 + i % 4) + 's"></div></div>'; }).join("");
+  $("dots").innerHTML = [[10,0],[30,1.4],[47,2.6],[64,.7],[80,2],[91,3.2]].map(function(d, i){ var z = 6 + (i % 3) * 3; return '<div class="dot" style="left:' + d[0] + '%;width:' + z + 'px;height:' + z + 'px;background:' + COLORS[i % 5] + ';animation-delay:' + d[1] + 's;animation-duration:' + (4 + i % 3) + 's"></div>'; }).join("");
+  sizeCity();
 }
-// The organizer's own question. With answer choices it is a choice screen; without, guests write an answer on the last screen.
-function special(ch){
-  var q = typeof ch.extra_question === "string" ? ch.extra_question.trim() : "", o = uniq(list(ch.extra_options));
-  return q && o.length ? [{sec:"From the host", key:"special", q:q, o:o, one:!ch.extra_multi}] : [];
+function sizeCity(){ var w = $("sky").clientWidth; if (w) $("sky").style.setProperty("--k", Math.min(w / 358, innerHeight / 640, 1.5).toFixed(3)); }
+window.addEventListener("resize", sizeCity);
+function filled(){
+  return [swipesUsed() / SWIPES, cfg.cards.length ? cfg.cards.filter(function(c){ return S.keep[c]; }).length / cfg.cards.length : 0, S.moodSet ? 1 : 0, S.bag.length / BAG_MAX, S.message.trim() ? 1 : 0];
 }
-
-function buildScreens(){
-  var ch = event.choices || {}, s = [{type:"welcome"}];
-  questions(ch, event.rsvp_platform).forEach(function(q){ s.push({type:"choice", q:q}); });
-  var xq = typeof ch.extra_question === "string" ? ch.extra_question.trim() : "";
-  var fields = [];
-  QCOUNT = s.length - 1;
-  if (xq && !special(ch).length) fields.push({key:"extra_answer", q:xq});
-  fields.push({key:"comment", q:"What was missing, or what would you love to see next?"});
-  s.push({type:"texts", fields:fields});
-  s.push({type:"email"});
-  return s;
-}
-var QCOUNT = 12;
-
-function progress(){
-  var total = screens.length - 1, n = Math.max(0, cur);
-  $("barFill").style.width = (n / total * 100) + "%";
-  var sc = screens[cur];
-  $("count").textContent = sc && sc.type === "choice" ? (screens.indexOf(sc)) + " of " + QCOUNT : "";
-  $("up").disabled = cur <= 1; $("down").disabled = cur === 0 || cur >= screens.length - 1;
-  $("nav").hidden = cur === 0;
-}
-
-function choiceHtml(q){
-  var picked = answers[q.key] || [], opts = q.o.slice();
-  if (q.solo) opts.push(q.solo);
-  var html = opts.map(function(t, i){
-    var on = picked.indexOf(t) > -1;
-    return '<button type="button" class="opt" data-val="' + esc(t) + '"' + (q.solo === t ? ' data-solo' : '') + ' aria-pressed="' + on + '"><span class="key">' + LETTERS[i] + '</span><span>' + esc(t) + '</span><span class="tick">&#10003;</span></button>';
+function paintCity(){
+  var all = at() === "thanks", fr = filled();
+  [].forEach.call($("front").children, function(el, i){
+    var f = all ? 1 : fr[i >> 1], level = f > 0 ? Math.round(-6 + f * 118) : -6, wait = all ? 200 + i * 90 + "ms" : "0ms";
+    var c = el.children[0], w = el.children[1];
+    c.style.transitionDelay = w.style.transitionDelay = wait;
+    c.style.height = Math.max(0, Math.min(100, level + 10)) + "%"; c.style.opacity = level > 0 ? 1 : 0; w.style.bottom = level + "%";
   });
-  if (!q.one) {
-    var on = others[q.key] !== undefined;
-    html.push('<button type="button" class="opt" data-other aria-pressed="' + on + '"><span class="key">' + LETTERS[opts.length] + '</span><span>Something else</span><span class="tick">&#10003;</span></button>');
-  }
-  return '<div class="opts" role="group" aria-label="' + esc(q.q) + '">' + html.join("") + '</div>' +
-    (q.one ? '' : '<input class="write" type="text" maxlength="120" placeholder="Type your answer here" aria-label="Write in your own answer" value="' + esc(others[q.key] || "") + '"' + (others[q.key] === undefined ? ' hidden' : '') + '>');
+}
+function bump(act){
+  paintCity();
+  if (calm() || !$("front").animate) return;
+  [act * 2, act * 2 + 1].forEach(function(i){ $("front").children[i].animate([{transform:"scaleY(1)"},{transform:"scaleY(1.08)", offset:.4},{transform:"scaleY(1)"}], {duration:550, easing:"cubic-bezier(.34,1.56,.64,1)"}); });
+  var t = $("toast"); t.style.background = COLORS[act];
+  t.getAnimations && t.getAnimations().forEach(function(a){ a.cancel(); });
+  t.animate([{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none", offset:.2},{opacity:1, transform:"none", offset:.7},{opacity:0, transform:"translateY(-6px)"}], {duration:1400, easing:"ease-out"});
 }
 
-function render(dir){
-  var sc = screens[cur], h = "";
-  if (sc.type === "welcome") {
-    h = '<p class="kicker">The Lab by Woven</p><h1>' + esc(event.name) + '</h1><p class="lede">' + esc(event.welcome || "You were there. Tell us what resonated, what was missing, and what you'd love to see next.") + '</p>' +
-      '<div class="actions"><button type="button" class="ok" data-act="next">Start</button><span class="enter">press Enter &#8629;</span></div>' +
-      '<p class="fine">' + QCOUNT + ' quick questions, about 2 minutes. Your answers stay anonymous and are combined with everyone else\'s before the host sees them.</p>';
-  } else if (sc.type === "choice") {
-    var q = sc.q;
-    h = '<p class="kicker">' + esc(q.sec) + '</p><label class="q" id="ql">' + esc(q.q) + '</label><p class="hint">' + (q.one ? "Choose one" : "Choose as many as you like") + '</p>' + choiceHtml(q) +
-      (q.one ? '' : '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><span class="enter">press Enter &#8629;</span></div>') + '<p class="msg" role="status"></p>';
-  } else if (sc.type === "texts") {
-    h = '<p class="kicker">One more thing <span>Optional</span></p><p class="q">Anything else you\'d like to share?</p><p class="hint">' + (sc.fields.length > 1 ? "Answer one, both, or neither." : "Write as much or as little as you like.") + '</p>' +
-      sc.fields.map(function(f){ return '<label class="sub" for="ta-' + f.key + '">' + esc(f.q) + '</label><textarea id="ta-' + f.key + '" data-text="' + f.key + '" rows="2" maxlength="1000" placeholder="Type your answer here">' + esc(texts[f.key] || "") + '</textarea>'; }).join("") +
-      '<div class="actions"><button type="button" class="ok" data-act="next">OK</button><button type="button" class="skip" data-act="skip">Skip</button></div><p class="msg" role="status"></p>';
-  } else if (sc.type === "email") {
-    h = '<p class="kicker">Last one <span>Optional</span></p><label class="q" for="em">Curious about Woven membership?</label><p class="hint">Leave your email and we\'ll tell you about it. It\'s stored separately from your answers and isn\'t shared with the host.</p>' +
-      '<input id="em" type="email" inputmode="email" autocomplete="' + (ipad ? 'off' : 'email') + '" autocapitalize="off" maxlength="254" placeholder="name@example.com" value="' + esc(texts.email || "") + '">' +
-      '<div class="actions"><button type="button" class="ok" data-act="submit">Share my feedback</button></div><p class="fine">Please leave names out of your answers.</p><p class="msg" role="status"></p>';
+// ---------- Screens ----------
+var NAMES = {spend:"Spend your swipes", keep:"Keep or rethink", mood:"The mood dial", bag:"Fill the bag", own:"From the host", message:"Leave a message"};
+function kick(text, color){ return '<p class="kick"><i style="background:' + color + '"></i>' + esc(text) + '</p>'; }
+var VIEWS = {
+  welcome: function(){
+    return '<h1 tabindex="-1">You made a difference.</h1><p class="lede">' + esc(event.welcome || cfg.Host + " wants to know what resonated, what was missing, and what you'd love to see next. Every answer adds color to the city.") + '</p>' +
+      '<div class="tiles">' + ["spend","keep","mood","bag","message"].filter(function(k){ return steps.indexOf(k) > -1; }).map(function(k){ return '<span>' + NAMES[k] + '</span>'; }).join("") + '</div>' +
+      '<button type="button" class="big" data-act="next">Add your color</button><p class="fine" style="text-align:center">No names. Everything is combined before ' + esc(cfg.host) + ' sees it.</p>';
+  },
+  resume: function(){
+    return '<h1 tabindex="-1">Pick up where you left off?</h1><button type="button" class="big" data-act="resume">Continue</button><button type="button" class="plain" data-act="restart">Start over</button>' +
+      '<p class="fine" style="text-align:center">Not you? Tap Start over and the earlier answers are cleared from this phone.</p>';
+  },
+  spend: function(){
+    return kick(NAMES.spend, COLORS[0]) + '<h2 tabindex="-1">You have 5 swipes. Give them to the parts of the experience that meant the most to you.</h2><p class="note" id="left" role="status"></p>' +
+      cfg.spend.map(function(k, i){ return '<div class="it" data-i="' + i + '"><div><div class="it-label">' + esc(k) + '</div><div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>' +
+        '<button type="button" data-act="sub" aria-label="Take back a swipe from ' + esc(k) + '">&minus;</button><button type="button" class="add" data-act="add" aria-label="Spend a swipe on ' + esc(k) + '">+</button></div>'; }).join("");
+  },
+  keep: function(){
+    return kick(NAMES.keep, COLORS[1]) + '<h2 tabindex="-1">Should ' + esc(cfg.host) + ' keep this for next time?</h2><p class="note">Swipe right to keep, left to rethink.</p><div id="deck"></div><div class="screen" id="kept" role="status"></div>';
+  },
+  mood: function(){
+    return kick(NAMES.mood, COLORS[2]) + '<h2 tabindex="-1">How did ' + esc(event.name) + ' leave you feeling?</h2>' +
+      '<div class="dial"><svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="90" fill="none" stroke="#E4DFD7" stroke-width="18" stroke-linecap="round" stroke-dasharray="424.1 565.5"></circle><circle class="arc" id="arc" cx="110" cy="110" r="90" fill="none" stroke="#3DB5A6" stroke-width="18" stroke-linecap="round"></circle></svg><span id="moodWord" aria-hidden="true"></span></div>' +
+      '<label for="mood" style="font-size:13px;color:var(--mid)">Slide to turn the dial</label><input id="mood" type="range" min="0" max="100" value="' + S.mood + '"><div class="ends" aria-hidden="true"><span>Like an outsider</span><span>Like family</span></div>';
+  },
+  bag: function(){
+    return kick(NAMES.bag, COLORS[3]) + '<h2 tabindex="-1">What are you leaving with? Choose up to 3.</h2><div class="chips" id="chips"></div>' +
+      '<div class="line" id="otherLine" hidden><label class="sr" for="bagOther">Something else you\'re leaving with</label><input id="bagOther" type="text" maxlength="40" placeholder="What else are you taking home?" autocomplete="off" value="' + esc(S.otherText) + '"><button type="button" data-act="addother">Add</button></div>' +
+      '<div class="bagwrap"><svg width="240" height="64" viewBox="0 0 240 64" aria-hidden="true"><path d="M78 64 V40 C78 10 162 10 162 40 V64" fill="none" stroke="#16131C" stroke-width="7" stroke-linecap="round"></path></svg>' +
+      '<div class="bag" id="bag"><b>The Lab</b><div class="in" id="bagIn"></div><small id="bagLabel" role="status"></small><div class="slots" aria-hidden="true"><i></i><i></i><i></i></div></div></div>';
+  },
+  own: function(){
+    return kick(NAMES.own + " \u00b7 Optional", "#16131C") + '<h2 tabindex="-1" id="ownQ">' + esc(cfg.ownQ) + '</h2>' + (cfg.ownOpts.length ?
+      '<p class="note">' + (cfg.ownMulti ? "Choose as many as you like" : "Choose one") + '</p><div class="chips own" role="group" aria-labelledby="ownQ">' + cfg.ownOpts.map(function(o, i){ return '<button type="button" data-act="own" data-i="' + i + '" aria-pressed="' + (S.own.indexOf(o) > -1) + '">' + esc(o) + '</button>'; }).join("") + '</div>' :
+      '<textarea id="ownText" maxlength="1000" aria-labelledby="ownQ" placeholder="Type your answer here">' + esc(S.ownText) + '</textarea>');
+  },
+  message: function(){
+    return kick(NAMES.message + " \u00b7 Optional", COLORS[4]) + '<h2 tabindex="-1" id="msgQ">Anything else you want ' + esc(cfg.host) + ' to know?</h2>' +
+      '<textarea id="msgText" maxlength="1000" aria-labelledby="msgQ" placeholder="Type your answer here">' + esc(S.message) + '</textarea><p class="fine">No names, and everything is combined before ' + esc(cfg.host) + ' reads it.</p>';
+  },
+  thanks: function(){
+    return '<h1 tabindex="-1">Thank you. Your voice shapes what comes next.</h1><p class="lede">Your answers join everyone else\'s before ' + esc(cfg.host) + ' sees them.</p><p class="note" id="pending" role="status" hidden></p>' +
+      '<form class="join" id="join" novalidate>' + joinHtml() + '</form>' +
+      (ipad || demo ? '<button type="button" class="big" data-act="nextguest">' + (ipad ? "Pass to the next guest" : "Start over") + '</button>' : '<p class="note">You\'re all set. You can close this page.</p>');
   }
-  var main = $("main");
-  main.innerHTML = '<div class="screen' + (dir < 0 ? ' back' : '') + '">' + h + '</div>';
-  progress();
-  var focus = main.querySelector("textarea, input:not([hidden])");
-  if (focus && window.matchMedia("(hover:hover)").matches) focus.focus();
+};
+function joinHtml(){
+  return S.joined ? '<p class="ok enter" role="status">Thank you. We\'ll be in touch about Woven.</p>' :
+    '<label for="joinEmail">Curious about Woven membership?</label><p>Leave your email and we\'ll tell you about it. It\'s kept separate from your answers and isn\'t shared with ' + esc(cfg.host) + '.</p>' +
+    '<div class="line"><input id="joinEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="' + (ipad || demo ? "off" : "email") + '" maxlength="254" placeholder="name@example.com" value="' + esc(S.email) + '"><button type="submit">Keep me posted</button></div><p class="err" id="joinErr" role="status"></p>';
 }
+var PAINT = {
+  spend: function(){
+    var left = SWIPES - swipesUsed();
+    $("left").textContent = left === 0 ? "All 5 swipes given." : left + (left === 1 ? " swipe" : " swipes") + " left";
+    $("main").querySelectorAll(".it").forEach(function(row){
+      var n = S.spend[cfg.spend[+row.getAttribute("data-i")]] || 0;
+      row.querySelectorAll(".pips i").forEach(function(p, i){ p.classList.toggle("on", i < n); });
+      row.querySelector("[data-act=sub]").setAttribute("aria-disabled", n === 0); row.querySelector(".add").setAttribute("aria-disabled", left === 0);
+    });
+  },
+  keep: function(){
+    var i = nextCard();
+    $("deck").innerHTML = i < 0 ? "" : '<div class="stack"><div class="under"></div><div class="kcard" id="kcard"><small>' + (i + 1) + ' of ' + cfg.cards.length + '</small><b>' + esc(cfg.cards[i]) + '</b><span class="tag idle" id="verdict" aria-hidden="true">Drag me</span></div></div>' +
+      '<div class="two" style="margin-top:12px"><button type="button" data-act="rethink">&larr; Rethink</button><button type="button" class="keep" data-act="keep">Keep &rarr;</button></div>';
+    var done = cfg.cards.filter(function(c){ return S.keep[c]; }), box = $("kept");
+    if (done.length < box.children.length) box.innerHTML = "";
+    done.slice(box.children.length).forEach(function(c){
+      var k = S.keep[c] === "keep", d = document.createElement("div"); d.className = "done-row drop";
+      d.innerHTML = '<span>' + esc(c) + '</span><span class="tag" style="background:' + (k ? "#FFC53D" : "#EEEAE4") + '">' + (k ? "Keep" : "Rethink") + '</span>'; box.appendChild(d);
+    });
+  },
+  mood: function(){
+    var w = WORDS[Math.min(4, Math.floor(S.mood / 20))];
+    $("moodWord").textContent = w; $("mood").setAttribute("aria-valuetext", w);
+    $("arc").setAttribute("stroke-dasharray", (424.1 * Math.max(S.mood, 1) / 100).toFixed(1) + " 565.5");
+  },
+  bag: function(){
+    var opts = cfg.bag.concat(S.bag.filter(function(x){ return cfg.bag.indexOf(x) < 0; }));
+    var had = document.activeElement && document.activeElement.getAttribute("data-v");
+    $("chips").innerHTML = opts.map(function(o){ return '<button type="button" data-act="pack" data-v="' + esc(o) + '" aria-pressed="' + (S.bag.indexOf(o) > -1) + '">' + esc(o) + '</button>'; }).join("") + '<button type="button" data-act="other" data-v="+other" aria-expanded="' + S.other + '" aria-controls="otherLine">+ Something else</button>';
+    if (had) [].some.call($("chips").children, function(b){ if (b.getAttribute("data-v") === had) { b.focus({preventScroll:true}); return true; } });
+    $("otherLine").hidden = !S.other;
+    var box = $("bagIn"), now = [].map.call(box.children, function(x){ return x.textContent; });
+    [].slice.call(box.children).forEach(function(x){ if (S.bag.indexOf(x.textContent) < 0) x.remove(); });
+    S.bag.forEach(function(x){ if (now.indexOf(x) < 0) { var s = document.createElement("span"); s.className = "drop"; s.textContent = x; box.appendChild(s); } });
+    $("bagLabel").textContent = S.bag.length ? S.bag.length + " OF 3 PACKED" : "TAP TO PACK YOUR BAG";
+    $("bag").querySelectorAll(".slots i").forEach(function(d, i){ d.classList.toggle("on", i < S.bag.length); });
+  }
+};
+function chrome(){
+  var k = at(), inside = S.step > 0 && k !== "thanks", acts = steps.length - 2;
+  $("sky").classList.toggle("tall", !inside); $("sky").classList.toggle("live", S.step > 0);
+  $("nav").hidden = !inside; $("segs").hidden = !inside;
+  if ($("segs").children.length !== acts) $("segs").innerHTML = new Array(acts + 1).join("<div><i></i></div>");
+  [].forEach.call($("segs").children, function(d, i){ d.firstChild.style.width = S.step > i + 1 ? "100%" : S.step === i + 1 ? "50%" : "0%"; });
+  $("stepLabel").textContent = NAMES[k] || "";
+  $("next").textContent = k === "message" ? (S.message.trim() ? "Send" : "Skip and finish") : "Next";
+  $("skyLabel").textContent = k === "thanks" ? "You added your color. Thank you." : [event.event_date ? new Date(event.event_date + "T12:00").toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"}) : "", cfg.named ? "hosted by " + cfg.host : ""].filter(Boolean).join(" \u00b7 ");
+}
+function show(view, quiet){
+  $("main").innerHTML = '<div class="screen enter">' + VIEWS[view]() + '</div>';
+  if (PAINT[view]) PAINT[view]();
+  $("main").scrollTop = 0; chrome(); paintCity();
+  var h = $("main").querySelector("h1,h2"); if (h && !quiet) h.focus({preventScroll:true});
+}
+function go(i){ S.step = Math.max(0, Math.min(i, steps.length - 1)); show(at()); persist(); }
 
-function saveText(){
-  var sc = screens[cur];
-  if (sc.type === "texts") sc.fields.forEach(function(f){ texts[f.key] = $("ta-" + f.key).value.trim(); });
-  if (sc.type === "email") texts.email = $("em").value.trim();
-  if (sc.type === "choice" && !sc.q.one) {
-    var w = $("main").querySelector(".write");
-    if (w && !w.hidden) others[sc.q.key] = w.value.trim();
-  }
-}
-function msg(t){ var m = $("main").querySelector(".msg"); if (m) m.textContent = t; }
-function valid(){
-  var sc = screens[cur];
-  if (sc.type !== "choice") return true;
-  var k = sc.q.key, picked = (answers[k] || []).length, other = others[k];
-  if (other !== undefined && !other) { msg("Type your answer, or unselect Something else."); return false; }
-  if (!picked && !other) { msg(sc.q.one ? "Choose one to continue." : "Choose at least one to continue."); return false; }
-  return true;
-}
-function go(i, dir){ if (i < 0 || i >= screens.length) return; cur = i; render(dir); window.scrollTo(0, 0); persist(); }
-// Progress is kept on this phone, so a guest who leaves halfway can pick up where they stopped.
-var resumeAt = 0;
-function pkey(){ return "lab-progress-" + slug; }
-function persist(){ if (ipad) return; if (!sent && event && cur > 0) store.set(pkey(), {id:event.id, cur:cur, answers:answers, others:others, texts:texts, at:Date.now()}); }
-function clearProgress(){ try { localStorage.removeItem(pkey()); } catch(e){} }
-function answeredCount(){ return screens.filter(function(s){ return s.type === "choice" && ((answers[s.q.key] || []).length || others[s.q.key]); }).length; }
-function next(){ saveText(); if (!valid()) return; go(cur + 1, 1); }
-function prev(){ saveText(); if (cur > 1) go(cur - 1, -1); }
+// Progress is kept on this phone, so a guest who leaves halfway can pick up where they stopped. Never on a shared device.
+function pkey(){ return "lab-progress2-" + slug; }
+function persist(){ if (ipad || demo || at() === "thanks" || S.step === 0) return; store.set(pkey(), {id:event.id, s:S, at:Date.now()}); }
 
-function toggle(b){
-  var sc = screens[cur], q = sc.q, k = q.key, vals = answers[k] || [];
-  if (b.hasAttribute("data-other")) {
-    if (others[k] === undefined) { others[k] = ""; if (q.solo) vals = vals.filter(function(v){ return v !== q.solo; }); }
-    else delete others[k];
-  } else {
-    var v = b.getAttribute("data-val"), isSolo = b.hasAttribute("data-solo");
-    if (q.one) vals = [v];
-    else if (vals.indexOf(v) > -1) vals = vals.filter(function(x){ return x !== v; });
-    else if (isSolo) { vals = [v]; delete others[k]; }
-    else { vals = vals.filter(function(x){ return x !== q.solo; }).concat(v); }
-  }
-  answers[k] = vals;
-  var w = $("main").querySelector(".write");
-  $("main").querySelectorAll(".opt").forEach(function(o){
-    o.setAttribute("aria-pressed", o.hasAttribute("data-other") ? others[k] !== undefined : vals.indexOf(o.getAttribute("data-val")) > -1);
-  });
-  if (w) { w.hidden = others[k] === undefined; if (!w.hidden && b.hasAttribute("data-other")) w.focus(); }
-  msg(""); persist();
-  if (q.one) setTimeout(function(){ if (screens[cur] === sc) next(); }, 380);
+function next(){
+  if (at() === "bag" && S.other && S.otherText.trim()) addOther();
+  if (at() === "message") return submit();
+  go(S.step + 1);
+}
+function addOther(){
+  var t = S.otherText.trim(); if (!t || S.bag.length >= BAG_MAX) return;
+  var same = cfg.bag.concat(S.bag).find(function(x){ return x.toLowerCase() === t.toLowerCase(); });
+  if (same) t = same;
+  S.otherText = ""; S.other = false; $("bagOther").value = "";
+  if (S.bag.indexOf(t) < 0) pack(t); else PAINT.bag();
+}
+function pack(v){
+  var i = S.bag.indexOf(v);
+  if (i > -1) S.bag.splice(i, 1); else if (S.bag.length < BAG_MAX) S.bag.push(v); else return;
+  PAINT.bag();
+  if (i < 0) bump(3); else paintCity();
+  if (!calm() && $("bag").animate) $("bag").animate([{transform:"none"},{transform:"rotate(-4deg)"},{transform:"none"},{transform:"rotate(3deg)"},{transform:"none"}], {duration:500, easing:"ease-in-out"});
+}
+function verdict(v, tapped){
+  var i = nextCard(); if (i < 0) return;
+  S.keep[cfg.cards[i]] = v; PAINT.keep(); bump(1); persist();
+  if (!tapped) return;
+  var b = $("deck").querySelector("[data-act=" + v + "]"); if (b) b.focus({preventScroll:true}); else $("next").focus({preventScroll:true});
 }
 
 $("main").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
-  if (b.classList.contains("opt")) return toggle(b);
-  var act = b.getAttribute("data-act");
+  var act = b.getAttribute("data-act"), k;
   if (act === "next") next();
-  else if (act === "skip") { screens[cur].fields.forEach(function(f){ texts[f.key] = ""; }); go(cur + 1, 1); }
-  else if (act === "resume") go(resumeAt, 1);
-  else if (act === "restart") { answers = {}; others = {}; texts = {}; clearProgress(); go(0, 1); }
-  else if (act === "submit") submit();
+  else if (act === "resume") show(at());
+  else if (act === "restart") { store.del(pkey()); S = fresh(); show("welcome"); }
+  else if (act === "add" || act === "sub") {
+    k = cfg.spend[+b.closest(".it").getAttribute("data-i")];
+    if (act === "add" && swipesUsed() < SWIPES) { S.spend[k] = (S.spend[k] || 0) + 1; PAINT.spend(); bump(0); }
+    else if (act === "sub" && S.spend[k]) { S.spend[k]--; PAINT.spend(); paintCity(); }
+    persist();
+  }
+  else if (act === "keep" || act === "rethink") verdict(act, true);
+  else if (act === "pack") { pack(b.getAttribute("data-v")); persist(); }
+  else if (act === "other") { S.other = !S.other; PAINT.bag(); if (S.other) $("bagOther").focus(); }
+  else if (act === "addother") { addOther(); persist(); }
+  else if (act === "own") {
+    k = cfg.ownOpts[+b.getAttribute("data-i")]; var on = S.own.indexOf(k) > -1;
+    S.own = on ? S.own.filter(function(x){ return x !== k; }) : cfg.ownMulti ? S.own.concat(k) : [k];
+    $("main").querySelectorAll("[data-act=own]").forEach(function(x){ x.setAttribute("aria-pressed", S.own.indexOf(cfg.ownOpts[+x.getAttribute("data-i")]) > -1); });
+    persist();
+  }
   else if (act === "nextguest") freshStart();
+  if (e.target.id === "mood") setMood();
 });
+function setMood(){ S.mood = +$("mood").value; var first = !S.moodSet; S.moodSet = true; PAINT.mood(); if (first) bump(2); persist(); }
 $("main").addEventListener("input", function(e){
-  if (e.target.classList.contains("write")) others[screens[cur].q.key] = e.target.value;
-  else saveText();
+  var id = e.target.id, v = e.target.value;
+  if (id === "mood") return setMood();
+  if (id === "bagOther") S.otherText = v;
+  else if (id === "ownText") S.ownText = v;
+  else if (id === "joinEmail") { S.email = v; $("joinErr").textContent = ""; return; }
+  else if (id === "msgText") { var had = !!S.message.trim(); S.message = v; if (!had && v.trim()) bump(4); else paintCity(); chrome(); }
   persist();
 });
-$("up").addEventListener("click", prev);
-$("down").addEventListener("click", next);
-document.addEventListener("keydown", function(e){
-  if (!event || sent || e.metaKey || e.ctrlKey || e.altKey) return;
-  var t = e.target, typing = t.tagName === "TEXTAREA" || t.tagName === "INPUT";
-  if (e.key === "Enter" && !(t.tagName === "TEXTAREA" && e.shiftKey)) {
-    if (t.tagName === "BUTTON" && t.classList.contains("opt")) return;
-    e.preventDefault();
-    var rs = $("main").querySelector("[data-act=resume]"); if (rs) { go(resumeAt, 1); return; }
-    if (screens[cur].type === "email") submit(); else if (cur === 0 || screens[cur].type !== "choice" || !screens[cur].q.one) next();
-    return;
-  }
-  if (typing) return;
-  var i = LETTERS.indexOf(e.key.toUpperCase());
-  if (i > -1 && e.key.length === 1) { var o = $("main").querySelectorAll(".opt")[i]; if (o) { e.preventDefault(); toggle(o); } }
-});
+// Tapping the dial where it already sits counts as an answer too.
+$("main").addEventListener("pointerup", function(e){ if (e.target.id === "mood" && !S.moodSet) setMood(); });
+$("main").addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "bagOther") { e.preventDefault(); addOther(); persist(); } });
+$("main").addEventListener("submit", function(e){ e.preventDefault(); if (e.target.id === "join") join(); });
+$("prev").addEventListener("click", function(){ go(S.step - 1); });
+$("next").addEventListener("click", next);
 
+// Dragging a card
+var drag = null;
+function lean(dx){
+  var c = $("kcard"), t = $("verdict"); if (!c) return;
+  c.style.transform = dx ? "translateX(" + dx + "px) rotate(" + dx / 16 + "deg)" : "";
+  c.style.setProperty("--edge", dx > 40 ? "#3DB5A6" : dx < -40 ? "#FF8A3D" : "rgba(22,19,28,.08)");
+  t.textContent = dx > 40 ? "Keep" : dx < -40 ? "Rethink" : "Drag me"; t.className = "tag" + (Math.abs(dx) > 40 ? "" : " idle"); t.style.background = dx > 40 ? "#3DB5A6" : dx < -40 ? "#FF8A3D" : "";
+}
+$("main").addEventListener("pointerdown", function(e){ var c = e.target.closest("#kcard"); if (!c || drag) return; drag = {id:e.pointerId, x:e.clientX, dx:0}; c.classList.add("drag"); try { c.setPointerCapture(e.pointerId); } catch(x){} });
+$("main").addEventListener("pointermove", function(e){ if (drag && e.pointerId === drag.id) { drag.dx = e.clientX - drag.x; lean(drag.dx); } });
+function drop(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  var dx = e.type === "pointerup" ? drag.dx : 0; drag = null;
+  if ($("kcard")) $("kcard").classList.remove("drag");
+  if (dx > 90) verdict("keep"); else if (dx < -90) verdict("rethink"); else lean(0);
+}
+$("main").addEventListener("pointerup", drop); $("main").addEventListener("pointercancel", drop);
+
+// ---------- Saving ----------
 // Outbox: answers are saved on the phone first, then sent. If the signal drops, they send when it returns.
-var OUT = "lab-outbox";
-function outbox(){ return store.get(OUT) || []; }
-var flushing = false, doneShown = false;
-async function flush(){
-  if (flushing || !sb) return false; flushing = true;
-  var items = outbox(), keep = [];
+// If the phone won't store anything (private browsing), they wait in memory while the page is open.
+var OUT = "lab-outbox", mem = [], flushing = null;
+function stored(){ return store.get(OUT) || []; }
+function queue(item){ if (!store.set(OUT, stored().concat(item))) mem.push(item); }
+async function sendAll(items){
+  var keep = [];
   for (var i = 0; i < items.length; i++){
-    var it = items[i], r;
-    try { r = await sb.from(it.table).insert(it.row); } catch(e){ r = {error:{code:"network"}}; }
+    var r;
+    try { r = await sb.from(items[i].table).insert(items[i].row); } catch(e){ r = {error:{code:"network"}}; }
     // Sent, or already received earlier (duplicate): done. Event closed: it can never be accepted, so drop it.
     if (!r.error || r.error.code === "23505" || r.error.code === "42501") continue;
-    keep.push(it);
+    keep.push(items[i]);
   }
-  store.set(OUT, keep.concat(outbox().slice(items.length)));
-  flushing = false;
-  if (!keep.length && doneShown && !outbox().length && $("doneText")) $("doneText").textContent = "Your answers were sent. Thank you for showing up and for being honest.";
-  return keep.length === 0;
+  return keep;
+}
+function flush(){
+  if (!sb || demo) return Promise.resolve();
+  if (flushing) return flushing.then(flush);
+  flushing = (async function(){
+    var a = stored(); if (a.length) { var keepA = await sendAll(a); store.set(OUT, keepA.concat(stored().slice(a.length))); }
+    var b = mem.slice(); if (b.length) { var keepB = await sendAll(b); mem = keepB.concat(mem.slice(b.length)); }
+  })().catch(function(){}).then(function(){ flushing = null; waiting(); });
+  return flushing;
+}
+function waiting(){
+  var el = $("pending"); if (!el) return;
+  var n = stored().length + mem.length; el.hidden = !n || demo;
+  if (n) el.textContent = ipad ? "Your answers are saved on this iPad and will send on their own once it's back online." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.";
 }
 window.addEventListener("online", flush);
-setInterval(function(){ if (outbox().length) flush(); }, 20000);
+setInterval(function(){ if (!flushing && (stored().length || mem.length)) flush(); }, 20000);
 
-async function submit(){
-  if (sent) return;
-  saveText();
-  var em = $("em");
-  if (texts.email && !em.checkValidity()) { msg("Check your email address, or leave it blank."); return; }
-  var a = {v:1};
-  questions(event.choices || {}, event.rsvp_platform).forEach(function(q){
-    var vals = answers[q.key] || [];
-    a[q.key] = q.one ? (vals[0] || null) : vals;
-    if (others[q.key]) a[q.key + "_other"] = others[q.key];
-  });
-  var missing = screens.find(function(s){ return s.type === "choice" && !(answers[s.q.key] || []).length && !others[s.q.key]; });
-  if (missing) { go(screens.indexOf(missing), -1); msg("This one still needs an answer."); return; }
-  if (texts.comment) a.comment = texts.comment;
-  if (texts.extra_answer) a.extra_answer = texts.extra_answer;
-  sent = true;
-  var btn = $("main").querySelector("[data-act=submit]"); if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
-  var items = outbox();
-  items.push({table:"lab_responses", row:{event_id:event.id, client_id:uuid(), answers:a, answered_at:new Date().toISOString()}});
-  if (texts.email) items.push({table:"lab_interest", row:{event_id:event.id, email:texts.email.toLowerCase()}});
-  var saved = store.set(OUT, items);
-  var ok = await flush();
-  if (!saved && !ok) { sent = false; if (btn) { btn.disabled = false; btn.textContent = "Share my feedback"; } msg("We couldn't send that. Check your connection and try again."); return; }
-  doneShown = true; clearProgress();
-  $("barFill").style.width = "100%"; $("count").textContent = ""; $("nav").hidden = true;
-  $("main").innerHTML = '<div class="screen"><p class="kicker">Thank you</p><h1>Your voice shapes what comes next.</h1><p class="lede" id="doneText">' +
-    (ok ? "Your answers were sent. Thank you for showing up and for being honest." : ipad ? "Your answers are saved on this iPad and will send on their own once it's back online." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.") + '</p>' +
-    (ipad ? '<div class="actions"><button type="button" class="ok" data-act="nextguest">Pass to the next guest</button></div>' : '') + '</div>';
+function collect(){
+  var a = {v:2, spend:{}, keep:{}, mood:S.moodSet ? S.mood : null, bag:S.bag.filter(function(x){ return cfg.bag.indexOf(x) > -1; })};
+  cfg.spend.forEach(function(k){ if (S.spend[k]) a.spend[k] = S.spend[k]; });
+  cfg.cards.forEach(function(k){ if (S.keep[k]) a.keep[k] = S.keep[k]; });
+  var other = S.bag.filter(function(x){ return cfg.bag.indexOf(x) < 0; }).join("; "); if (other) a.bag_other = other;
+  if (cfg.ownOpts.length) { if (S.own.length) a.own_answer = cfg.ownMulti ? S.own : S.own[0]; } else if (S.ownText.trim()) a.own_answer = S.ownText.trim();
+  if (S.message.trim()) a.message = S.message.trim();
+  var any = Object.keys(a.spend).length || Object.keys(a.keep).length || a.mood !== null || S.bag.length || a.own_answer || a.message;
+  return any ? a : null;
+}
+function submit(){
+  var a = collect();
+  // A guest who skipped everything isn't counted as a response.
+  if (a && !demo) queue({table:"lab_responses", row:{event_id:event.id, client_id:uuid(), answers:a, answered_at:new Date().toISOString()}});
+  if (!demo) store.del(pkey());
+  go(steps.length - 1);
+  if (a) flush().then(waiting);
+}
+function join(){
+  var el = $("joinEmail"), v = el.value.trim();
+  if (!v || !el.checkValidity() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) { $("joinErr").textContent = "Check your email address, or leave it blank."; el.focus(); return; }
+  if (!demo) { queue({table:"lab_interest", row:{event_id:event.id, email:v.toLowerCase()}}); flush(); }
+  S.joined = true; S.email = ""; $("join").innerHTML = joinHtml();
 }
 
-// iPad mode: one device, many guests. Each guest starts clean, and an idle form clears itself.
-function freshStart(){
-  answers = {}; others = {}; texts = {}; sent = false; doneShown = false;
-  $("nav").hidden = false; go(0, 1);
-}
+// Shared device: many guests. Each guest starts clean, and an idle form clears itself.
+function freshStart(){ S = fresh(); drag = null; go(0); }
 var lastTouch = Date.now();
 if (ipad) {
-  ["pointerdown", "keydown", "input"].forEach(function(t){ document.addEventListener(t, function(){ lastTouch = Date.now(); }, true); });
+  ["pointerdown","keydown","input"].forEach(function(t){ document.addEventListener(t, function(){ lastTouch = Date.now(); }, true); });
   setInterval(function(){
-    if (!event) return;
-    var idle = Date.now() - lastTouch;
-    if ((doneShown && idle > 30000) || (!doneShown && cur > 0 && idle > 180000)) { lastTouch = Date.now(); freshStart(); }
+    if (!event || !S || S.step === 0) return;
+    if (Date.now() - lastTouch > (at() === "thanks" ? 30000 : 180000)) { lastTouch = Date.now(); freshStart(); }
   }, 5000);
 }
 
-function closed(text){
-  $("main").innerHTML = '<div class="screen"><h1>This form isn\'t open</h1><p class="lede">' + esc(text) + '</p></div>';
-}
+function closed(text){ $("main").innerHTML = '<div class="screen"><h1>This form isn\'t open</h1><p class="lede">' + esc(text) + '</p></div>'; }
 
 async function start(){
-  if (!slug) { closed("This link is missing the event name. Event links end with ?e= and the event name, for example ?e=lab-test."); return; }
-  var cached = store.get("lab-event-" + slug), r = null;
-  if (sb) { try { r = await sb.from("lab_events").select("id,slug,name,brand_color,welcome,rsvp_platform,choices").eq("slug", slug).maybeSingle(); } catch(e){ r = null; } }
-  if (r && !r.error) {
-    event = r.data;
-    if (!event) { closed("It may have closed, or the link may be incomplete. If you scanned a code at an event, ask the host for the current link."); return; }
-    store.set("lab-event-" + slug, event);
-  } else if (cached) {
-    event = cached;
-  } else { closed("We couldn't load it. Check your connection and try again."); return; }
-  brand(event.brand_color);
-  $("evName").textContent = event.name;
-  document.title = "Share your feedback | " + event.name;
-  screens = buildScreens();
-  var saved = store.get(pkey());
-  if (!ipad && saved && saved.id === event.id && saved.cur > 0 && Date.now() - saved.at < 6 * 3600 * 1000) {
-    answers = saved.answers || {}; others = saved.others || {}; texts = saved.texts || {};
-    resumeAt = Math.min(saved.cur, screens.length - 1);
-    $("main").innerHTML = '<div class="screen"><p class="kicker">Welcome back</p><h1>Pick up where you left off?</h1><p class="lede">You answered ' + answeredCount() + ' of ' + QCOUNT + ' questions.</p>' +
-      '<div class="actions"><button type="button" class="ok" data-act="resume">Continue</button><button type="button" class="skip" data-act="restart">Start over</button></div>' +
-      '<p class="fine">Not you? Tap Start over and the earlier answers are cleared from this phone.</p></div>';
-    progress();
-  } else { clearProgress(); go(0, 1); }
-  if (outbox().length) flush();
+  if (demo) { event = Object.assign({id:"demo"}, DEMOS[demo]); $("demoTag").hidden = false; }
+  else {
+    if (!slug) { closed("This link is missing the event name. Event links end with ?e= and the event name, for example ?e=lab-test."); return; }
+    var cached = store.get("lab-event-" + slug), r = null;
+    if (sb) { try { r = await sb.from("lab_events").select("id,slug,name,event_date,welcome,choices").eq("slug", slug).maybeSingle(); } catch(e){ r = null; } }
+    if (r && !r.error) {
+      event = r.data;
+      if (!event) { closed("It may have closed, or the link may be incomplete. If you scanned a code at an event, ask the host for the current link."); return; }
+      store.set("lab-event-" + slug, event);
+    } else if (cached) event = cached;
+    else { closed("We couldn't load it. Check your connection and try again."); return; }
+  }
+  setup(); S = fresh();
+  document.title = "Add your color | " + event.name;
+  $("evName").textContent = event.name; $("skyT").classList.toggle("long", event.name.length > 34);
+  $("sky").hidden = false; buildCity();
+  var saved = ipad || demo ? null : store.get(pkey());
+  if (!demo) store.del("lab-progress-" + slug);
+  if (saved && saved.id === event.id && saved.s && saved.s.step > 0 && saved.s.step < steps.length - 1 && Date.now() - saved.at < 6 * 3600 * 1000) {
+    S = Object.assign(fresh(), saved.s); var step = S.step;
+    S.step = 0; show("resume", true); S.step = step; $("skyLabel").textContent = "Welcome back";
+  } else { if (!ipad && !demo) store.del(pkey()); show("welcome", true); }
+  if (!demo && stored().length) flush();
 }
 start();
 })();

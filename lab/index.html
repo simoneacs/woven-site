@@ -476,7 +476,7 @@ function flush(){
 function waiting(){
   var el = $("pending"); if (!el) return;
   var n = stored().length + mem.length; el.hidden = !n || demo;
-  if (n) el.textContent = ipad ? "Your answers are saved on this iPad and will send on their own once it's back online." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.";
+  if (n) el.textContent = ipad ? "Your answers are saved on this device and will send on their own once it's back online." : "Your answers are saved on this phone and will send as soon as you're back online. Keep this page open for a minute, or open this link again later.";
 }
 window.addEventListener("online", flush);
 setInterval(function(){ if (!flushing && (stored().length || mem.length)) flush(); }, 20000);

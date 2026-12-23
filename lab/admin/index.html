@@ -294,7 +294,7 @@ function render(){
     '<button type="button" data-tab="organizers" aria-pressed="' + (S.tab === "organizers") + '">Organizers</button>' +
     '<button type="button" data-tab="events" aria-pressed="' + (S.tab === "events") + '">Events</button>' +
     '<button type="button" data-tab="calendar" aria-pressed="' + (S.tab === "calendar") + '">Calendar</button></div>';
-  var body = S.editing ? (S.editing.kind === "org" ? orgForm(S.editing.row) : S.editing.kind === "answers" ? answersView() : eventForm(S.editing.row, S.editing.priv)) :
+  var body = S.editing ? (S.editing.kind === "org" ? orgForm(S.editing.row) : S.editing.kind === "answers" ? answersView() : S.editing.kind === "report" ? reportView() : eventForm(S.editing.row, S.editing.priv)) :
     (S.tab === "organizers" ? orgList() : S.tab === "calendar" ? calendarView() : eventList());
   $("app").innerHTML = (S.editing ? "" : comingUp() + tabs) + (S.msg && !S.editing ? '<p class="msg">' + esc(S.msg) + '</p>' : "") + body;
   if (S.editing && S.editing.kind === "event") drawQR();
@@ -609,7 +609,110 @@ function answersView(){
   var em = ed.emails || [];
   var emails = '<div class="card"><h2>Interested in Woven membership (' + em.length + ')</h2><p class="hint">Guests who left an email. These are stored apart from the answers, so they can\'t be matched to anyone\'s feedback.</p>' +
     (em.length ? '<ol class="emails">' + em.map(function(x){ return '<li>' + esc(x.email) + '</li>'; }).join("") + '</ol><div class="actions"><button type="button" class="ghost" data-act="copy-emails">Copy all emails</button><button type="button" class="ghost" data-act="dl-emails">Download emails</button></div>' : '<p class="hint">None yet.</p>') + '<p class="msg" id="emsg"></p></div>';
-  return head + stats + (T ? note + '<div class="actions"><button type="button" class="btn" data-act="dl-answers">Download answers spreadsheet</button></div>' + v2View(v2, ch, pv) + (N ? '<h3>' + (v2.length ? "Answers from the earlier form (" + N + ")" : "Answers") + '</h3>' + qs + words : "") : '<p class="hint">No answers yet. They appear here as guests send the form.</p>') + '<p class="msg" id="fmsg"></p></div>' + emails;
+  return head + stats + (T ? note + '<div class="actions">' + (v2.length ? '<button type="button" class="btn" data-act="report">' + (pv.report ? "Open their report" : "Write their report") + '</button>' : "") + '<button type="button" class="ghost" data-act="dl-answers">Download answers spreadsheet</button></div>' + v2View(v2, ch, pv) + (N ? '<h3>' + (v2.length ? "Answers from the earlier form (" + N + ")" : "Answers") + '</h3>' + qs + words : "") : '<p class="hint">No answers yet. They appear here as guests send the form.</p>') + '<p class="msg" id="fmsg"></p></div>' + emails;
+}
+// ---------- Client report ----------
+// Totals come from the answers. Simone writes the rest, saved with the event's private details.
+var REPORT_KEY = "woven-client-report";
+var STEP_WORDS = ["Do now","Report out","Carry forward"];
+// Only an opening "The" or "A" goes lowercase mid-sentence, so names keep their capitals.
+function lowFirst(t){ return String(t || "").replace(/^(The|A|An|Our|Their|Your) /, function(m){ return m.toLowerCase(); }); }
+function reportTotals(ed){
+  var e = ed.row, ch = e.choices || {}, pv = ed.priv || {}, costs = pv.part_costs || {}, rs = (ed.resp || []).filter(isV2);
+  var swipes = keysOf(rs, ch.spend, "spend").map(function(k){ var x = [k, rs.reduce(function(n, r){ return n + (+(r.answers.spend || {})[k] || 0); }, 0)]; if (costs[k] != null) x.push(+costs[k]); return x; }).sort(function(a, b){ return b[1] - a[1]; });
+  if (!swipes.some(function(x){ return x[1]; })) swipes = [];
+  var keep = keysOf(rs, ch.cards, "keep").map(function(k){ var c = function(v){ return rs.filter(function(r){ return (r.answers.keep || {})[k] === v; }).length; }; return [k, c("keep"), c("rethink")]; })
+    .filter(function(x){ return x[1] + x[2]; }).sort(function(a, b){ return b[1] / (b[1] + b[2]) - a[1] / (a[1] + a[2]) || b[1] - a[1]; });
+  var moods = moodsOf(rs), packers = rs.filter(function(r){ return (r.answers.bag || []).length || r.answers.bag_other; });
+  var packed = function(k){ return packers.filter(function(r){ return (r.answers.bag || []).indexOf(k) > -1; }).length; };
+  var own = rs.map(function(r){ return r.answers.own_answer; }).filter(function(x){ return x && x.length; }), opts = ch.extra_options || [];
+  return {n:rs.length, swipes:swipes, keep:keep, felt:moods.filter(function(m){ return m > 50; }).length, outside:moods.filter(function(m){ return m < 50; }).length, feltN:moods.length, bagN:packers.length,
+    goals:packers.length ? [[pv.goal, pv.goal_signal], [pv.goal2, pv.goal2_signal]].filter(function(g){ return g[0] && g[1]; }).map(function(g){ return [g[0], packed(g[1]), "left with " + lowFirst(g[1])]; }) : [],
+    bag:keysOf(rs, ch.bag, "bag").map(function(k){ return [k, packed(k)]; }).filter(function(x){ return x[1]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 8),
+    own:ch.extra_question && opts.length && own.length ? {q:ch.extra_question, n:own.length, a:opts.map(function(o){ return [o, own.filter(function(x){ return [].concat(x).indexOf(o) > -1; }).length]; })} : null};
+}
+// A starting point from simple rules. Every step has to work for whatever the organizer hosts next, not only a repeat.
+function draftReport(ed){
+  var t = reportTotals(ed), pv = ed.priv || {}, once = !ed.row.is_recurring, top = t.swipes[0];
+  // A part counts as something to fix once a quarter or more would rethink it.
+  var worst = t.keep.filter(function(x){ return x[2] / (x[1] + x[2]) >= 0.25; }).slice().sort(function(a, b){ return b[2] / (b[1] + b[2]) - a[2] / (a[1] + a[2]); });
+  var why = function(x){ return x[2] + " of " + (x[1] + x[2]) + " would rethink " + lowFirst(x[0]); };
+  var worked = function(x){ return x[2] / (x[1] + x[2]) > 1 / 3 ? "Fewer than a third would rethink it" : "Fewer guests would rethink it"; };
+  var fix = function(x){
+    var k = x[0].toLowerCase(), W = function(re){ return re.test(k); };
+    if (W(/\b(door|entry|check-?in|arrival)\b/)) return ["Speed up arrival","Send entry details the day before and open a second check-in lane.","Low cost"];
+    if (W(/\b(wait|waiting|line|lines)\b/)) return ["Give guests something while they wait","Have a snack, a drink or an activity ready before the main part starts.","Low cost"];
+    if (W(/\bquestions?\b|q&a/)) return ["Protect time for questions","In what you host next, keep openings short and give questions more room.","No cost"];
+    if (W(/\b(dj|music|band|performance|performer)\b/)) return ["Time the entertainment","Start music or a performance after guests have settled in and had time to talk.","No cost"];
+    return ["Rethink " + lowFirst(x[0]), "Change one thing about it: the length, the timing or the format.", "Low cost"];
+  };
+  var steps = [], add = function(a){ if (steps.length < 3 && !steps.some(function(s){ return s.title === a[0]; })) steps.push({title:a[0], why:a[1], todo:a[2], cost:a[3], worked:a[4] || ""}); };
+  var g = t.goals.slice().sort(function(a, b){ return a[1] - b[1]; })[0], goalWhy = g && g[1] + " of " + t.bagN + " " + g[2];
+  if (once) {
+    add(["Send a recap this week", t.n + (t.n === 1 ? " guest" : " guests") + " answered", "Thank guests and share one useful thing they can take with them.", "Low cost"]);
+    add(["Share what guests took away", goalWhy || t.n + (t.n === 1 ? " guest" : " guests") + " answered", "Send sponsors and partners the summary below, with the response count.", "No cost"]);
+    if (worst[0]) { var f = fix(worst[0]); add([f[0], why(worst[0]), f[1], f[2]]); }
+    else if (top) add(["Keep what guests valued", "Most swipes went to " + lowFirst(top[0]), "Give it time and budget in what you host next.", "No cost"]);
+  } else {
+    worst.slice(0, 2).forEach(function(x){ var f = fix(x); add([f[0], why(x), f[1], f[2], worked(x)]); });
+    if (g && /friend|connection|people|someone/i.test(g[2])) add(["Help guests start talking", goalWhy, "Give people an easy question to ask each other, on a card, a sign or a name tag.", "Low cost", "More guests leave" + g[2].replace(/^left/, "")]);
+    if (top) add(["Keep what guests valued", "Most swipes went to " + lowFirst(top[0]), "Give it time and budget in what you host next.", "No cost", "It stays near the top"]);
+  }
+  while (steps.length < 3) steps.push({title:"", why:"", todo:"", cost:"", worked:""});
+  var said = [t.feltN ? t.felt + " felt more like family than an outsider" : "", g && t.goals[0][1] ? t.goals[0][1] + " " + t.goals[0][2] : ""].filter(Boolean);
+  return {bottom:[top ? "Guests valued " + lowFirst(top[0]) + " most." : "", worst[0] ? (lowFirst(worst[0][0]).charAt(0).toUpperCase() + lowFirst(worst[0][0]).slice(1)) + " is what to address first." : ""].filter(Boolean).join(" "),
+    steps:steps, themes:"", room:"", res:"", sponsor:said.length ? "Of " + t.n + " guests who answered, " + said.join(", and ") + "." : ""};
+}
+// "Long wait for food, 7" on each line. Fewer than 3 similar notes stay off the report, so no one guest stands out.
+function readThemes(text){
+  var out = {ok:[], few:[], bad:[]};
+  String(text || "").split("\n").map(function(x){ return x.trim(); }).filter(Boolean).forEach(function(x){ var m = x.match(/^(.*\S)\s*[,:]\s*(\d+)$/); if (!m) out.bad.push(x); else (+m[2] >= 3 ? out.ok : out.few).push([m[1], +m[2]]); });
+  out.ok.sort(function(a, b){ return b[1] - a[1]; }); return out;
+}
+function buildReport(ed, w){
+  var e = ed.row, t = reportTotals(ed), exp = (ed.priv || {}).expected_guests, once = !e.is_recurring;
+  var meta = [(once ? "One-time" : "Recurring") + (e.event_type && e.event_type !== "other" ? " " + e.event_type : " event"), day(e.event_date), exp && exp >= t.n ? t.n + " of " + exp + " guests answered (" + Math.round(t.n / exp * 100) + "%)" : t.n + " guest" + (t.n === 1 ? "" : "s") + " answered"].filter(Boolean).join(" · ");
+  return Object.assign(t, {name:e.name, color:e.brand_color, once:once, meta:meta, bottom:w.bottom, room:w.room, res:w.res, sponsor:w.sponsor, themes:readThemes(w.themes).ok,
+    plan:w.steps.map(function(s, i){ return [s.title, s.why, s.todo, s.cost || "No cost", once ? STEP_WORDS[i] : s.worked]; }).filter(function(s){ return s[0]; })});
+}
+function reportView(){
+  var ed = S.editing, w = ed.report, once = !ed.row.is_recurring, t = reportTotals(ed), pv = ed.priv || {};
+  var rs = ed.resp.filter(isV2), old = ed.resp.length - rs.length;
+  var words = rs.map(function(r){ return r.answers.message; }).concat(rs.map(function(r){ return r.answers.bag_other; }), (ed.row.choices.extra_options || []).length ? [] : rs.map(function(r){ return r.answers.own_answer; })).filter(Boolean);
+  var inp = function(id, label, v, ph){ return '<label for="' + id + '">' + label + '</label><input id="' + id + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + '>'; };
+  var area = function(id, label, hint, v, rows){ return '<label for="' + id + '">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : "") + '<textarea id="' + id + '" rows="' + rows + '">' + esc(v) + '</textarea>'; };
+  return '<div class="card"><div class="row"><h2>' + esc(ed.row.name) + ': report</h2><button type="button" class="link" data-act="report-back">Back to answers</button></div>' +
+    '<p class="hint">The numbers fill in from ' + t.n + ' answer' + (t.n === 1 ? "" : "s") + ' every time you preview. You write the rest. ' + (ed.fresh ? "We started a draft from simple rules, so check every line against what you saw." : "") + '</p>' +
+    (t.n < 5 ? '<p class="notice">With fewer than 5 answers, the host could work out who said what. Wait for more before you share this.</p>' : "") +
+    (old ? '<p class="notice">' + old + ' answer' + (old === 1 ? "" : "s") + ' from the earlier form ' + (old === 1 ? "is" : "are") + ' left out, because the questions were different.</p>' : "") +
+    '<h3>The bottom line</h3>' + (pv.key_question ? '<p class="hint">They most want to know: <b>' + esc(pv.key_question) + '</b></p>' : "") + area("r-bottom", "What the host should know first", "", w.bottom, 2) +
+    '<h3>' + (once ? "What to do with this" : "What to do next") + '</h3><p class="hint">Write each step so it helps with whatever they host next. A step without a title is left out.</p>' +
+    w.steps.map(function(s, i){ return '<div class="q"><h4>' + (once ? STEP_WORDS[i] : "Step " + (i + 1)) + '</h4>' + inp("r-t" + i, "Title", s.title) + inp("r-d" + i, "What to do", s.todo) + '<div class="two"><div>' + inp("r-w" + i, "Why, with the number", s.why) + '</div><div>' + inp("r-c" + i, "Cost", s.cost, "No cost, Low cost, Some cost") + '</div></div>' + (once ? "" : inp("r-k" + i, "It worked if", s.worked)) + '</div>'; }).join("") +
+    '<h3>In their words, grouped</h3>' + (words.length ? '<details><summary>Read the ' + words.length + ' message' + (words.length === 1 ? "" : "s") + ' and write-ins</summary>' + quoteList(words.map(function(x){ return [].concat(x).join(", "); })) + '</details>' : '<p class="hint">No messages yet.</p>') +
+    area("r-themes", "Themes", "One per line, then a comma and how many said it, like: Long wait for food, 7. Only themes with 3 or more show on the report.", w.themes, 4) +
+    area("r-room", "What stood out", "Your read of the messages together. Leave out anything that points to one guest.", w.room, 2) +
+    '<h3>A resource and a line for sponsors</h3>' + area("r-res", "A resource for them", "", w.res, 2) + area("r-sponsor", "For their sponsors and funders", pv.sponsor_cares ? "They care about: " + esc(pv.sponsor_cares) : "", w.sponsor, 2) +
+    '<div class="actions"><button type="button" class="btn" data-act="report-preview">Save and preview</button><button type="button" class="ghost" data-act="report-save">Save draft</button></div><p class="msg" id="fmsg" role="status"></p></div>';
+}
+function readReport(){
+  var v = function(id){ var el = $(id); return el ? el.value.trim() : ""; };
+  return {bottom:v("r-bottom"), themes:v("r-themes"), room:v("r-room"), res:v("r-res"), sponsor:v("r-sponsor"), steps:[0,1,2].map(function(i){ return {title:v("r-t" + i), todo:v("r-d" + i), why:v("r-w" + i), cost:v("r-c" + i), worked:v("r-k" + i)}; })};
+}
+async function saveReport(){
+  var ed = S.editing, w = readReport();
+  fmsg("Saving...");
+  var r = await sb.from("lab_event_private").upsert({event_id:ed.row.id, report:w});
+  if (r.error) { fmsg("Couldn't save: " + r.error.message); return false; }
+  ed.report = w; ed.priv.report = w; fmsg("Saved."); return true;
+}
+async function previewReport(){
+  var ed = S.editing, w = readReport(), th = readThemes(w.themes);
+  if (!w.bottom) { fmsg("Add the bottom line first."); return; }
+  if (th.bad.length) { fmsg('Add a comma and a count to this theme: "' + th.bad[0] + '"'); return; }
+  // The tab has to open right on the click, or the browser blocks it.
+  try { localStorage.setItem(REPORT_KEY, JSON.stringify(buildReport(ed, w))); } catch(e){ fmsg("This browser wouldn't hold the preview."); return; }
+  var win = window.open("/thelab/?report=client", "woven-report");
+  if (await saveReport()) fmsg("Saved." + (win ? " The report is open in another tab." : " Your browser blocked the report tab. Allow pop-ups for this page, then try again.") + (th.few.length ? " Left out, with fewer than 3 notes: " + th.few.map(function(x){ return x[0]; }).join(", ") + "." : ""));
 }
 function csvCell(v){ v = Array.isArray(v) ? v.join("; ") : v == null ? "" : String(v); if (/^[=+@-]/.test(v) && isNaN(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function download(name, text){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + text], {type:"text/csv"})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
@@ -618,8 +721,9 @@ async function openAnswers(){
   S.editing = {kind:"answers", row:e, priv:priv, loading:true}; render();
   var r = await sb.from("lab_responses").select("answers,answered_at,submitted_at").eq("event_id", e.id).order("answered_at", {ascending:true});
   var m = await sb.from("lab_interest").select("email,created_on").eq("event_id", e.id).order("created_on", {ascending:true});
+  var p = await sb.from("lab_event_private").select("*").eq("event_id", e.id).maybeSingle();
   if (!S.editing || S.editing.kind !== "answers") return;
-  S.editing.loading = false;
+  S.editing.loading = false; if (p.data) S.editing.priv = p.data;
   if (r.error) S.editing.error = "Couldn't load the answers: " + r.error.message;
   S.editing.resp = r.data || []; S.editing.emails = m.data || [];
   render();
@@ -715,7 +819,7 @@ async function openOrg(id){
 
 document.addEventListener("click", async function(ev){
   var b = ev.target.closest("button"); if (!b) return;
-  if (b.id === "signout") { await sb.auth.signOut(); return; }
+  if (b.id === "signout") { try { localStorage.removeItem(REPORT_KEY); } catch(e){} await sb.auth.signOut(); return; }
   var tab = b.getAttribute("data-tab"); if (tab) { S.tab = tab; S.msg = ""; render(); return; }
   var st = b.getAttribute("data-stage"); if (st) { S.stage = st; render(); return; }
   var tk = b.getAttribute("data-track"); if (tk) { S.track = tk; render(); return; }
@@ -746,6 +850,10 @@ document.addEventListener("click", async function(ev){
   else if (act === "new-event-for") { var org = S.editing.row; S.tab = "events"; S.editing = {kind:"event", row:{status:"draft", organizer_id:org.id, brand_color:org.brand_color, event_type:TEMPLATES[org.kind] ? org.kind : "other", choices:{}}, priv:{sponsor:org.sponsor}}; render(); fillTemplate($("e-type").value); }
   else if (act === "save-event") saveEvent();
   else if (act === "answers") openAnswers();
+  else if (act === "report") { var pr = S.editing.priv = S.editing.priv || {}; S.editing.fresh = !pr.report; S.editing.report = pr.report || draftReport(S.editing); S.editing.kind = "report"; render(); }
+  else if (act === "report-save") saveReport();
+  else if (act === "report-preview") previewReport();
+  else if (act === "report-back") { if (await saveReport()) { S.editing.kind = "answers"; render(); } }
   else if (act === "back-event") openEvent(S.editing.row.id);
   else if (act === "cal-prev" || act === "cal-next") { var c = S.cal, nm = c.m + (act === "cal-next" ? 1 : -1); S.cal = {y:c.y + Math.floor(nm / 12), m:(nm % 12 + 12) % 12}; S.calSel = null; render(); }
   else if (act === "cal-today") { S.cal = null; S.calSel = null; render(); }
@@ -781,6 +889,7 @@ document.addEventListener("input", function(ev){
 });
 
 async function boot(session){
+  S.uid = session ? session.user.id : null;
   if (!session) { signInView(); return; }
   await loadAll();
   if (!S.orgs.length && !S.events.length) {
@@ -790,7 +899,7 @@ async function boot(session){
   render();
 }
 sb.auth.getSession().then(function(r){ boot(r.data.session); });
-sb.auth.onAuthStateChange(function(evt, session){ if (evt === "SIGNED_IN" || evt === "SIGNED_OUT") { S.editing = null; boot(session); } });
+sb.auth.onAuthStateChange(function(evt, session){ if (evt === "SIGNED_IN" && session && S.uid === session.user.id) return; /* fires again each time this tab is reopened */ if (evt === "SIGNED_IN" || evt === "SIGNED_OUT") { S.editing = null; boot(session); } });
 })();
 </script>
 </body>

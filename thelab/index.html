@@ -423,6 +423,20 @@ header.site #events button[aria-pressed="true"]{background:var(--mahogany);color
 .diffnote{margin:2px 0 10px;font-size:13px;color:var(--mahogany);font-weight:500}
 .lens{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:#fff;border:1px dashed var(--sienna,#FF8A3D);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;color:var(--text,#16131C)}
 .lens b{color:var(--mahogany)}
+/* A client's own report: no site menus or sales notes, and it prints cleanly to PDF. */
+.clientbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:#fff;border:1px dashed var(--sienna,#FF8A3D);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:14px}
+body.client header.site .bar,body.client .lens,body.client .diff{display:none}
+@media print{
+ @page{margin:12mm}
+ body.client{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.client .clientbar,body.client footer.mfoot{display:none!important}
+ body.client #report .card,body.client #report .bar,body.client .theme,body.client .sp{break-inside:avoid}
+ body.client #report{zoom:.72}
+ body.client #report .top{margin-top:16px}
+ body.client #report .sec{break-after:avoid;margin-top:20px}
+ body.client #report #spendh{break-before:page}
+ body.client #report .gl-bar i{animation:none!important}
+}
 .jump{background:none;border:0;padding:12px 0;margin:-12px 0;font:600 14px Inter,system-ui,sans-serif;color:var(--mahogany);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .why-form{background:#fff;border:1px dashed var(--sienna,#FF8A3D);border-radius:14px;padding:16px 18px;margin:0 0 20px}
 .why-form h2{font:800 20px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:var(--mahogany);margin:6px 0 10px}
@@ -968,15 +982,16 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
   <footer class="mid small">No results are shown until guests answer. Working with The Lab has no effect on Woven Certification.</footer>
  </section>
  <section id="report" hidden>
+    <div class="clientbar" id="clientbar" hidden><span>Only you can see this preview. Save it as a PDF to share it.</span><button type="button" class="jump" id="topdf">Save as PDF</button></div>
     <div class="top"><div><span class="tag" id="rtag">Sample data</span><h1 class="host"></h1><p class="mid" id="meta"></p></div><p class="mid small" id="rnote">Illustrative example, not real event data</p></div>
     <div class="lens"><span><b>What to look for:</b> parts marked <span class="diff">The Lab difference</span> are what a free form doesn't give you.</span><button type="button" class="jump" data-goto="guest">See the guest activity behind this report &rarr;</button></div>
     <div class="grid">
       <div class="card s12 goals" id="goalcard"><div class="goals-h"><h2>Your goals</h2><p class="mid small" data-old>Set with you before the event. On track means half or more said it happened.</p><p class="mid small" data-new>Set with you before the event. Guests choose up to 3 things they left with.</p></div><div id="goals"></div></div>
       <div class="card s12 line"><h2>The bottom line</h2><p class="diffnote">Measured against the goal the host named before the event.</p><p id="bottom"></p><p class="mid small" id="goal"></p></div>
       <div id="kpis" style="display:contents"></div>
-      <h2 class="s12 sec" id="nexth">What to do next</h2><p class="diffnote s12">Each step comes with the number to beat next time.</p>
+      <h2 class="s12 sec" id="nexth">What to do next</h2><p class="diffnote s12" id="nextnote">Each step comes with the number to beat next time.</p>
       <div class="s12 plan" id="plan"></div>
-      <h2 class="s12 sec">Your spend</h2>
+      <h2 class="s12 sec" id="spendh">Your spend</h2>
       <div class="card s12"><h2>Where your money landed</h2><p class="diffnote"><span class="diff">The Lab difference</span> <span data-old>Weighs what each part cost against what guests remembered.</span><span data-new>Weighs what each part cost against how guests spent their swipes.</span></p><p class="mid small" id="costnote">Costs come from the host beforehand. These are sample figures.</p><div id="spend"></div><p class="mid small" data-old>Resonated: half or more called it a moment and under 10% could do without it. Reconsider: a quarter or more could do without it and under 35% called it a moment. Everything else: mixed. Use this to start a conversation.</p></div>
       <div class="card s12" id="worthcard"><h2>Was it worth the price?</h2><p class="diffnote">Price is read next to what guests valued and what they would pay extra for, not asked on its own.</p><div id="worth"></div><p class="insight" id="worthnote"></p></div>
       <h2 class="s12 sec">What guests told us</h2>
@@ -989,9 +1004,10 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
       <div class="card s6" data-new><h2>Keep or rethink</h2><p class="mid small">Guests who would keep each one.</p><div id="keeps"></div></div>
       <div class="card s6" data-new><h2>How people felt</h2><p class="mid small">Guests turned a dial from "Like an outsider" to "Like family."</p><div id="felt"></div></div>
       <div class="card s6" data-new><h2>What they left with</h2><p class="mid small">Guests could choose up to 3.</p><div id="bagged"></div></div>
+      <div class="card s12" id="owncard" hidden><h2 id="ownq"></h2><p class="mid small" id="ownn"></p><div id="owna"></div></div>
       <div class="card s6" id="wordscard"><h2>In their words, grouped</h2><p class="mid small">Comments and write-ins, shown once 3 are similar</p><div id="themes"></div></div>
       <h2 class="s12 sec">Beyond the numbers</h2>
-      <div class="card s6 reason"><h2>What stood out</h2><p id="room"></p><p class="mid small">Our read of the answers, not a guest response</p><h2 class="gaptop">A resource for you</h2><p id="res"></p></div>
+      <div class="card s6 reason"><h2 id="roomh">What stood out</h2><p id="room"></p><p class="mid small" id="roomn">Our read of the answers, not a guest response</p><h2 class="gaptop" id="resh">A resource for you</h2><p id="res"></p></div>
       <div class="card s6 money"><h2>For your sponsors and funders</h2><p class="diffnote">A line written for funders, from combined answers only.</p><p id="sponsor"></p><p class="mid small">Combined answers only. Share it as written, with the response count.</p></div>
       <div class="card s12 reason"><h2>30-day follow-up</h2><p class="diffnote"><span class="diff">The Lab difference</span> We check back, and compare answers when you host again.</p><p id="followup"></p></div>
     </div>
@@ -1115,17 +1131,37 @@ const track=(v,n,cls="")=>`<div class="track ${cls}"><i style="width:${v/n*100}%
 let counts=false;const amt=(v,n)=>counts?`${v} of ${n}`:pct(v,n)+"%";
 const bars=(a,n)=>a.map(([l,v])=>`<div class="bar" title="${v} of ${n} responses"><div><span>${l}</span><span>${amt(v,n)}</span></div>${track(v,n)}</div>`).join("");
 const verdict=(m,d,n)=>m/n>=.5&&d/n<.1?["Resonated","good"]:d/n>=.25&&m/n<.35?["Reconsider","warn"]:["Mixed",""];
+// Guests can skip any part, so a client report counts each part out of the guests who answered it.
 function sample(h){
- const n=h.n,all=h.swipes.reduce((a,x)=>a+x[1],0),top=h.swipes[0],kept=h.keep[0],re=h.keep.at(-1),low=t=>t.replace(/^The /,"the ");
+ const n=h.n,all=h.swipes.reduce((a,x)=>a+x[1],0),top=h.swipes[0],kept=h.keep[0],re=h.keep.at(-1),low=t=>t.replace(/^The /,"the "),fn=h.feltN??n,bn=h.bagN??n,out=h.outside??fn-h.felt;
  const row=(l,v,of,txt)=>`<div class="bar"><div><span>${l}</span><span>${txt}</span></div>${track(v,of)}</div>`;
- $("goals").innerHTML=h.goals.map(([l,v,says])=>`<div class="gl"><div class="gl-top"><b>${l}</b></div><div class="gl-row"><span class="gl-pc">${v} of ${n}</span><div class="gl-bar"><i style="width:${v/n*100}%"></i></div></div><p class="mid small">${says}</p></div>`).join("");
- $("kpis").innerHTML=[["Most valued",pct(top[1],all)+"%","of swipes went to "+low(top[0])],["Most would keep",`${kept[1]} of ${n}`,"would keep "+low(kept[0])],["Most would rethink",`${re[2]} of ${n}`,"would rethink "+low(re[0])],["Felt like family",`${h.felt} of ${n}`,"felt more like family than an outsider"]].map(([a,v,c])=>`<div class="card s3 kpi"><h2>${a}</h2><div class="num">${v}</div><p class="mid small">${c}</p></div>`).join("");
+ $("goals").innerHTML=h.goals.map(([l,v,says])=>`<div class="gl"><div class="gl-top"><b>${l}</b></div><div class="gl-row"><span class="gl-pc">${v} of ${bn}</span><div class="gl-bar"><i style="width:${v/bn*100}%"></i></div></div><p class="mid small">${says}</p></div>`).join("");
+ $("kpis").innerHTML=[top&&["Most valued",pct(top[1],all)+"%","of swipes went to "+low(top[0])],kept&&kept[1]&&["Most would keep",`${kept[1]} of ${kept[1]+kept[2]}`,"would keep "+low(kept[0])],re&&re[2]&&["Most would rethink",`${re[2]} of ${re[1]+re[2]}`,"would rethink "+low(re[0])],fn&&["Felt like family",`${h.felt} of ${fn}`,"felt more like family than an outsider"]].filter(Boolean).map(([a,v,c])=>`<div class="card s3 kpi"><h2>${a}</h2><div class="num">${v}</div><p class="mid small">${c}</p></div>`).join("");
  $("spend").classList.remove("more");$("worthcard").hidden=true;
- $("spend").innerHTML=h.swipes.map(([l,v,c])=>`<div class="sp three"><b>${l}</b><div><small>Sample cost</small>${c===null?"No direct cost":"$"+c.toLocaleString("en-US")}</div><div><small>Share of swipes</small>${pct(v,all)}%</div></div>`).join("");
+ $("spend").innerHTML=h.swipes.map(([l,v,c])=>`<div class="sp three"><b>${l}</b><div><small>${h.client?"Cost":"Sample cost"}</small>${c===undefined?"Not given":!c?"No direct cost":"$"+c.toLocaleString("en-US")}</div><div><small>Share of swipes</small>${pct(v,all)}%</div></div>`).join("");
  $("swipes").innerHTML=h.swipes.map(([l,v])=>row(l,v,all,pct(v,all)+"%")).join("");
- $("keeps").innerHTML=h.keep.map(([l,k,x])=>row(l,k,n,`${k} keep, ${x} rethink`)).join("");
- $("felt").innerHTML=row("Closer to family",h.felt,n,`${h.felt} of ${n}`)+row("Closer to an outsider",n-h.felt,n,`${n-h.felt} of ${n}`);
- $("bagged").innerHTML=h.bag.map(([l,v])=>row(l,v,n,`${v} of ${n}`)).join("");
+ $("keeps").innerHTML=h.keep.map(([l,k,x])=>row(l,k,k+x,`${k} keep, ${x} rethink`)).join("");
+ $("felt").innerHTML=!fn?"":row("Closer to family",h.felt,fn,`${h.felt} of ${fn}`)+(fn-h.felt-out?row("Right in the middle",fn-h.felt-out,fn,`${fn-h.felt-out} of ${fn}`):"")+row("Closer to an outsider",out,fn,`${out} of ${fn}`);
+ $("bagged").innerHTML=h.bag.map(([l,v])=>row(l,v,bn,`${v} of ${bn}`)).join("");
+ $("owncard").hidden=!h.own;if(h.own){$("ownq").textContent=h.own.q;$("ownn").textContent=`${h.own.n} guest${h.own.n===1?"":"s"} answered.`;$("owna").innerHTML=h.own.a.map(([l,v])=>row(l,v,h.own.n,`${v} of ${h.own.n}`)).join("")}
+ if(h.client)for(const k of["spend","swipes","keeps","felt","bagged"])if(!$(k).innerHTML)$(k).innerHTML='<p class="mid small">No guests answered this part.</p>';
+}
+// A real report. The setup page totals the answers and leaves the report in this browser. Single answers never come here.
+function clientReport(){
+ if(new URLSearchParams(location.search).get("report")!=="client")return;
+ let d=null;try{d=JSON.parse(localStorage.getItem("woven-client-report"))}catch(x){}
+ if(!d||!d.swipes){location.replace("/lab/admin/");return}
+ const c=safeColor(/^#[0-9a-f]{6}$/i.test(d.color||"")?d.color:DEF.sColor),deep=x=>Array.isArray(x)?x.map(deep):typeof x==="string"?esc(x):x;
+ for(const k of["goals","swipes","keep","bag","plan","themes"])d[k]=deep(d[k]);
+ if(d.own)d.own.a=deep(d.own.a);
+ // JSON has no "undefined", so a part with no cost entered arrives with two values.
+ hosts[3]={...d,v2:true,custom:true,done:true,client:true,c,t:`color-mix(in srgb,${c} 9%,#fff)`};
+ document.body.classList.add("client");document.title=d.name+" | The Lab by Woven";
+ $("clientbar").hidden=false;load(3);
+ // Anything left blank stays off the report.
+ for(const k of["roomh","room","roomn"])$(k).hidden=!d.room;for(const k of["resh","res"])$(k).hidden=!d.res;
+ $("room").parentElement.hidden=!d.room&&!d.res;$("sponsor").parentElement.hidden=!d.sponsor;if(!d.plan.length)$("nexth").hidden=$("nextnote").hidden=true;
+ view("host");scrollTo(0,0);
 }
 function load(i){
  cur=i;const h=hosts[i],n=h.n,r=document.documentElement.style;
@@ -1143,6 +1179,7 @@ function load(i){
   if(!h.v2)$("goals").innerHTML=G.map(([l,v,of,says])=>{const pc=of?Math.round(100*v/of):0,st=pc>=50?["On track","good"]:pc>=33?["Partway","mid"]:["Not yet","low"];
    return `<div class="gl"><div class="gl-top"><b>${l}</b><span class="gs ${st[1]}">${st[0]}</span></div><div class="gl-row"><span class="gl-pc">${pc}%</span><div class="gl-bar"><i style="width:${pc}%"></i><em style="left:50%"></em></div></div><p class="mid small">${v} of ${of} ${says}</p></div>`}).join("");}
  if(!h.v2)$("kpis").innerHTML=[["Want more from you",h.came,"said definitely or probably"],["Got what they came for",h.got,"got at least one thing they hoped for"],["New to you",h.first,"were with you for the first time"],["Would invite someone",h.invite||0,"would definitely or probably invite someone"]].map(([a,v,c])=>`<div class="card s3 kpi"><h2>${a}</h2><div class="num">${amt(v,n)}</div><p class="mid small">${v} of ${n} ${c}</p></div>`).join("");
+ $("nextnote").hidden=!!h.once;
  $("nexth").textContent=h.once?"What to do with this":"What to do next";
  $("followup").textContent=h.once?"What have you put to use? We look at how these findings are informing what you are building now.":"What have you put to use? We look at what changed, and compare answers when you host again.";
  $("plan").innerHTML=h.plan.map((a,k)=>`<article class="card act2"><div class="head"><span class="n${h.once?" word":""}">${h.once?a[4]:"0"+(k+1)}</span><span class="chip">${a[3]}</span></div><h3>${a[0]}</h3><p class="do">${a[2]}</p><dl><dt>Why</dt><dd>${a[1]}</dd>${h.once?"":`<dt>It worked if</dt><dd>${a[4]}</dd>`}</dl></article>`).join("");
@@ -1165,7 +1202,7 @@ function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over"
 $("vOver").onclick=()=>view("over");$("vHost").onclick=()=>view("host");$("vGuest").onclick=()=>view("guest");
 $("see").onclick=()=>{load(0);view("host");scrollTo(0,0)};
 [0,1,2,3].forEach(k=>$("b"+k).onclick=()=>{load(k);view(shown)});
-$("vSetup").onclick=()=>view("setup");
+$("vSetup").onclick=()=>view("setup");$("topdf").onclick=()=>print();
 const pn=[...document.querySelectorAll(".pn")],pc=[...document.querySelectorAll(".pc")];
 
 const RKEY="woven-event-results";
@@ -1271,7 +1308,7 @@ $("sform").addEventListener("submit",e=>{e.preventDefault();
  load(3);view("host");scrollTo(0,0)});
 FIELDS.forEach(k=>{if(DEF[k])$(k).value=DEF[k]});
 try{const v=JSON.parse(localStorage.getItem(KEY));if(v){FIELDS.forEach(k=>$(k).value=v[k]||DEF[k]||"");v.parts.forEach(([a,b],i)=>{pn[i].value=a;pc[i].value=b});use(v)}}catch(x){}
-load(0);
+load(0);clientReport();
 const menu=$("menu")||document.createElement("nav"),links=[...menu.children];
 let tapped=null,hold=0;
 links.forEach(b=>b.onclick=()=>{const t=$(b.dataset.to);t.style.scrollMarginTop=(menu.offsetHeight+14)+"px";tapped=b;hold=Date.now()+1000;

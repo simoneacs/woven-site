@@ -207,19 +207,21 @@ var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 var $ = function(id){ return document.getElementById(id); };
 var esc = function(t){ return String(t == null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
 var csv = function(t){ var s = {}; return String(t || "").split(",").map(function(x){ return x.trim(); }).filter(function(x){ var k = x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); };
+var lines = function(t){ return csv(String(t || "").replace(/,/g, "\u0001").replace(/\n/g, ",")).map(function(x){ return x.replace(/\u0001/g, ","); }); };
 var day = function(d){ return d ? new Date(d + "T12:00").toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"}) : ""; };
 
 var STAGES = [["suggested","Suggested"],["contacted","Contacted"],["no_reply","No reply"],["replied","Replied"],["yes","Yes"],["booked","Booked"],["not_now","Not now"]];
 var KINDS = ["market","dinner","party","panel","workshop","launch","pop-up","series","other"];
-var FEELS = "Connected, Inspired, Relaxed, Rushed, Underwhelmed";
-// Starter answer choices by event type. Every choice can be edited before the form opens.
+// The bag list every event starts with. The guest form (lab/index.html) keeps the same list for events without one.
+var BAG = ["A new friend","A work connection","A sense of belonging","A good laugh","A full belly","A recipe","A new skill","An idea","Inspiration","A new perspective","A business card","A brand I want to support","A playlist","Time for myself","Something to tell a friend about","A reason to come back"];
+// Starter lists by event type: swipe items (the parts of the event) and keep-or-rethink cards. All of it can be edited before the form opens.
 var TEMPLATES = {
-  dinner:{hoped:"Meet new people, Good food, Learn something, Try something new", moments:["Arrival and welcome","Food and drink","Main conversation or activity","Closing"], blocks:"Waiting, Noise, Not knowing anyone, Getting there", feels:FEELS},
-  party:{hoped:"Dance to good music, Meet new people, Celebrate, Try something new", moments:["Arrival and door","Music","Dance floor","Drinks"], blocks:"Line at the door, Line at the bar, Too loud to talk, Getting there", feels:"Energized, Connected, Relaxed, Rushed, Underwhelmed"},
-  panel:{hoped:"Practical advice, Learn from the speakers, Meet new people, Find resources", moments:["Check-in and welcome","Opening","Main conversation","Audience questions","Reception"], blocks:"Too little time for questions, Ran long, Hard to meet people, Hard to hear", feels:"Informed, Inspired, Connected, Rushed, Underwhelmed"},
-  workshop:{hoped:"Learn a skill, Practical advice, Meet new people, Try something new", moments:["Check-in and welcome","Teaching","Hands-on time","Wrap-up"], blocks:"Moved too fast, Not enough materials, Hard to hear, Getting there", feels:"Informed, Inspired, Connected, Rushed, Underwhelmed"},
-  market:{hoped:"Discover local businesses or makers, Find gifts or goods, Good food, Try something new", moments:["Vendors","Food and drink","Music or entertainment","Layout and space"], blocks:"Crowds, Lines, Hard to find vendors, Getting there", feels:"Inspired, Connected, Relaxed, Rushed, Underwhelmed"},
-  other:{hoped:"Meet new people, Learn something, Good food, Try something new", moments:["Arrival and welcome","Main activity","Food and drink","Closing"], blocks:"Waiting, Noise, Not knowing anyone, Getting there", feels:FEELS}
+  dinner:{spend:["The conversation","The chef's menu","The people","The space","The DJ"], cards:["The family-style menu","Seating with strangers","The wait for food","The DJ's set"]},
+  party:{spend:["The music","The dance floor","The people","The space","The drinks"], cards:["The DJ's set","The line at the door","The line at the bar","The start time"]},
+  panel:{spend:["The main conversation","The speakers","Audience questions","The people","The space"], cards:["The opening","Time for audience questions","The reception","The start time"]},
+  workshop:{spend:["The teaching","The hands-on time","The people","The materials","The space"], cards:["The pace","The hands-on time","The group size","The wrap-up"]},
+  market:{spend:["The vendors","The food and drink","The music","The people","The space"], cards:["The mix of vendors","The layout","The music","The hours"]},
+  other:{spend:["The main activity","The food and drink","The people","The space","The welcome"], cards:["The welcome","The main activity","The food and drink","The start time"]}
 };
 var tmplFor = function(type){ return TEMPLATES[type] || (type === "pop-up" ? TEMPLATES.market : type === "launch" ? TEMPLATES.party : TEMPLATES.other); };
 
@@ -444,8 +446,12 @@ function eventList(){
 function eventForm(e, p){
   e = e || {status:"draft", choices:{}}; p = p || {};
   var ch = e.choices || {}, costs = p.part_costs || {};
-  var moments = (ch.moments && ch.moments.length) ? ch.moments : tmplFor(e.event_type || "dinner").moments;
-  var hoped = (ch.hoped || []).filter(function(x){ return x !== p.goal_signal && x !== p.goal2_signal; });
+  var tm = tmplFor(e.event_type || "dinner"), has = function(a){ return a && a.length; };
+  // Events set up before the new form keep their old "moments" as the starting swipe items.
+  var moments = has(ch.spend) ? ch.spend : has(ch.moments) ? ch.moments : tm.spend;
+  var cards = has(ch.cards) ? ch.cards : has(ch.moments) ? ch.moments : tm.cards;
+  var bag = (has(ch.bag) ? ch.bag : BAG).filter(function(x){ return BAG.indexOf(x) > -1 || (x !== p.goal_signal && x !== p.goal2_signal); });
+  var host = ch.host_name != null ? ch.host_name : e.organizer_id ? orgName(e.organizer_id) : "";
   var partRows = moments.concat(["", ""]).slice(0, Math.max(moments.length + 1, 4)).map(function(m, i){
     return '<div class="prow"><input class="pn" placeholder="Part ' + (i + 1) + '" value="' + esc(m) + '" aria-label="Part ' + (i + 1) + ' name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" value="' + esc(costs[m] != null ? costs[m] : "") + '" aria-label="Part ' + (i + 1) + ' cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button></div>';
   }).join("");
@@ -455,30 +461,30 @@ function eventForm(e, p){
     '<h3>The event</h3>' +
     '<div class="two"><div><label for="e-org">Organizer</label><select id="e-org"><option value="">None</option>' + S.orgs.map(function(o){ return '<option value="' + o.id + '"' + (e.organizer_id === o.id ? " selected" : "") + '>' + esc(o.name) + '</option>'; }).join("") + '</select></div>' +
     '<div><label for="e-type">Type</label><select id="e-type">' + ["dinner","party","panel","workshop","market","pop-up","launch","other"].map(function(k){ return '<option' + ((e.event_type || "dinner") === k ? " selected" : "") + '>' + k + '</option>'; }).join("") + '</select><p class="hint">Changing type on a new event fills in starter choices.</p></div></div>' +
-    '<label for="e-name">Name guests see</label><input id="e-name" value="' + esc(e.name) + '">' +
+    '<div class="two"><div><label for="e-name">Name guests see</label><input id="e-name" value="' + esc(e.name) + '"></div>' +
+    '<div><label for="e-host">Host name guests see</label><input id="e-host" maxlength="60" placeholder="Harbor & Fig" value="' + esc(host) + '"></div></div>' +
     '<div class="two"><div><label for="e-slug">Link name</label><p class="hint">Lowercase words and dashes, like harbor-fig-jan</p><input id="e-slug" value="' + esc(e.slug) + '"' + (e.id ? "" : ' data-auto="1"') + '></div>' +
-    '<div><label for="e-date">Date</label><p class="hint">&nbsp;</p><input id="e-date" type="date" value="' + esc(e.event_date) + '"></div></div>' +
+    '<div><label for="e-date">Date</label><p class="hint">Guests see this next to the host name.</p><input id="e-date" type="date" value="' + esc(e.event_date) + '"></div></div>' +
     '<div class="two"><div><label for="e-rec">One-time or recurring?</label><select id="e-rec"><option value="0">One-time</option><option value="1"' + (e.is_recurring ? " selected" : "") + '>Recurring</option></select></div>' +
     '<div><label for="e-guests">Expected guests</label><input id="e-guests" type="number" min="0" value="' + esc(p.expected_guests) + '"></div></div>' +
-    '<div class="two"><div><label for="e-color">Brand color</label><input id="e-color" type="color" value="' + esc(e.brand_color || "#5C3D2E") + '"></div>' +
+    '<div class="two"><div><label for="e-color">Brand color</label><input id="e-color" type="color" value="' + esc(e.brand_color || "#5C3D2E") + '"><p class="hint">Kept for their report. The guest form uses The Lab\'s own colors.</p></div>' +
     '<div><label for="e-plat">Where guests RSVP or buy tickets</label><input id="e-plat" placeholder="Posh" value="' + esc(e.rsvp_platform) + '"></div></div>' +
-    '<label for="e-welcome">Welcome line (optional)</label><p class="hint">Leave blank to use: You were there. Tell us what resonated, what was missing, and what you\'d love to see next.</p><input id="e-welcome" value="' + esc(e.welcome) + '">' +
+    '<label for="e-welcome">Welcome line (optional)</label><p class="hint">Leave blank to use: [Host name] wants to know what resonated, what was missing, and what you\'d love to see next. Every answer adds color to the city.</p><input id="e-welcome" value="' + esc(e.welcome) + '">' +
     '<h3>What success looks like (private)</h3>' +
-    '<p class="hint">Up to two goals. Each guest phrase becomes an answer choice under "What did you come hoping for?" and "What did you actually get?", so the report can show whether each goal happened.</p>' +
+    '<p class="hint">Up to two goals. Each guest phrase becomes something guests can pack under "What are you leaving with?", so the answers show whether each goal happened.</p>' +
     '<div class="two"><div><label for="p-goal">Goal 1</label><input id="p-goal" placeholder="Guests meet someone new" value="' + esc(p.goal) + '"></div>' +
-    '<div><label for="p-signal">What a guest would say if it happened</label><input id="p-signal" placeholder="Meet new people" value="' + esc(p.goal_signal) + '"></div></div>' +
+    '<div><label for="p-signal">What a guest would leave with if it happened</label><input id="p-signal" placeholder="A new friend" value="' + esc(p.goal_signal) + '"></div></div>' +
     '<div class="two"><div><label for="p-goal2">Goal 2 (optional)</label><input id="p-goal2" placeholder="First-timers want to come back" value="' + esc(p.goal2) + '"></div>' +
-    '<div><label for="p-signal2">What a guest would say if it happened</label><input id="p-signal2" placeholder="Find a group I want to keep seeing" value="' + esc(p.goal2_signal) + '"></div></div>' +
+    '<div><label for="p-signal2">What a guest would leave with if it happened</label><input id="p-signal2" placeholder="A reason to come back" value="' + esc(p.goal2_signal) + '"></div></div>' +
     '<div class="two"><div><label for="p-ask">The one thing they most want to know</label><input id="p-ask" value="' + esc(p.key_question) + '"></div>' +
     '<div><label for="p-next">What they are building toward</label><input id="p-next" value="' + esc(p.building_toward) + '"></div></div>' +
     '<label for="p-new">Anything new they are trying this time</label><input id="p-new" value="' + esc(p.new_this_time) + '">' +
-    '<h3>Parts of the experience and rough cost</h3><p class="hint">Guests see the part names, never the costs. Add at least two.</p><div class="parts" id="parts">' + partRows + '</div><button type="button" class="link" data-act="add-part">+ Add a part</button>' +
-    '<h3>Answer choices for guests</h3><p class="hint">Separate with commas.</p>' +
-    '<label for="c-hoped">Other things guests might hope for</label><input id="c-hoped" value="' + esc(hoped.join(", ")) + '">' +
-    '<label for="c-heard">Extra places it was promoted</label><p class="hint">Added to the standard list: friend or family, Instagram, TikTok, email or newsletter, an organization or partner, the RSVP site above, flyer or poster, and walked by.</p><input id="c-heard" value="' + esc((ch.heard_extra || []).join(", ")) + '">' +
-    '<label for="c-blocks">What could make it harder to enjoy</label><input id="c-blocks" value="' + esc((ch.blocks || []).join(", ")) + '">' +
-    '<label for="c-feels">Feelings to check</label><input id="c-feels" value="' + esc((ch.feels || []).join(", ")) + '">' +
-    '<h3>Their own question (optional)</h3><p class="hint">One question the organizer wants to ask their guests specifically. Add answer choices to make it a pick-from-a-list question that shows up as a chart in the answers. Leave choices blank and guests write an answer instead.</p>' +
+    '<h3>Spend your swipes: parts of the event and rough cost</h3><p class="hint">Guests give 5 swipes across these. They see the names, never the costs. Add at least two. Five or six fit best on a phone.</p><div class="parts" id="parts">' + partRows + '</div><button type="button" class="link" data-act="add-part">+ Add a part</button>' +
+    '<h3>Keep or rethink: the cards</h3><p class="hint">One card per moment, one per line. Guests swipe right to keep, left to rethink. Four works well.</p>' +
+    '<textarea id="c-cards" rows="5" aria-label="Keep or rethink cards, one per line">' + esc(cards.join("\n")) + '</textarea>' +
+    '<h3>Fill the bag: what guests might leave with</h3><p class="hint">One per line. Guests choose up to 3 or add their own. Your goal phrases above are added for you.</p>' +
+    '<textarea id="c-bag" rows="8" aria-label="Bag options, one per line">' + esc(bag.join("\n")) + '</textarea>' +
+    '<h3>Their own question (optional)</h3><p class="hint">One question the organizer wants to ask their guests specifically. It shows just before the message screen, and guests can skip it. Add answer choices to make it a pick-from-a-list question that shows up as a chart in the answers. Leave choices blank and guests write an answer instead.</p>' +
     '<label for="c-extra">The question</label><input id="c-extra" placeholder="Which day works best for the next one?" value="' + esc(ch.extra_question) + '">' +
     '<div class="two"><div><label for="c-xopts">Answer choices (optional)</label><p class="hint">Separate with commas.</p><input id="c-xopts" placeholder="Friday, Saturday, Sunday" value="' + esc((ch.extra_options || []).join(", ")) + '"></div>' +
     '<div><label for="c-xmulti">Guests can choose</label><p class="hint">&nbsp;</p><select id="c-xmulti"><option value="0">One answer</option><option value="1"' + (ch.extra_multi ? " selected" : "") + '>As many as they like</option></select></div></div>' +
@@ -515,13 +521,66 @@ function optionsFor(k, ch){
   if (k === "join_again" || k === "invite") return SCALE;
   return [];
 }
+// ---------- Answers from the new form (v: 2) ----------
+function isV2(r){ return (r.answers || {}).v === 2; }
+var MOODS = ["Like an outsider","Still warming up","Comfortable","Connected","Like family"];
+function moodWord(m){ return MOODS[Math.min(4, Math.floor(m / 20))]; }
+function moodsOf(rs){ return rs.map(function(r){ return r.answers.mood; }).filter(function(m){ return typeof m === "number"; }); }
+// The event's own list first, then anything guests answered before the list was edited.
+function keysOf(rs, base, field){ var out = (base || []).slice(); rs.forEach(function(r){ var v = r.answers[field] || {}; (Array.isArray(v) ? v : Object.keys(v)).forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); }); }); return out; }
+function barRow(label, n, of){ var p = of ? Math.round(n / of * 100) : 0; return '<div class="bar"><span>' + esc(label) + '</span><i><em style="width:' + p + '%"></em></i><span>' + n + ' · ' + p + '%</span></div>'; }
+function quoteList(t){ return t.length ? '<ul class="quotes">' + t.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : ""; }
+function v2View(rs, ch, pv){
+  if (!rs.length) return "";
+  var q = function(title, hint, body){ return '<div class="q"><h4>' + esc(title) + ' <span class="hint">' + esc(hint) + '</span></h4>' + body + '</div>'; };
+  var big = function(a, b){ return b[1] - a[1]; };
+  var swipes = keysOf(rs, ch.spend, "spend").map(function(k){ return [k, rs.reduce(function(n, r){ return n + (+(r.answers.spend || {})[k] || 0); }, 0)]; }).sort(big);
+  var total = swipes.reduce(function(n, x){ return n + x[1]; }, 0);
+  var cards = keysOf(rs, ch.cards, "keep").map(function(k){ var c = function(v){ return rs.filter(function(r){ return (r.answers.keep || {})[k] === v; }).length; }; return [k, c("keep"), c("rethink")]; });
+  var moods = moodsOf(rs), avg = moods.length ? Math.round(moods.reduce(function(a, b){ return a + b; }, 0) / moods.length) : null;
+  var packers = rs.filter(function(r){ return (r.answers.bag || []).length || r.answers.bag_other; }).length;
+  var packed = function(k){ return rs.filter(function(r){ return (r.answers.bag || []).indexOf(k) > -1; }).length; };
+  var bag = keysOf(rs, ch.bag, "bag").map(function(k){ return [k, packed(k)]; }).sort(big);
+  var own = rs.map(function(r){ return r.answers.own_answer; }).filter(function(x){ return x && x.length; });
+  var goals = [[pv.goal, pv.goal_signal], [pv.goal2, pv.goal2_signal]].filter(function(g){ return g[0] && g[1]; });
+  var msgs = rs.map(function(r){ return r.answers.message; }).filter(Boolean), others = rs.map(function(r){ return r.answers.bag_other; }).filter(Boolean);
+  return (goals.length ? '<h3>Their goals</h3>' + goals.map(function(g){ return q(g[0], "Guests choose only 3 things, so read this next to the rest of the bag.", barRow("Packed: " + g[1], packed(g[1]), packers)); }).join("") : "") +
+    '<h3>Answers (' + rs.length + ')</h3>' +
+    q("Where the swipes went", total + " swipes given", swipes.map(function(x){ return barRow(x[0], x[1], total); }).join("")) +
+    q("Keep or rethink", "Share of guests who swiped each card and said keep", cards.map(function(x){ return barRow(x[0], x[1], x[1] + x[2]).replace(/<\/span><\/div>$/, '</span></div><p class="hint">' + x[1] + ' keep, ' + x[2] + ' rethink</p>'); }).join("")) +
+    q("The mood dial", avg === null ? "No one has set it yet" : "Average " + avg + " of 100: " + moodWord(avg), MOODS.map(function(w){ return barRow(w, moods.filter(function(m){ return moodWord(m) === w; }).length, moods.length); }).join("")) +
+    q("In everyone\'s bag", packers + " guest" + (packers === 1 ? "" : "s") + " packed something", bag.map(function(x){ return barRow(x[0], x[1], packers); }).join("") + (others.length ? '<p class="hint" style="margin-top:6px">Their own words:</p>' + quoteList(others) : "")) +
+    (ch.extra_question || own.length ? q("Their own question: " + (ch.extra_question || ""), own.length + " answered", (ch.extra_options || []).length ?
+      keysOf(own.map(function(x){ return {answers:{o:[].concat(x)}}; }), ch.extra_options, "o").map(function(o){ return barRow(o, own.filter(function(x){ return [].concat(x).indexOf(o) > -1; }).length, own.length); }).join("") : quoteList(own.map(function(x){ return [].concat(x).join(", "); }))) : "") +
+    (msgs.length ? '<h3>Messages (' + msgs.length + ')</h3>' + quoteList(msgs) : "");
+}
+function answersCsv(ed){
+  var ch = ed.row.choices || {}, all = ed.resp || [], v1 = all.filter(function(r){ return !isV2(r); }), v2 = all.filter(isV2), cols = [["Answered", function(a, r){ return day((r.answered_at || r.submitted_at || "").slice(0, 10)); }]];
+  var add = function(h, f){ cols.push([h, f]); };
+  if (v2.length) {
+    keysOf(v2, ch.spend, "spend").forEach(function(k){ add("Swipes: " + k, function(a){ return a.v === 2 ? (a.spend || {})[k] || 0 : ""; }); });
+    keysOf(v2, ch.cards, "keep").forEach(function(k){ add("Keep or rethink: " + k, function(a){ return a.v === 2 ? (a.keep || {})[k] : ""; }); });
+    add("Mood (0 to 100)", function(a){ return a.mood; }); add("Mood", function(a){ return typeof a.mood === "number" ? moodWord(a.mood) : ""; });
+    add("In their bag", function(a){ return a.bag; }); add("In their bag (own words)", function(a){ return a.bag_other; });
+    if (ch.extra_question || v2.some(function(r){ return r.answers.own_answer; })) add(ch.extra_question || "Their own question", function(a){ return a.own_answer; });
+    add("Message", function(a){ return a.message; });
+  }
+  if (v1.length) {
+    var pre = v2.length ? "Earlier form: " : "", qs = qsFor(ch);
+    qs.forEach(function(q){ add(pre + q[1], function(a){ return a[q[0]]; }); });
+    qs.forEach(function(q){ add(pre + q[1] + " (own words)", function(a){ return a[q[0] + "_other"]; }); });
+    if (ch.extra_question && !hasSpecial(ch)) add(pre + ch.extra_question, function(a){ return a.extra_answer; });
+    add(pre + "What was missing, or what they'd love to see next", function(a){ return a.comment; });
+  }
+  return [cols.map(function(c){ return csvCell(c[0]); }).join(",")].concat(all.map(function(r){ return cols.map(function(c){ return csvCell(c[1](r.answers || {}, r)); }).join(","); })).join("\n");
+}
 function answersView(){
-  var ed = S.editing, e = ed.row, ch = e.choices || {}, rs = ed.resp || [], N = rs.length, exp = (ed.priv || {}).expected_guests;
+  var ed = S.editing, e = ed.row, ch = e.choices || {}, all = ed.resp || [], rs = all.filter(function(r){ return !isV2(r); }), v2 = all.filter(isV2), T = all.length, N = rs.length, exp = (ed.priv || {}).expected_guests;
   var head = '<div class="card"><div class="row"><h2>' + esc(e.name) + ': answers</h2><button type="button" class="link" data-act="back-event">Back to event</button></div>';
   if (ed.loading) return head + '<p class="empty">Loading answers...</p></div>';
   if (ed.error) return head + '<p class="msg">' + esc(ed.error) + '</p></div>';
   var pct = function(c){ return N ? Math.round(c / N * 100) : 0; };
-  var stats = '<div class="ans-top"><div class="stat"><b>' + N + '</b><span>response' + (N === 1 ? "" : "s") + (exp ? " from about " + exp + " guests (" + Math.round(N / exp * 100) + "%)" : "") + '</span></div>';
+  var stats = '<div class="ans-top"><div class="stat"><b>' + T + '</b><span>response' + (T === 1 ? "" : "s") + (exp ? " from about " + exp + " guests (" + Math.round(T / exp * 100) + "%)" : "") + '</span></div>';
   var yes = function(k){ return rs.filter(function(r){ return /^(Definitely|Probably)$/.test((r.answers || {})[k] || ""); }).length; };
   if (N) stats += '<div class="stat"><b>' + pct(rs.filter(function(r){ return (r.answers || {}).first_time === "Yes, first time"; }).length) + '%</b><span>first-timers</span></div>' +
     (rs.some(function(r){ return (r.answers || {}).worth; }) ? (function(){ var paid = rs.filter(function(r){ var w = (r.answers || {}).worth; return w && w !== "It was free"; }), ok = paid.filter(function(r){ return /worth it$/i.test(r.answers.worth); }).length; return '<div class="stat"><b>' + (paid.length ? Math.round(ok / paid.length * 100) + "%" : "Free") + '</b><span>' + (paid.length ? "of those who paid said worth it" : "everyone who answered came free") + '</span></div>'; })() : "") +
@@ -545,13 +604,14 @@ function answersView(){
       (others.length ? '<p class="hint" style="margin-top:6px">Their own words:</p><ul class="quotes">' + others.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' : "") + '</div>';
   }).join("");
   var texts = function(key, title){ var t = rs.map(function(r){ return (r.answers || {})[key]; }).filter(Boolean); return t.length ? '<h3>' + esc(title) + ' (' + t.length + ')</h3><ul class="quotes">' + t.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : ""; };
+  if (!N) qs = "";
   var words = (ch.extra_question && !hasSpecial(ch) ? texts("extra_answer", "Their own question: " + ch.extra_question) : "") + texts("comment", "What was missing, or what they'd love to see next");
   var em = ed.emails || [];
   var emails = '<div class="card"><h2>Interested in Woven membership (' + em.length + ')</h2><p class="hint">Guests who left an email. These are stored apart from the answers, so they can\'t be matched to anyone\'s feedback.</p>' +
     (em.length ? '<ol class="emails">' + em.map(function(x){ return '<li>' + esc(x.email) + '</li>'; }).join("") + '</ol><div class="actions"><button type="button" class="ghost" data-act="copy-emails">Copy all emails</button><button type="button" class="ghost" data-act="dl-emails">Download emails</button></div>' : '<p class="hint">None yet.</p>') + '<p class="msg" id="emsg"></p></div>';
-  return head + stats + (N ? note + '<div class="actions"><button type="button" class="btn" data-act="dl-answers">Download answers spreadsheet</button></div>' + '<h3>Answers</h3>' + qs + words : '<p class="hint">No answers yet. They appear here as guests send the form.</p>') + '<p class="msg" id="fmsg"></p></div>' + emails;
+  return head + stats + (T ? note + '<div class="actions"><button type="button" class="btn" data-act="dl-answers">Download answers spreadsheet</button></div>' + v2View(v2, ch, pv) + (N ? '<h3>' + (v2.length ? "Answers from the earlier form (" + N + ")" : "Answers") + '</h3>' + qs + words : "") : '<p class="hint">No answers yet. They appear here as guests send the form.</p>') + '<p class="msg" id="fmsg"></p></div>' + emails;
 }
-function csvCell(v){ v = Array.isArray(v) ? v.join("; ") : v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function csvCell(v){ v = Array.isArray(v) ? v.join("; ") : v == null ? "" : String(v); if (/^[=+@-]/.test(v) && isNaN(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 function download(name, text){ var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + text], {type:"text/csv"})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
 async function openAnswers(){
   var e = S.editing.row, priv = S.editing.priv;
@@ -573,8 +633,8 @@ function drawQR(){
 
 function fillTemplate(type){
   var t = tmplFor(type);
-  $("c-hoped").value = t.hoped; $("c-blocks").value = t.blocks; $("c-feels").value = t.feels;
-  $("parts").innerHTML = t.moments.concat([""]).map(function(m, i){
+  $("c-cards").value = t.cards.join("\n"); $("c-bag").value = BAG.join("\n");
+  $("parts").innerHTML = t.spend.concat([""]).map(function(m, i){
     return '<div class="prow"><input class="pn" placeholder="Part ' + (i + 1) + '" value="' + esc(m) + '" aria-label="Part ' + (i + 1) + ' name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" aria-label="Part ' + (i + 1) + ' cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button></div>';
   }).join("");
 }
@@ -605,13 +665,14 @@ async function saveEvent(){
     if (n && parts.indexOf(n) < 0) { parts.push(n); if (c !== "") costs[n] = +c; }
   });
   var signal = $("p-signal").value.trim().replace(/,/g, ""), signal2 = $("p-signal2").value.trim().replace(/,/g, "");
-  var hoped = csv([signal, signal2, $("c-hoped").value].join(","));
+  var cards = lines($("c-cards").value), bag = lines([$("c-bag").value, signal, signal2].join("\n"));
   var closeVal = $("e-close").value;
   var ev = {organizer_id:$("e-org").value || null, event_type:$("e-type").value, name:$("e-name").value.trim(), slug:slugify($("e-slug").value),
     event_date:$("e-date").value || null, is_recurring:$("e-rec").value === "1", brand_color:$("e-color").value,
     rsvp_platform:$("e-plat").value.trim() || null, welcome:$("e-welcome").value.trim() || null, status:$("e-status").value,
     closes_at:closeVal ? new Date(closeVal).toISOString() : null, copied_from:e.copied_from || null,
-    choices:{hoped:hoped, heard_extra:csv($("c-heard").value), moments:parts, blocks:csv($("c-blocks").value), feels:csv($("c-feels").value), extra_question:$("c-extra").value.trim(), extra_options:csv($("c-xopts").value), extra_multi:$("c-xmulti").value === "1"}};
+    // Older lists (hoped, moments, blocks, feels) stay on the event so earlier answers still read correctly.
+    choices:Object.assign({}, e.choices, {host_name:$("e-host").value.trim(), spend:parts, cards:cards, bag:bag, extra_question:$("c-extra").value.trim(), extra_options:csv($("c-xopts").value), extra_multi:$("c-xmulti").value === "1"})};
   if (!ev.name) return fmsg("Add the name guests see.");
   if ($("p-goal2").value.trim() && !signal2) return fmsg("Add what a guest would say if goal 2 happened.");
   if (ev.choices.extra_options.length && !ev.choices.extra_question) return fmsg("Add their own question, or clear its answer choices.");
@@ -619,7 +680,9 @@ async function saveEvent(){
   if (!ev.slug) return fmsg("Add a link name.");
   if (ev.status === "open") {
     if (parts.length < 2) return fmsg("Add at least two parts of the experience before opening the form.");
-    if (!hoped.length || !ev.choices.blocks.length || !ev.choices.feels.length) return fmsg("Fill in the answer choices before opening the form.");
+    if (!ev.choices.host_name) return fmsg("Add the host name guests see before opening the form.");
+    if (!cards.length) return fmsg("Add at least one keep-or-rethink card before opening the form.");
+    if (bag.length < 3) return fmsg("Add at least three bag options before opening the form.");
   }
   var priv = {part_costs:costs, goal:$("p-goal").value.trim() || null, goal_signal:signal || null, goal2:$("p-goal2").value.trim() || null, goal2_signal:signal2 || null, key_question:$("p-ask").value.trim() || null,
     building_toward:$("p-next").value.trim() || null, new_this_time:$("p-new").value.trim() || null, expected_guests:$("e-guests").value ? +$("e-guests").value : null,
@@ -688,10 +751,7 @@ document.addEventListener("click", async function(ev){
   else if (act === "cal-today") { S.cal = null; S.calSel = null; render(); }
   else if (act === "cal-all") { S.calSel = null; render(); }
   else if (act === "dl-answers") {
-    var ed = S.editing, ech = ed.row.choices || {}, eqs = qsFor(ech), cols = eqs.map(function(q){ return q[0]; }), xtext = ech.extra_question && !hasSpecial(ech);
-    var hdr = ["Answered"].concat(eqs.map(function(q){ return q[1]; }), eqs.map(function(q){ return q[1] + " (own words)"; }), xtext ? [ech.extra_question] : [], ["What was missing, or what they'd love to see next"]);
-    var lines = (ed.resp || []).map(function(r){ var a = r.answers || {}; return [day((r.answered_at || r.submitted_at || "").slice(0, 10))].concat(cols.map(function(k){ return a[k]; }), cols.map(function(k){ return a[k + "_other"]; }), xtext ? [a.extra_answer] : [], [a.comment]).map(csvCell).join(","); });
-    download(ed.row.slug + "-answers.csv", [hdr.map(csvCell).join(",")].concat(lines).join("\n")); fmsg("Spreadsheet downloaded.");
+    download(S.editing.row.slug + "-answers.csv", answersCsv(S.editing)); fmsg("Spreadsheet downloaded.");
   }
   else if (act === "dl-emails") { var ed2 = S.editing; download(ed2.row.slug + "-interested-emails.csv", "Email\n" + (ed2.emails || []).map(function(x){ return csvCell(x.email); }).join("\n")); $("emsg").textContent = "Emails downloaded."; }
   else if (act === "copy-emails") { try { await navigator.clipboard.writeText((S.editing.emails || []).map(function(x){ return x.email; }).join(", ")); $("emsg").textContent = "Emails copied."; } catch(e){ $("emsg").textContent = "Copy didn't work. Select the list and copy it."; } }
@@ -711,6 +771,7 @@ document.addEventListener("click", async function(ev){
 document.addEventListener("change", function(ev){
   if (ev.target.id === "sort") { S.sort = ev.target.value; render(); return; }
   if (ev.target.id === "by") { S.by = ev.target.value; render(); return; }
+  if (ev.target.id === "e-org" && !$("e-host").value.trim() && ev.target.value) $("e-host").value = orgName(ev.target.value);
   if (ev.target.id === "e-type" && S.editing && !S.editing.row) fillTemplate(ev.target.value);
 });
 document.addEventListener("input", function(ev){

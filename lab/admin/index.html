@@ -220,12 +220,12 @@ var BAG = ["A new friend","A work connection","A sense of belonging","A good lau
 // Starter lists by event type: swipe items (the parts of the event), keep-or-rethink cards and improvements. All can be edited before the activity opens.
 // Cards are choices the host made and could make again. A wait, a line or noise is never a card: no one would keep it. Its fix goes in "better".
 var TEMPLATES = {
-  dinner:{spend:["The conversation","The chef's menu","The people","The space","The DJ"], cards:["The family-style menu","Seating with strangers","The start time","The DJ's set"], better:["Food served sooner","More time to talk","Help meeting people","Quieter music","More food or drink options"]},
-  party:{spend:["The music","The dance floor","The people","The space","The drinks"], cards:["The DJ's set","The venue","The drinks menu","The start time"], better:["Faster entry","A shorter bar line","A quieter spot to talk","More places to sit","Help meeting people"]},
-  panel:{spend:["The main conversation","The speakers","Audience questions","The people","The space"], cards:["The panel conversation","The opening presentation","The reception","The start time"], better:["More time for questions","A shorter opening","More time to meet people","A recap to take home","Better sound"]},
-  workshop:{spend:["The teaching","The hands-on time","The people","The materials","The space"], cards:["The hands-on format","The group size","The take-home materials","The start time"], better:["More hands-on time","A slower pace","Clearer instructions","More one-on-one help","More time to meet people"]},
-  market:{spend:["The vendors","The food and drink","The music","The people","The space"], cards:["The mix of vendors","The layout","The live music","The hours"], better:["More food and drink options","More places to sit","Shorter lines","Clearer signs","A wider range of prices"]},
-  other:{spend:["The main activity","The food and drink","The people","The space","The welcome"], cards:["The main activity","The venue","The food and drink","The start time"], better:["Shorter waits","More time to meet people","More places to sit","Clearer directions","Better sound"]}
+  dinner:{timed:["Food","Food served sooner"], spend:["The conversation","The chef's menu","The people","The space","The DJ"], cards:["The family-style menu","Seating with strangers","The start time","The DJ's set"], better:["Food served sooner","More time to talk","Help meeting people","Quieter music","More food or drink options"]},
+  party:{timed:["Doors","Faster entry"], spend:["The music","The dance floor","The people","The space","The drinks"], cards:["The DJ's set","The venue","The drinks menu","The start time"], better:["Faster entry","A shorter bar line","A quieter spot to talk","More places to sit","Help meeting people"]},
+  panel:{timed:["Audience questions","More time for questions"], spend:["The main conversation","The speakers","Audience questions","The people","The space"], cards:["The panel conversation","The opening presentation","The reception","The start time"], better:["More time for questions","A shorter opening","More time to meet people","A recap to take home","Better sound"]},
+  workshop:{timed:["The hands-on part",""], spend:["The teaching","The hands-on time","The people","The materials","The space"], cards:["The hands-on format","The group size","The take-home materials","The start time"], better:["More hands-on time","A slower pace","Clearer instructions","More one-on-one help","More time to meet people"]},
+  market:{timed:["Doors",""], spend:["The vendors","The food and drink","The music","The people","The space"], cards:["The mix of vendors","The layout","The live music","The hours"], better:["More food and drink options","More places to sit","Shorter lines","Clearer signs","A wider range of prices"]},
+  other:{timed:["The main activity",""], spend:["The main activity","The food and drink","The people","The space","The welcome"], cards:["The main activity","The venue","The food and drink","The start time"], better:["Shorter waits","More time to meet people","More places to sit","Clearer directions","Better sound"]}
 };
 var AS_IS = "Nothing, it worked as is"; // Same words as the guest activity.
 // Words that point to a problem, not a choice. Guests would all swipe the same way, so the host learns nothing.
@@ -459,7 +459,7 @@ function eventList(){
 
 function eventForm(e, p){
   e = e || {status:"draft", choices:{}}; p = p || {};
-  var ch = e.choices || {}, costs = p.part_costs || {};
+  var ch = e.choices || {}, costs = p.part_costs || {}, tim = p.timing || {};
   var tm = tmplFor(e.event_type || "dinner"), has = function(a){ return a && a.length; };
   // Events set up before the new form keep their old "moments" as the starting swipe items.
   var moments = has(ch.spend) ? ch.spend : has(ch.moments) ? ch.moments : tm.spend;
@@ -497,8 +497,12 @@ function eventForm(e, p){
     '<h3>Spend your swipes: parts of the event and rough cost</h3><p class="hint">Guests give 5 swipes across these. They see the names, never the costs. Add at least two. Five or six fit best on a phone.</p><div class="parts" id="parts">' + partRows + '</div><button type="button" class="link" data-act="add-part">+ Add a part</button>' +
     '<h3>Keep or rethink: the choices they made</h3><p class="hint">One per line. Use things the host chose and could choose again, like the format, the venue or the menu. Each should be something some guests would keep and others would change. Four works well.</p>' +
     '<textarea id="c-cards" rows="5" aria-label="Keep or rethink cards, one per line">' + esc(cards.join("\n")) + '</textarea><p class="notice" id="cardhint" role="status" hidden></p>' +
-    '<h3>Make it better: possible fixes</h3><p class="hint">One per line. Guests choose up to 2. Name the fix, like "Food served sooner," not the problem. Four or five works well. We add "' + AS_IS + '" for you. Leave it blank to skip this question.</p>' +
+    '<h3>Make it better: possible fixes</h3><p class="hint">One per line. Guests choose up to 2. Name the fix, like "Food served sooner," not the problem. Four or five works well. Guests then say how much each one affected their experience, and they can add their own. We add "' + AS_IS + '" for you. Leave it blank to skip this question.</p>' +
     '<textarea id="c-better" rows="6" aria-label="Possible fixes, one per line">' + esc(better.join("\n")) + '</textarea>' +
+    '<h3>Planned and actual time (private)</h3><p class="hint">Pick one part guests waited for, like the food or the doors. Add the actual time after the event. Guests never see this, and the report shows both times.</p>' +
+    '<div class="three"><div><label for="t-label">What guests waited for</label><input id="t-label" maxlength="40" placeholder="Food" value="' + esc(tim.label) + '"></div>' +
+    '<div><label for="t-plan">Planned time</label><input id="t-plan" type="time" value="' + esc(tim.planned) + '"></div><div><label for="t-real">Actual time</label><input id="t-real" type="time" value="' + esc(tim.actual) + '"></div></div>' +
+    '<label for="t-fix">Which fix does it go with?</label><select id="t-fix">' + timedOptions(better, tim.fix) + '</select>' +
     '<h3>Fill the bag: what guests might leave with</h3><p class="hint">One per line. Guests choose up to 3 or add their own. Your goal phrases above are added for you.</p>' +
     '<textarea id="c-bag" rows="8" aria-label="Bag options, one per line">' + esc(bag.join("\n")) + '</textarea>' +
     '<h3>Their own question (optional)</h3><p class="hint">One question the organizer wants to ask their guests specifically. It shows just before the message screen, and guests can skip it. Add answer choices to make it a pick-from-a-list question that shows up as a chart in the answers. Leave choices blank and guests write an answer instead.</p>' +
@@ -538,6 +542,17 @@ function optionsFor(k, ch){
   if (k === "join_again" || k === "invite") return SCALE;
   return [];
 }
+// ---------- Planned and actual times ----------
+function mins(t){ var m = /^(\d\d?):(\d\d)/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }
+function clock(t){ var m = mins(t), h = Math.floor(m / 60); return (h % 12 || 12) + ":" + String(m % 60).padStart(2, "0") + (h < 12 ? " AM" : " PM"); }
+function lateness(t){
+  var a = mins((t || {}).planned), b = mins((t || {}).actual); if (!t || !t.label || a === null || b === null) return null;
+  // An event can run past midnight.
+  var d = b - a; if (d < -720) d += 1440; if (d > 720) d -= 1440;
+  var n = Math.abs(d), h = Math.floor(n / 60), m = n % 60, say = [h ? h + (h === 1 ? " hour" : " hours") : "", m ? m + (m === 1 ? " minute" : " minutes") : ""].filter(Boolean).join(" ");
+  return {late:d, says:d ? say + (d > 0 ? " late" : " early") : "on time"};
+}
+function timedOptions(list, on){ return '<option value="">None of them</option>' + list.map(function(x){ return '<option' + (x === on ? " selected" : "") + '>' + esc(x) + '</option>'; }).join(""); }
 // ---------- Answers from the new form (v: 2) ----------
 function isV2(r){ return (r.answers || {}).v === 2; }
 var MOODS = ["Like an outsider","Still warming up","Comfortable","Connected","Like family"];
@@ -547,10 +562,23 @@ function moodsOf(rs){ return rs.map(function(r){ return r.answers.mood; }).filte
 function keysOf(rs, base, field){ var out = (base || []).slice(); rs.forEach(function(r){ var v = r.answers[field] || {}; (Array.isArray(v) ? v : Object.keys(v)).forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); }); }); return out; }
 function barRow(label, n, of){ var p = of ? Math.round(n / of * 100) : 0; return '<div class="bar"><span>' + esc(label) + '</span><i><em style="width:' + p + '%"></em></i><span>' + n + ' · ' + p + '%</span></div>'; }
 function quoteList(t){ return t.length ? '<ul class="quotes">' + t.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : ""; }
-// What guests would change, most wanted first, with "worked as is" last.
+var MUCH = ["A little","Quite a bit","A lot"], OTHER = "Something else";
+function fixersOf(rs){ return rs.filter(function(r){ return (r.answers.better || []).length || r.answers.better_other; }); }
+// What guests would change, most wanted first: [fix, guests, [a little, quite a bit, a lot]]. Write-ins count together, then "worked as is".
 function betterOf(rs, ch){
-  var c = function(k){ return rs.filter(function(r){ return (r.answers.better || []).indexOf(k) > -1; }).length; };
-  return keysOf(rs, ch.better, "better").filter(function(k){ return k !== AS_IS; }).map(function(k){ return [k, c(k)]; }).sort(function(a, b){ return b[1] - a[1]; }).concat([[AS_IS, c(AS_IS)]]);
+  var row = function(k, has, level){ var g = rs.filter(has); return [k, g.length, MUCH.map(function(m){ return g.filter(function(r){ return level(r.answers.better_much || {}, r) === m; }).length; })]; };
+  var has = function(k){ return function(r){ return (r.answers.better || []).indexOf(k) > -1; }; };
+  var out = keysOf(rs, ch.better, "better").filter(function(k){ return k !== AS_IS; }).map(function(k){ return row(k, has(k), function(m){ return m[k]; }); }).sort(function(a, b){ return b[1] - a[1]; });
+  // A guest with two write-ins counts once, at the stronger of the two.
+  var other = row(OTHER, function(r){ return !!r.answers.better_other; }, function(m, r){ return Object.keys(m).filter(function(k){ return (r.answers.better || []).indexOf(k) < 0; }).map(function(k){ return m[k]; }).sort(function(a, b){ return MUCH.indexOf(b) - MUCH.indexOf(a); })[0]; });
+  return out.concat(other[1] ? [other] : [], [[AS_IS, rs.filter(has(AS_IS)).length]]);
+}
+function muchText(m){ return m && m[0] + m[1] + m[2] ? "A lot " + m[2] + " · Quite a bit " + m[1] + " · A little " + m[0] : ""; }
+// The mood dial for guests who wanted a fix, next to everyone else who answered. Both groups need 5 or more.
+function moodGap(fixers, k){
+  var set = fixers.filter(function(r){ return typeof r.answers.mood === "number"; }), up = function(a){ return a.filter(function(r){ return r.answers.mood > 50; }).length; };
+  var yes = set.filter(function(r){ return (r.answers.better || []).indexOf(k) > -1; }), no = set.filter(function(r){ return yes.indexOf(r) < 0; });
+  return yes.length >= 5 && no.length >= 5 ? {fix:k, up:up(yes), n:yes.length, restUp:up(no), restN:no.length} : null;
 }
 function v2View(rs, ch, pv){
   if (!rs.length) return "";
@@ -559,7 +587,8 @@ function v2View(rs, ch, pv){
   var swipes = keysOf(rs, ch.spend, "spend").map(function(k){ return [k, rs.reduce(function(n, r){ return n + (+(r.answers.spend || {})[k] || 0); }, 0)]; }).sort(big);
   var total = swipes.reduce(function(n, x){ return n + x[1]; }, 0);
   var cards = keysOf(rs, ch.cards, "keep").map(function(k){ var c = function(v){ return rs.filter(function(r){ return (r.answers.keep || {})[k] === v; }).length; }; return [k, c("keep"), c("rethink")]; });
-  var fixers = rs.filter(function(r){ return (r.answers.better || []).length; }), fixes = betterOf(fixers, ch);
+  var fixers = fixersOf(rs), fixes = betterOf(fixers, ch);
+  var fixWords = rs.map(function(r){ return r.answers.better_other; }).filter(Boolean), late = lateness(pv.timing);
   var moods = moodsOf(rs), avg = moods.length ? Math.round(moods.reduce(function(a, b){ return a + b; }, 0) / moods.length) : null;
   var packers = rs.filter(function(r){ return (r.answers.bag || []).length || r.answers.bag_other; }).length;
   var packed = function(k){ return rs.filter(function(r){ return (r.answers.bag || []).indexOf(k) > -1; }).length; };
@@ -571,7 +600,10 @@ function v2View(rs, ch, pv){
     '<h3>Answers (' + rs.length + ')</h3>' +
     q("Where the swipes went", total + " swipes given", swipes.map(function(x){ return barRow(x[0], x[1], total); }).join("")) +
     q("Keep or rethink", "Share of guests who swiped each card and said keep", cards.map(function(x){ return barRow(x[0], x[1], x[1] + x[2]).replace(/<\/span><\/div>$/, '</span></div><p class="hint">' + x[1] + ' keep, ' + x[2] + ' rethink</p>'); }).join("")) +
-    (fixers.length ? q("Make it better", fixers.length + " answered. Guests choose up to 2.", fixes.map(function(x){ return barRow(x[0], x[1], fixers.length); }).join("")) : "") +
+    (fixers.length ? q("Make it better", fixers.length + " answered. Guests choose up to 2.", fixes.map(function(x){
+      var g = x[2] && x[0] !== OTHER ? moodGap(fixers, x[0]) : null, sub = [muchText(x[2]), g ? "Closer to family on the mood dial: " + g.up + " of " + g.n + " who wanted this, " + g.restUp + " of " + g.restN + " who didn\'t" : ""].filter(Boolean);
+      return barRow(x[0], x[1], fixers.length) + sub.map(function(t){ return '<p class="hint">' + t + '</p>'; }).join(""); }).join("") +
+      (fixWords.length ? '<p class="hint" style="margin-top:6px">Their own words:</p>' + quoteList(fixWords) : "") + (late ? '<p class="hint" style="margin-top:6px"><b>' + esc(pv.timing.label) + ':</b> planned for ' + clock(pv.timing.planned) + ', actual ' + clock(pv.timing.actual) + ' (' + late.says + ')</p>' : "")) : "") +
     q("The mood dial", avg === null ? "No one has set it yet" : "Average " + avg + " of 100: " + moodWord(avg), MOODS.map(function(w){ return barRow(w, moods.filter(function(m){ return moodWord(m) === w; }).length, moods.length); }).join("")) +
     q("In everyone\'s bag", packers + " guest" + (packers === 1 ? "" : "s") + " packed something", bag.map(function(x){ return barRow(x[0], x[1], packers); }).join("") + (others.length ? '<p class="hint" style="margin-top:6px">Their own words:</p>' + quoteList(others) : "")) +
     (ch.extra_question || own.length ? q("Their own question: " + (ch.extra_question || ""), own.length + " answered", (ch.extra_options || []).length ?
@@ -585,6 +617,8 @@ function answersCsv(ed){
     keysOf(v2, ch.spend, "spend").forEach(function(k){ add("Swipes: " + k, function(a){ return a.v === 2 ? (a.spend || {})[k] || 0 : ""; }); });
     keysOf(v2, ch.cards, "keep").forEach(function(k){ add("Keep or rethink: " + k, function(a){ return a.v === 2 ? (a.keep || {})[k] : ""; }); });
     if (v2.some(function(r){ return r.answers.better; })) add("Would have made it better", function(a){ return a.better; });
+    if (v2.some(function(r){ return r.answers.better_other; })) add("Would have made it better (own words)", function(a){ return a.better_other; });
+    if (v2.some(function(r){ return r.answers.better_much; })) add("How much it affected them", function(a){ return Object.keys(a.better_much || {}).map(function(k){ return k + ": " + a.better_much[k]; }); });
     add("Mood (0 to 100)", function(a){ return a.mood; }); add("Mood", function(a){ return typeof a.mood === "number" ? moodWord(a.mood) : ""; });
     add("In their bag", function(a){ return a.bag; }); add("In their bag (own words)", function(a){ return a.bag_other; });
     if (ch.extra_question || v2.some(function(r){ return r.answers.own_answer; })) add(ch.extra_question || "Their own question", function(a){ return a.own_answer; });
@@ -648,11 +682,13 @@ function reportTotals(ed){
   if (!swipes.some(function(x){ return x[1]; })) swipes = [];
   var keep = keysOf(rs, ch.cards, "keep").map(function(k){ var c = function(v){ return rs.filter(function(r){ return (r.answers.keep || {})[k] === v; }).length; }; return [k, c("keep"), c("rethink")]; })
     .filter(function(x){ return x[1] + x[2]; }).sort(function(a, b){ return b[1] / (b[1] + b[2]) - a[1] / (a[1] + a[2]) || b[1] - a[1]; });
-  var fixers = rs.filter(function(r){ return (r.answers.better || []).length; });
+  var fixers = fixersOf(rs);
   var moods = moodsOf(rs), packers = rs.filter(function(r){ return (r.answers.bag || []).length || r.answers.bag_other; });
   var packed = function(k){ return packers.filter(function(r){ return (r.answers.bag || []).indexOf(k) > -1; }).length; };
   var own = rs.map(function(r){ return r.answers.own_answer; }).filter(function(x){ return x && x.length; }), opts = ch.extra_options || [];
-  return {n:rs.length, swipes:swipes, keep:keep, better:fixers.length ? betterOf(fixers, ch) : [], betterN:fixers.length, felt:moods.filter(function(m){ return m > 50; }).length, outside:moods.filter(function(m){ return m < 50; }).length, feltN:moods.length, bagN:packers.length,
+  // Only the most wanted fix is compared, so the report never goes looking for a pattern.
+  var fixes = fixers.length ? betterOf(fixers, ch) : [], lead = fixes.filter(function(x){ return x[0] !== AS_IS && x[0] !== OTHER && x[1]; })[0], gap = lead ? moodGap(fixers, lead[0]) : null, late = lateness(pv.timing);
+  return {n:rs.length, swipes:swipes, keep:keep, better:fixes, betterN:fixers.length, gap:gap, timing:late ? {label:pv.timing.label, planned:clock(pv.timing.planned), actual:clock(pv.timing.actual), says:late.says} : null, felt:moods.filter(function(m){ return m > 50; }).length, outside:moods.filter(function(m){ return m < 50; }).length, feltN:moods.length, bagN:packers.length,
     goals:packers.length ? [[pv.goal, pv.goal_signal], [pv.goal2, pv.goal2_signal]].filter(function(g){ return g[0] && g[1]; }).map(function(g){ return [g[0], packed(g[1]), "left with " + lowFirst(g[1])]; }) : [],
     bag:keysOf(rs, ch.bag, "bag").map(function(k){ return [k, packed(k)]; }).filter(function(x){ return x[1]; }).sort(function(a, b){ return b[1] - a[1]; }).slice(0, 8),
     own:ch.extra_question && opts.length && own.length ? {q:ch.extra_question, n:own.length, a:opts.map(function(o){ return [o, own.filter(function(x){ return [].concat(x).indexOf(o) > -1; }).length]; })} : null};
@@ -673,9 +709,11 @@ function draftReport(ed){
     return ["Rethink " + lowFirst(x[0]), "Change one thing about it: the length, the timing or the format.", "Low cost"];
   };
   // The top requests, turned into something to do. A quarter of guests or more has to want it.
-  var wants = t.better.filter(function(x){ return x[0] !== AS_IS && x[1] / t.betterN >= 0.25; });
+  var wants = t.better.filter(function(x){ return x[0] !== AS_IS && x[0] !== OTHER && x[1] / t.betterN >= 0.25; }), most = wants[0];
+  // Steps start with what affected the most guests quite a bit or a lot. The bottom line still names what most guests asked for.
+  wants = wants.slice().sort(function(a, b){ return (b[2][1] + b[2][2]) - (a[2][1] + a[2][2]) || b[1] - a[1]; });
   var want = function(x){ return x[0].charAt(0).toLowerCase() + x[0].slice(1); };
-  var wanted = function(x){ return x[1] + " of " + t.betterN + " wanted " + want(x); };
+  var wanted = function(x){ return x[1] + " of " + t.betterN + " wanted " + want(x) + (x[2][2] >= 3 ? ", and " + x[2][2] + " said it affected them a lot" : "") + (t.timing && lateness(pv.timing).late > 0 && pv.timing.fix === x[0] ? ". " + t.timing.label + ": " + t.timing.says : ""); };
   var answer = function(x){
     var W = function(re){ return re.test(x[0]); };
     if (W(/\b(entry|door|check-?in|get in|getting in)\b/i)) return ["Speed up arrival","Send entry details the day before and open a second check-in lane.","Low cost"];
@@ -704,7 +742,7 @@ function draftReport(ed){
   }
   while (steps.length < 3) steps.push({title:"", why:"", todo:"", cost:"", worked:""});
   var said = [t.feltN ? t.felt + " felt more like family than an outsider" : "", g && t.goals[0][1] ? t.goals[0][1] + " " + t.goals[0][2] : ""].filter(Boolean);
-  return {bottom:[top ? "Guests valued " + lowFirst(top[0]) + " most." : "", wants[0] ? "What they wanted most was " + want(wants[0]) + "." : worst[0] ? worst[0][0].charAt(0).toUpperCase() + worst[0][0].slice(1) + " is what to address first." : ""].filter(Boolean).join(" "),
+  return {bottom:[top ? "Guests valued " + lowFirst(top[0]) + " most." : "", most ? "What they wanted most was " + want(most) + "." : worst[0] ? worst[0][0].charAt(0).toUpperCase() + worst[0][0].slice(1) + " is what to address first." : ""].filter(Boolean).join(" "),
     steps:steps, themes:"", room:"", res:"", sponsor:said.length ? "Of " + t.n + " guests who answered, " + said.join(", and ") + "." : ""};
 }
 // "Long wait for food, 7" on each line. Fewer than 3 similar notes stay off the report, so no one guest stands out.
@@ -722,7 +760,7 @@ function buildReport(ed, w){
 function reportView(){
   var ed = S.editing, w = ed.report, once = !ed.row.is_recurring, t = reportTotals(ed), pv = ed.priv || {};
   var rs = ed.resp.filter(isV2), old = ed.resp.length - rs.length;
-  var words = rs.map(function(r){ return r.answers.message; }).concat(rs.map(function(r){ return r.answers.bag_other; }), (ed.row.choices.extra_options || []).length ? [] : rs.map(function(r){ return r.answers.own_answer; })).filter(Boolean);
+  var words = rs.map(function(r){ return r.answers.message; }).concat(rs.map(function(r){ return r.answers.better_other; }), rs.map(function(r){ return r.answers.bag_other; }), (ed.row.choices.extra_options || []).length ? [] : rs.map(function(r){ return r.answers.own_answer; })).filter(Boolean);
   var inp = function(id, label, v, ph){ return '<label for="' + id + '">' + label + '</label><input id="' + id + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + '>'; };
   var area = function(id, label, hint, v, rows){ return '<label for="' + id + '">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : "") + '<textarea id="' + id + '" rows="' + rows + '">' + esc(v) + '</textarea>'; };
   return '<div class="card"><div class="row"><h2>' + esc(ed.row.name) + ': report</h2><button type="button" class="link" data-act="report-back">Back to answers</button></div>' +
@@ -781,7 +819,7 @@ function drawQR(){
 
 function fillTemplate(type){
   var t = tmplFor(type);
-  $("c-cards").value = t.cards.join("\n"); $("c-better").value = t.better.join("\n"); cardHint(); $("c-bag").value = BAG.join("\n");
+  $("c-cards").value = t.cards.join("\n"); $("c-better").value = t.better.join("\n"); $("t-label").value = t.timed[0]; $("t-fix").innerHTML = timedOptions(t.better, t.timed[1]); cardHint(); $("c-bag").value = BAG.join("\n");
   $("parts").innerHTML = t.spend.concat([""]).map(function(m, i){
     return '<div class="prow"><input class="pn" placeholder="Part ' + (i + 1) + '" value="' + esc(m) + '" aria-label="Part ' + (i + 1) + ' name"><input class="pc" type="number" min="0" inputmode="numeric" placeholder="Cost $" aria-label="Part ' + (i + 1) + ' cost"><button type="button" class="link" data-act="drop-part" aria-label="Remove part">&times;</button></div>';
   }).join("");
@@ -826,6 +864,8 @@ async function saveEvent(){
   if (ev.choices.extra_options.length && !ev.choices.extra_question) return fmsg("Add their own question, or clear its answer choices.");
   if (ev.choices.extra_options.length === 1) return fmsg("Give their own question at least two answer choices, or none.");
   if (!ev.slug) return fmsg("Add a link name.");
+  var timing = {label:$("t-label").value.trim(), planned:$("t-plan").value, actual:$("t-real").value, fix:$("t-fix").value};
+  if (!timing.label && (timing.planned || timing.actual)) return fmsg("Add what guests waited for, or clear the planned and actual times.");
   if (ev.status === "open") {
     if (parts.length < 2) return fmsg("Add at least two parts of the experience before you open the activity.");
     if (!ev.choices.host_name) return fmsg("Add the host name guests see before you open the activity.");
@@ -838,7 +878,7 @@ async function saveEvent(){
   var priv = {part_costs:costs, goal:$("p-goal").value.trim() || null, goal_signal:signal || null, goal2:$("p-goal2").value.trim() || null, goal2_signal:signal2 || null, key_question:$("p-ask").value.trim() || null,
     building_toward:$("p-next").value.trim() || null, new_this_time:$("p-new").value.trim() || null, expected_guests:$("e-guests").value ? +$("e-guests").value : null,
     sponsor:$("p-sponsor").value.trim() || null, sponsor_cares:$("p-cares").value.trim() || null, send_form_by:$("p-send").value || null, report_due:$("p-due").value || null,
-    followup_date:$("p-follow").value || null, notes:$("p-notes").value.trim() || null};
+    followup_date:$("p-follow").value || null, notes:$("p-notes").value.trim() || null, timing:timing.label ? timing : null};
   fmsg("Saving...");
   var r = e.id ? await sb.from("lab_events").update(ev).eq("id", e.id).select("id").single() : await sb.from("lab_events").insert(ev).select("id").single();
   if (r.error) return fmsg(r.error.code === "23505" ? "That link name is already used. Try another." : "Couldn't save: " + r.error.message);
@@ -919,7 +959,7 @@ document.addEventListener("click", async function(ev){
     var src = S.editing.row, sp = S.editing.priv || {};
     S.editing = {kind:"event", row:{organizer_id:src.organizer_id, event_type:src.event_type, name:src.name, slug:src.slug + "-2", is_recurring:src.is_recurring, brand_color:src.brand_color,
       rsvp_platform:src.rsvp_platform, welcome:src.welcome, status:"draft", copied_from:src.id, choices:JSON.parse(JSON.stringify(src.choices || {}))},
-      priv:{part_costs:sp.part_costs, goal:sp.goal, goal_signal:sp.goal_signal, goal2:sp.goal2, goal2_signal:sp.goal2_signal, key_question:sp.key_question, building_toward:sp.building_toward, expected_guests:sp.expected_guests, sponsor:sp.sponsor, sponsor_cares:sp.sponsor_cares}};
+      priv:{timing:sp.timing ? {label:sp.timing.label, planned:sp.timing.planned, actual:"", fix:sp.timing.fix} : null, part_costs:sp.part_costs, goal:sp.goal, goal_signal:sp.goal_signal, goal2:sp.goal2, goal2_signal:sp.goal2_signal, key_question:sp.key_question, building_toward:sp.building_toward, expected_guests:sp.expected_guests, sponsor:sp.sponsor, sponsor_cares:sp.sponsor_cares}};
     render(); fmsg("This is a copy. Update the date, link name, and anything new, then save.");
   }
 });
@@ -932,6 +972,7 @@ document.addEventListener("change", function(ev){
 document.addEventListener("input", function(ev){
   if (ev.target.id === "q") { S.q = ev.target.value; var pos = ev.target.selectionStart; render(); var q = $("q"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
   if (ev.target.id === "c-cards") cardHint();
+  if (ev.target.id === "c-better") $("t-fix").innerHTML = timedOptions(lines(ev.target.value), $("t-fix").value);
   if (ev.target.id === "e-name") { var s = $("e-slug"); if (s && s.getAttribute("data-auto")) s.value = slugify(ev.target.value); }
   if (ev.target.id === "e-slug") ev.target.removeAttribute("data-auto");
 });

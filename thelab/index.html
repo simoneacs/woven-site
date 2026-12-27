@@ -435,7 +435,7 @@ body.client header.site .bar,body.client .lens,body.client .diff{display:none}
  body.client #report{zoom:.72}
  body.client #report .top{margin-top:16px}
  body.client #report .sec{break-after:avoid;margin-top:20px}
- body.client #report #spendh{break-before:page}
+ body.client #report #nexth,body.client #report #toldh{break-before:page}
  body.client #report .gl-bar i{animation:none!important}
 }
 .jump{background:none;border:0;padding:12px 0;margin:-12px 0;font:600 14px Inter,system-ui,sans-serif;color:var(--mahogany);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
@@ -879,6 +879,7 @@ h1,h2,h3{font-family:var(--display)}
 .city.end i{flex:1 1 0;max-width:calc(var(--w)*2.3px)}
 @media(max-width:620px){.city.end i:nth-child(n+11){display:none}}
 #report .gl-pc{white-space:nowrap}#report #kpis .num{white-space:nowrap;font-size:clamp(34px,3.6vw,48px)}
+#betters .much{margin:0 0 14px}#betters .bar:has(+.much){margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -995,7 +996,7 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
       <h2 class="s12 sec" id="spendh">Your spend</h2>
       <div class="card s12"><h2>Where your money landed</h2><p class="diffnote"><span class="diff">The Lab difference</span> <span data-old>Weighs what each part cost against what guests remembered.</span><span data-new>Weighs what each part cost against how guests spent their swipes.</span></p><p class="mid small" id="costnote">Costs come from the host beforehand. These are sample figures.</p><div id="spend"></div><p class="mid small" data-old>Resonated: half or more called it a moment and under 10% could do without it. Reconsider: a quarter or more could do without it and under 35% called it a moment. Everything else: mixed. Use this to start a conversation.</p></div>
       <div class="card s12" id="worthcard"><h2>Was it worth the price?</h2><p class="diffnote">Price is read next to what guests valued and what they would pay extra for, not asked on its own.</p><div id="worth"></div><p class="insight" id="worthnote"></p></div>
-      <h2 class="s12 sec">What guests told us</h2>
+      <h2 class="s12 sec" id="toldh">What guests told us</h2>
       <div class="card s6" data-old><h2>Hoped for vs. got</h2><p class="diffnote"><span class="diff">The Lab difference</span> Asks what guests came for and what they got, so you see the gap.</p><p class="mid small">Guests who answered. Pale bar: came hoping for it. Solid bar: got it.</p><div id="gap"></div></div>
       <div class="card s6" data-old><h2>How people found you</h2><p class="diffnote">Splits new guests from returning ones by where they heard about you.</p><p class="mid small">Where to put promotion time and money</p><div id="heard"></div><p class="insight" id="heardnote"></p></div>
       <div class="card s6" data-old><h2>The moments people will talk about</h2><p class="mid small">Guests could pick more than one.</p><div id="moments"></div></div>
@@ -1003,7 +1004,7 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
       <div class="card s6" data-old><h2>How people left feeling</h2><p class="mid small">Guests could pick more than one.</p><div id="feels"></div></div>
       <div class="card s6" data-new><h2>How guests spent their swipes</h2><p class="mid small">Each guest had 5 to give.</p><div id="swipes"></div></div>
       <div class="card s6" data-new><h2>Keep or rethink</h2><p class="mid small">Guests who would keep each one.</p><div id="keeps"></div></div>
-      <div class="card s6" data-new id="bettercard"><h2>What would make it better</h2><p class="mid small">Guests could choose up to 2.</p><div id="betters"></div></div>
+      <div class="card s6" data-new id="bettercard"><h2>What would make it better</h2><p class="mid small"><span id="betterhow">Guests could choose up to 2.</span></p><div id="betters"></div><p class="mid small gaptop" id="timed"></p><p class="mid small" id="gapnote"></p></div>
       <div class="card s6" data-new><h2>How people felt</h2><p class="mid small">Guests turned a dial from "Like an outsider" to "Like family."</p><div id="felt"></div></div>
       <div class="card s6" data-new><h2>What they left with</h2><p class="mid small">Guests could choose up to 3.</p><div id="bagged"></div></div>
       <div class="card s6" id="wordscard"><h2>In their words, grouped</h2><p class="mid small">Comments and write-ins, shown once 3 are similar</p><div id="themes"></div></div>
@@ -1035,15 +1036,16 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
 </footer>
 <script>
 // The three samples use only what the activity asks: swipes, keep or rethink, make it better, the dial, the bag and messages.
-// swipes: [part, swipes given, cost or null]. keep: [card, keep, rethink]. better: [fix, guests who chose it], up to 2 each, "worked as is" last. felt: guests on the family half of the dial.
+// swipes: [part, swipes given, cost or null]. keep: [card, keep, rethink]. better: [fix, guests who chose it, [a little, quite a bit, a lot]], up to 2 each, "worked as is" last. felt: guests on the family half of the dial.
 const hosts=[
 {v2:true,name:"Harbor & Fig Dinner",c:"#1F4B63",t:"#EAF1F5",meta:"Recurring community dinner · 24 of 40 guests answered (60%)",n:24,
  bottom:"Guests valued the conversation most. What they wanted most was food served sooner.",
  goals:[["Guests meet someone new",14,"left with a new friend"],["Guests want to come back",13,"left with a reason to come back"]],
  swipes:[["The conversation",36,null],["The chef's menu",34,900],["The people",26,null],["The space",14,600],["The DJ",10,300]],
- keep:[["The family-style menu",20,4],["Seating with strangers",17,7],["The start time",15,9],["The DJ's set",10,14]],better:[["Food served sooner",13],["Better sound at the back",6],["More time to talk",5],["Help meeting people",4],["Nothing, it worked as is",5]],felt:18,
+ keep:[["The family-style menu",20,4],["Seating with strangers",17,7],["The start time",15,9],["The DJ's set",10,14]],better:[["Food served sooner",13,[1,3,9]],["Better sound at the back",6,[2,3,1]],["More time to talk",5,[3,1,1]],["Help meeting people",4,[2,2,0]],["Nothing, it worked as is",5]],
+ timing:{label:"Food",planned:"7:00 PM",actual:"7:50 PM",says:"50 minutes late"},gap:{fix:"Food served sooner",up:7,n:13,restUp:11,restN:11},felt:18,
  bag:[["A new friend",14],["A reason to come back",13],["A sense of belonging",11],["A full belly",10],["A good laugh",8]],
- plan:[["Give guests something while they wait","13 of 24 wanted food served sooner","Have a snack, a drink or an activity ready before the main part starts.","Low cost","Fewer than a third ask for it"],
+ plan:[["Give guests something while they wait","13 of 24 wanted food served sooner, and 9 said it affected them a lot","Have a snack, a drink or an activity ready before the main part starts.","Low cost","Fewer than a third ask for it"],
   ["Time the entertainment","14 of 24 would rethink the DJ's set","Start music or a performance after guests have settled in and had time to talk.","No cost","More than half would keep it"],
   ["Help guests start talking","14 of 24 left with a new friend","Give people an easy question to ask each other, on a card, a sign or a name tag.","Low cost","More than 6 in 10 leave with a new friend"]],
  themes:[["Shared tables made talking easy",9],["Long wait before the first course",7],["Sound was weak at the back",4]],
@@ -1054,9 +1056,10 @@ const hosts=[
  bottom:"The DJ set carried the night. The lines and the photo booth are what to address first.",
  goals:[["Guests meet someone new",14,"left with a new friend"],["Guests want to come back",21,"left with a reason to come back"]],
  swipes:[["The DJ set",63,500],["The dance floor",45,150],["The people",40,null],["The space",18,600],["The photo booth",14,450]],
- keep:[["The DJ set",32,4],["The venue",26,10],["The start time",22,14],["The photo booth",15,21]],better:[["Faster entry",19],["A shorter bar line",15],["A quieter spot to talk",9],["More places to sit",6],["Nothing, it worked as is",6]],felt:28,
+ keep:[["The DJ set",32,4],["The venue",26,10],["The start time",22,14],["The photo booth",15,21]],better:[["Faster entry",19,[2,6,11]],["A shorter bar line",15,[4,7,4]],["A quieter spot to talk",9,[4,3,2]],["More places to sit",6,[3,2,1]],["Nothing, it worked as is",6]],
+ timing:{label:"Doors",planned:"8:00 PM",actual:"8:35 PM",says:"35 minutes late"},gap:{fix:"Faster entry",up:12,n:19,restUp:16,restN:17},felt:28,
  bag:[["A good laugh",22],["A reason to come back",21],["Something to tell a friend about",19],["A new friend",14],["A playlist",12]],
- plan:[["Speed up arrival","19 of 36 wanted faster entry","Send entry details the day before and open a second check-in lane.","Low cost","Fewer than a third ask for it"],
+ plan:[["Speed up arrival","19 of 36 wanted faster entry, and 11 said it affected them a lot","Send entry details the day before and open a second check-in lane.","Low cost","Fewer than a third ask for it"],
   ["Shorten the wait for drinks","15 of 36 wanted a shorter bar line","Set up self-serve water and one simple drink away from the main bar.","Some cost","Fewer than a third ask for it"],
   ["Test extras before you pay for them","21 of 36 would rethink the photo booth","Try a low-cost version of an add-on first, then spend more if guests value it.","May save money","More than half would keep it"]],
  themes:[["The music kept people there",14],["The wait at the door",9],["Wanted a quieter corner to talk",5]],
@@ -1067,11 +1070,12 @@ const hosts=[
  bottom:"The conversation and audience questions resonated. Guests wanted more time to ask and a recap to take with them.",
  goals:[["Guests leave with an idea they can use",17,"left with an idea"],["Guests want a follow-up session",15,"left with a reason to come back"]],
  swipes:[["The panel conversation",52,800],["Audience questions",41,null],["The people",22,null],["The reception",17,350],["The opening presentation",8,400]],
- keep:[["The panel conversation",26,2],["The reception",20,8],["The start time",18,10],["The opening presentation",9,19]],better:[["More time for questions",16],["A recap to take home",11],["More time to meet people",6],["A shorter opening",5],["Nothing, it worked as is",3]],felt:19,
+ keep:[["The panel conversation",26,2],["The reception",20,8],["The start time",18,10],["The opening presentation",9,19]],better:[["More time for questions",16,[3,6,7]],["A recap to take home",11,[6,4,1]],["More time to meet people",6,[2,3,1]],["A shorter opening",5,[1,2,2]],["Nothing, it worked as is",3]],
+ timing:{label:"Audience questions",planned:"7:30 PM",actual:"7:55 PM",says:"25 minutes late"},gap:{fix:"More time for questions",up:9,n:16,restUp:10,restN:12},felt:19,
  bag:[["An idea",17],["A new perspective",16],["A reason to come back",15],["A work connection",12],["Inspiration",11]],
  plan:[["Send a recap this week","11 of 28 wanted a recap to take home","Ask each speaker for one next step and send guests a one-page recap.","Low cost","Do now"],
   ["Share what guests took away","17 of 28 left with an idea","Send sponsors and partners the summary below, with the response count.","No cost","Report out"],
-  ["Protect time for questions","16 of 28 wanted more time for questions","In what you host next, keep openings short and give questions more room.","No cost","Carry forward"]],
+  ["Protect time for questions","16 of 28 wanted more time for questions, and 7 said it affected them a lot","In what you host next, keep openings short and give questions more room.","No cost","Carry forward"]],
  themes:[["Speakers were candid",11],["Wanted more time for questions",10],["Asked for a recap or resources",6]],
  room:"Reading the messages together, guests wanted more time with the panelists, and several asked for a recap to take away.",
  res:"A moderator run of show that protects time for questions.",
@@ -1144,7 +1148,12 @@ function sample(h){
  $("swipes").innerHTML=h.swipes.map(([l,v])=>row(l,v,all,pct(v,all)+"%")).join("");
  $("keeps").innerHTML=h.keep.map(([l,k,x])=>row(l,k,k+x,`${k} keep, ${x} rethink`)).join("");
  $("felt").innerHTML=!fn?"":row("Closer to family",h.felt,fn,`${h.felt} of ${fn}`)+(fn-h.felt-out?row("Right in the middle",fn-h.felt-out,fn,`${fn-h.felt-out} of ${fn}`):"")+row("Closer to an outsider",out,fn,`${out} of ${fn}`);
- $("bettercard").hidden=!fixes.length;$("betters").innerHTML=fixes.map(([l,v])=>row(l,v,wn,`${v} of ${wn}`)).join("");
+ $("bettercard").hidden=!fixes.length;// Fewer than 3 guests: no detail, so no one guest stands out.
+ const much=m=>m&&m[0]+m[1]+m[2]>=3;
+ $("betters").innerHTML=fixes.map(([l,v,m])=>row(l,v,wn,`${v} of ${wn}`)+(much(m)?`<p class="mid small much">A lot ${m[2]} · Quite a bit ${m[1]} · A little ${m[0]}</p>`:"")).join("");
+ $("betterhow").textContent="Guests could choose up to 2"+(fixes.some(x=>much(x[2]))?", then say how much each one affected their experience.":".");
+ const tm=h.timing,g=h.gap;$("timed").hidden=!tm;$("timed").textContent=tm?`${tm.label}: planned for ${tm.planned}, actual ${tm.actual} (${tm.says}).`:"";
+ $("gapnote").hidden=!g;$("gapnote").textContent=g?`On the mood dial, ${g.up} of ${g.n} guests who wanted ${g.fix[0].toLowerCase()+g.fix.slice(1)} felt closer to family. Among everyone else who answered, ${g.restUp} of ${g.restN} did. This is a pattern to look into, not proof of a cause.`:"";
  $("bagged").innerHTML=h.bag.map(([l,v])=>row(l,v,bn,`${v} of ${bn}`)).join("");
  $("owncard").hidden=!h.own;if(h.own){$("ownq").textContent=h.own.q;$("ownn").textContent=`${h.own.n} guest${h.own.n===1?"":"s"} answered.`;$("owna").innerHTML=h.own.a.map(([l,v])=>row(l,v,h.own.n,`${v} of ${h.own.n}`)).join("")}
  if(h.client)for(const k of["spend","swipes","keeps","felt","bagged"])if(!$(k).innerHTML)$(k).innerHTML='<p class="mid small">No guests answered this part.</p>';
@@ -1198,7 +1207,7 @@ function load(i){
 }
 // The sample guest activity is the real one at /lab/, in demo mode. It loads the first time someone opens the tab.
 // Raise v each time /lab/ changes, so browsers don't show a saved older copy.
-function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=2",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
+function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=3",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){view(g.dataset.goto);scrollTo(0,0);}});
 let shown="over";
 function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over").hidden=v!=="over";$("setup").hidden=v!=="setup";$("report").hidden=v!=="host"||mine;$("pending").hidden=v!=="host"||!mine;$("guest").hidden=v!=="guest";if(v==="guest")demoForm();$("events").hidden=v==="over"||v==="setup";

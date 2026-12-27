@@ -274,7 +274,8 @@ main.wrap{padding-block:14px 48px}
 p,li,dd,h1,h2,h3,b,span{overflow-wrap:break-word}
 /* footer, as on the home page */
 footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:clamp(40px,6vw,72px) 22px;text-align:center}
-.mfoot .fwm{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;font-size:28px}
+.mfoot .fwm{display:flex;justify-content:center;align-items:flex-start;gap:4px;font:600 12px/1 Inter,sans-serif}
+.mfoot .fwm img{width:136px;height:auto;display:block}.mfoot .fwm .tm{font-size:11px;line-height:1;vertical-align:0;margin:0;position:static}
 .mfoot .ftag{font-family:Inter,sans-serif;font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:12px;color:var(--linen);margin-top:8px}
 .mfoot .flinks{font-family:Inter,sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#CFCAD8;margin-top:20px}
 .mfoot .flinks a{color:inherit;text-decoration:none;display:inline-block;padding:14px 8px;min-height:44px}
@@ -290,7 +291,7 @@ footer.mfoot{margin-top:0;background:var(--mahogany);color:var(--cream);padding:
  #o-diff+.card .roi:not(.head)>span::before,#o-diff+.card .roi:not(.head)>b::before{color:var(--mahogany);font-family:Inter,sans-serif;letter-spacing:.12em}
  .founder:has(.founder-photo img){grid-template-columns:1fr}
  .founder-photo{order:-1;max-width:220px}
- .mfoot .fwm{font-size:24px;letter-spacing:4px}
+ .mfoot .fwm img{width:120px}
 }
 
 /* ===== Pass 2: collapses, marker word, closing band, timeline ===== */
@@ -917,7 +918,7 @@ h1,h2,h3{font-family:var(--display)}
 <div class="s12 vs" aria-hidden="true">
 <div class="vs-side vs-free"><p class="vs-h">A free form</p><div class="vs-sheet"><div class="r h"><i>Q1</i><i>Q2</i><i>Q3</i><i>Q4</i></div><div class="r"><i>Yes</i><i>4</i><i>Food</i><i>It was good!</i></div><div class="r"><i>No</i><i>3</i><i>DJ</i><i>long wait</i></div><div class="r"><i>Yes</i><i>5</i><i>Food</i><i>loved it</i></div><div class="r"><i>Yes</i><i>2</i><i>Space</i><i>—</i></div><div class="r"><i>No</i><i>4</i><i>Food</i><i>too loud</i></div><div class="pie"></div></div><p class="vs-cap">What guests said.</p></div>
 <div class="vs-mid"><span>vs</span></div>
-<div class="vs-side vs-lab"><p class="vs-h">The Lab by Woven<sup class="tm">&trade;</sup></p><div class="vs-rep"><small>Illustrative</small><div class="vr"><em class="k">Keep</em><b>Family-style menu</b><span>20 of 24 would keep it</span></div><div class="vr"><em class="f">Fix</em><b>Wait for food</b><span>18 of 24 would rethink it</span></div><div class="vr"><em class="t">Try</em><b>A greeter at the door</b><span>Check in 30 days</span></div></div><p class="vs-cap">What to do about it.</p></div>
+<div class="vs-side vs-lab"><p class="vs-h">The Lab by Woven<sup class="tm">&trade;</sup></p><div class="vs-rep"><small>Illustrative</small><div class="vr"><em class="k">Keep</em><b>Family-style menu</b><span>20 of 24 would keep it</span></div><div class="vr"><em class="f">Fix</em><b>Wait for food</b><span>13 of 24 wanted it sooner</span></div><div class="vr"><em class="t">Try</em><b>A greeter at the door</b><span>Check in 30 days</span></div></div><p class="vs-cap">What to do about it.</p></div>
 </div>
 <div class="card s12 vs-card"><ol class="vs-rows"><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V11h5v9M9 20V5h6v15M15 20v-7h5v7M3 20h18"/></svg></span><span class="was"><small>A free form</small>A list of questions to fill out</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>An interactive activity where guests swipe, turn a dial and pack a bag, and every answer adds color to a city skyline</b></li><li class="star"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="was"><small>A free form</small>Broad benchmarks from other surveys, some for a fee</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>Planned: as more organizers join, whether your results are strong for an event like yours, compared with similar events across New York City (combined, anonymous)</b></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><span class="was"><small>A free form</small>A template, or whatever you think to ask</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>Questions built around your goal, with an answer that speaks to it</b></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/></svg></span><span class="was"><small>A free form</small>Charts and counts of each answer. Grouping comments into themes is often a paid feature.</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>Each part of your event next to what it cost and how guests valued it, with the comments read together</b></li><li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7l2 2 4-4M4 15l2 2 4-4M13 7h7M13 15h7"/></svg></span><span class="was"><small>A free form</small>Results you read and act on alone</span><span class="arr" aria-hidden="true"></span><b class="now"><small>The Lab by Woven</small>A report with next steps and how you'll know each one worked, then a 30-day check-in on what you've put to use</b></li></ol><p class="apart-callout">A free form tells you what guests said. The Lab tells you what to do about it. If you just want to say thank you, a free form is enough. If you're deciding what to build, fund, or change next, that's where we come in.</p><p class="mid small">Based on a December 2026 look at Google Forms, Tally, Typeform, SurveyMonkey, Luma, Eventbrite and Posh. Features and plans change.</p></div>
 <p class="s12 ctarow"><button type="button" class="cta-sm js-intake">Tell us about your event</button></p>
@@ -1002,10 +1003,11 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
       <div class="card s6" data-old><h2>How people left feeling</h2><p class="mid small">Guests could pick more than one.</p><div id="feels"></div></div>
       <div class="card s6" data-new><h2>How guests spent their swipes</h2><p class="mid small">Each guest had 5 to give.</p><div id="swipes"></div></div>
       <div class="card s6" data-new><h2>Keep or rethink</h2><p class="mid small">Guests who would keep each one.</p><div id="keeps"></div></div>
+      <div class="card s6" data-new id="bettercard"><h2>What would make it better</h2><p class="mid small">Guests could choose up to 2.</p><div id="betters"></div></div>
       <div class="card s6" data-new><h2>How people felt</h2><p class="mid small">Guests turned a dial from "Like an outsider" to "Like family."</p><div id="felt"></div></div>
       <div class="card s6" data-new><h2>What they left with</h2><p class="mid small">Guests could choose up to 3.</p><div id="bagged"></div></div>
-      <div class="card s12" id="owncard" hidden><h2 id="ownq"></h2><p class="mid small" id="ownn"></p><div id="owna"></div></div>
       <div class="card s6" id="wordscard"><h2>In their words, grouped</h2><p class="mid small">Comments and write-ins, shown once 3 are similar</p><div id="themes"></div></div>
+      <div class="card s12" id="owncard" hidden><h2 id="ownq"></h2><p class="mid small" id="ownn"></p><div id="owna"></div></div>
       <h2 class="s12 sec">Beyond the numbers</h2>
       <div class="card s6 reason"><h2 id="roomh">What stood out</h2><p id="room"></p><p class="mid small" id="roomn">Our read of the answers, not a guest response</p><h2 class="gaptop" id="resh">A resource for you</h2><p id="res"></p></div>
       <div class="card s6 money"><h2>For your sponsors and funders</h2><p class="diffnote">A line written for funders, from combined answers only.</p><p id="sponsor"></p><p class="mid small">Combined answers only. Share it as written, with the response count.</p></div>
@@ -1026,22 +1028,22 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
   </section>
 </main>
 <footer class="mfoot">
-  <div class="fwm">WOVEN<sup class="tm">&trade;</sup></div>
+  <div class="fwm"><img src="/thelab/woven-word.png" alt="Woven" width="324" height="80" loading="lazy"><sup class="tm" aria-hidden="true">&trade;</sup></div>
   <div class="ftag">Spend with intention &middot; Grow with purpose</div>
   <div class="flinks"><a href="/privacy-policy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a></div>
   <div class="fcopy">The village network for Black &amp; Brown New York &middot; &copy; 2026 Anansi Creative Studio LLC</div>
 </footer>
 <script>
-// The three samples use only what the activity asks: swipes, keep or rethink, the dial, the bag and messages.
-// swipes: [part, swipes given, cost or null]. keep: [card, keep, rethink]. felt: guests on the family half of the dial.
+// The three samples use only what the activity asks: swipes, keep or rethink, make it better, the dial, the bag and messages.
+// swipes: [part, swipes given, cost or null]. keep: [card, keep, rethink]. better: [fix, guests who chose it], up to 2 each, "worked as is" last. felt: guests on the family half of the dial.
 const hosts=[
 {v2:true,name:"Harbor & Fig Dinner",c:"#1F4B63",t:"#EAF1F5",meta:"Recurring community dinner · 24 of 40 guests answered (60%)",n:24,
  bottom:"Guests valued the conversation most. The wait for food is what to address first.",
  goals:[["Guests meet someone new",14,"left with a new friend"],["Guests want to come back",13,"left with a reason to come back"]],
  swipes:[["The conversation",36,null],["The chef's menu",34,900],["The people",26,null],["The space",14,600],["The DJ",10,300]],
- keep:[["The family-style menu",20,4],["Seating with strangers",17,7],["The DJ's set",10,14],["The wait for food",6,18]],felt:18,
+ keep:[["The family-style menu",20,4],["Seating with strangers",17,7],["The start time",15,9],["The DJ's set",10,14]],better:[["Food served sooner",13],["Better sound at the back",6],["More time to talk",5],["Help meeting people",4],["Nothing, it worked as is",5]],felt:18,
  bag:[["A new friend",14],["A reason to come back",13],["A sense of belonging",11],["A full belly",10],["A good laugh",8]],
- plan:[["Give guests something while they wait","18 of 24 would rethink the wait for food","Have a snack, a drink or an activity ready before the main part starts.","Low cost","Fewer than a third would rethink the wait"],
+ plan:[["Give guests something while they wait","13 of 24 wanted food served sooner","Have a snack, a drink or an activity ready before the main part starts.","Low cost","Fewer than a third ask for it"],
   ["Time the entertainment","14 of 24 would rethink the DJ's set","Start music or a performance after guests have settled in and had time to talk.","No cost","More than half would keep it"],
   ["Help guests start talking","14 of 24 left with a new friend","Give people an easy question to ask each other, on a card, a sign or a name tag.","Low cost","More than 6 in 10 leave with a new friend"]],
  themes:[["Shared tables made talking easy",9],["Long wait before the first course",7],["Sound was weak at the back",4]],
@@ -1052,10 +1054,10 @@ const hosts=[
  bottom:"The DJ set carried the night. The lines and the photo booth are what to address first.",
  goals:[["Guests meet someone new",14,"left with a new friend"],["Guests want to come back",21,"left with a reason to come back"]],
  swipes:[["The DJ set",63,500],["The dance floor",45,150],["The people",40,null],["The space",18,600],["The photo booth",14,450]],
- keep:[["The DJ set",32,4],["The photo booth",15,21],["The line at the bar",9,27],["The line at the door",5,31]],felt:28,
+ keep:[["The DJ set",32,4],["The venue",26,10],["The start time",22,14],["The photo booth",15,21]],better:[["Faster entry",19],["A shorter bar line",15],["A quieter spot to talk",9],["More places to sit",6],["Nothing, it worked as is",6]],felt:28,
  bag:[["A good laugh",22],["A reason to come back",21],["Something to tell a friend about",19],["A new friend",14],["A playlist",12]],
- plan:[["Speed up arrival","31 of 36 would rethink the line at the door","Send entry details the day before and open a second check-in lane.","Low cost","Fewer than a third would rethink arrival"],
-  ["Shorten the wait for drinks","27 of 36 would rethink the line at the bar","Set up self-serve water and one simple drink away from the main bar.","Some cost","Fewer than a third would rethink the wait"],
+ plan:[["Speed up arrival","19 of 36 wanted faster entry","Send entry details the day before and open a second check-in lane.","Low cost","Fewer than a third ask for it"],
+  ["Shorten the wait for drinks","15 of 36 wanted a shorter bar line","Set up self-serve water and one simple drink away from the main bar.","Some cost","Fewer than a third ask for it"],
   ["Test extras before you pay for them","21 of 36 would rethink the photo booth","Try a low-cost version of an add-on first, then spend more if guests value it.","May save money","More than half would keep it"]],
  themes:[["The music kept people there",14],["The wait at the door",9],["Wanted a quieter corner to talk",5]],
  room:"Reading the messages together, the music came up again and again, and guests who came alone asked for a quieter spot to talk.",
@@ -1065,11 +1067,11 @@ const hosts=[
  bottom:"The conversation and audience questions resonated. Guests wanted more time to ask and a recap to take with them.",
  goals:[["Guests leave with an idea they can use",17,"left with an idea"],["Guests want a follow-up session",15,"left with a reason to come back"]],
  swipes:[["The panel conversation",52,800],["Audience questions",41,null],["The people",22,null],["The reception",17,350],["The opening presentation",8,400]],
- keep:[["The panel conversation",26,2],["The reception",20,8],["Time for audience questions",10,18],["The opening presentation",9,19]],felt:19,
+ keep:[["The panel conversation",26,2],["The reception",20,8],["The start time",18,10],["The opening presentation",9,19]],better:[["More time for questions",16],["A recap to take home",11],["More time to meet people",6],["A shorter opening",5],["Nothing, it worked as is",3]],felt:19,
  bag:[["An idea",17],["A new perspective",16],["A reason to come back",15],["A work connection",12],["Inspiration",11]],
- plan:[["Send a recap this week","6 messages asked for a recap or resources","Ask each speaker for one next step and send guests a one-page recap.","Low cost","Do now"],
+ plan:[["Send a recap this week","11 of 28 wanted a recap to take home","Ask each speaker for one next step and send guests a one-page recap.","Low cost","Do now"],
   ["Share what guests took away","17 of 28 left with an idea","Send sponsors and partners the summary below, with the response count.","No cost","Report out"],
-  ["Protect time for questions","18 of 28 would rethink the time for audience questions","In what you host next, keep openings short and give questions more room.","No cost","Carry forward"]],
+  ["Protect time for questions","16 of 28 wanted more time for questions","In what you host next, keep openings short and give questions more room.","No cost","Carry forward"]],
  themes:[["Speakers were candid",11],["Wanted more time for questions",10],["Asked for a recap or resources",6]],
  room:"Reading the messages together, guests wanted more time with the panelists, and several asked for a recap to take away.",
  res:"A moderator run of show that protects time for questions.",
@@ -1133,15 +1135,16 @@ const bars=(a,n)=>a.map(([l,v])=>`<div class="bar" title="${v} of ${n} responses
 const verdict=(m,d,n)=>m/n>=.5&&d/n<.1?["Resonated","good"]:d/n>=.25&&m/n<.35?["Reconsider","warn"]:["Mixed",""];
 // Guests can skip any part, so a client report counts each part out of the guests who answered it.
 function sample(h){
- const n=h.n,all=h.swipes.reduce((a,x)=>a+x[1],0),top=h.swipes[0],kept=h.keep[0],re=h.keep.at(-1),low=t=>t.replace(/^The /,"the "),fn=h.feltN??n,bn=h.bagN??n,out=h.outside??fn-h.felt;
+ const n=h.n,all=h.swipes.reduce((a,x)=>a+x[1],0),top=h.swipes[0],kept=h.keep[0],re=h.keep.at(-1),low=t=>t.replace(/^The /,"the "),fn=h.feltN??n,bn=h.bagN??n,out=h.outside??fn-h.felt,fixes=h.better||[],wn=h.betterN??n,want=fixes[0];
  const row=(l,v,of,txt)=>`<div class="bar"><div><span>${l}</span><span>${txt}</span></div>${track(v,of)}</div>`;
  $("goals").innerHTML=h.goals.map(([l,v,says])=>`<div class="gl"><div class="gl-top"><b>${l}</b></div><div class="gl-row"><span class="gl-pc">${v} of ${bn}</span><div class="gl-bar"><i style="width:${v/bn*100}%"></i></div></div><p class="mid small">${says}</p></div>`).join("");
- $("kpis").innerHTML=[top&&["Most valued",pct(top[1],all)+"%","of swipes went to "+low(top[0])],kept&&kept[1]&&["Most would keep",`${kept[1]} of ${kept[1]+kept[2]}`,"would keep "+low(kept[0])],re&&re[2]&&["Most would rethink",`${re[2]} of ${re[1]+re[2]}`,"would rethink "+low(re[0])],fn&&["Felt like family",`${h.felt} of ${fn}`,"felt more like family than an outsider"]].filter(Boolean).map(([a,v,c])=>`<div class="card s3 kpi"><h2>${a}</h2><div class="num">${v}</div><p class="mid small">${c}</p></div>`).join("");
+ $("kpis").innerHTML=[top&&["Most valued",pct(top[1],all)+"%","of swipes went to "+low(top[0])],kept&&kept[1]&&["Most would keep",`${kept[1]} of ${kept[1]+kept[2]}`,"would keep "+low(kept[0])],want&&want[1]?["Most asked for",`${want[1]} of ${wn}`,"wanted "+want[0][0].toLowerCase()+want[0].slice(1)]:re&&re[2]&&["Most would rethink",`${re[2]} of ${re[1]+re[2]}`,"would rethink "+low(re[0])],fn&&["Felt like family",`${h.felt} of ${fn}`,"felt more like family than an outsider"]].filter(Boolean).map(([a,v,c])=>`<div class="card s3 kpi"><h2>${a}</h2><div class="num">${v}</div><p class="mid small">${c}</p></div>`).join("");
  $("spend").classList.remove("more");$("worthcard").hidden=true;
  $("spend").innerHTML=h.swipes.map(([l,v,c])=>`<div class="sp three"><b>${l}</b><div><small>${h.client?"Cost":"Sample cost"}</small>${c===undefined?"Not given":!c?"No direct cost":"$"+c.toLocaleString("en-US")}</div><div><small>Share of swipes</small>${pct(v,all)}%</div></div>`).join("");
  $("swipes").innerHTML=h.swipes.map(([l,v])=>row(l,v,all,pct(v,all)+"%")).join("");
  $("keeps").innerHTML=h.keep.map(([l,k,x])=>row(l,k,k+x,`${k} keep, ${x} rethink`)).join("");
  $("felt").innerHTML=!fn?"":row("Closer to family",h.felt,fn,`${h.felt} of ${fn}`)+(fn-h.felt-out?row("Right in the middle",fn-h.felt-out,fn,`${fn-h.felt-out} of ${fn}`):"")+row("Closer to an outsider",out,fn,`${out} of ${fn}`);
+ $("bettercard").hidden=!fixes.length;$("betters").innerHTML=fixes.map(([l,v])=>row(l,v,wn,`${v} of ${wn}`)).join("");
  $("bagged").innerHTML=h.bag.map(([l,v])=>row(l,v,bn,`${v} of ${bn}`)).join("");
  $("owncard").hidden=!h.own;if(h.own){$("ownq").textContent=h.own.q;$("ownn").textContent=`${h.own.n} guest${h.own.n===1?"":"s"} answered.`;$("owna").innerHTML=h.own.a.map(([l,v])=>row(l,v,h.own.n,`${v} of ${h.own.n}`)).join("")}
  if(h.client)for(const k of["spend","swipes","keeps","felt","bagged"])if(!$(k).innerHTML)$(k).innerHTML='<p class="mid small">No guests answered this part.</p>';
@@ -1152,7 +1155,7 @@ function clientReport(){
  let d=null;try{d=JSON.parse(localStorage.getItem("woven-client-report"))}catch(x){}
  if(!d||!d.swipes){location.replace("/lab/admin/");return}
  const c=safeColor(/^#[0-9a-f]{6}$/i.test(d.color||"")?d.color:DEF.sColor),deep=x=>Array.isArray(x)?x.map(deep):typeof x==="string"?esc(x):x;
- for(const k of["goals","swipes","keep","bag","plan","themes"])d[k]=deep(d[k]);
+ for(const k of["goals","swipes","keep","better","bag","plan","themes"])d[k]=deep(d[k]);
  if(d.own)d.own.a=deep(d.own.a);
  // JSON has no "undefined", so a part with no cost entered arrives with two values.
  hosts[3]={...d,v2:true,custom:true,done:true,client:true,c,t:`color-mix(in srgb,${c} 9%,#fff)`};
@@ -1169,7 +1172,7 @@ function load(i){
  document.querySelectorAll(".host").forEach(e=>e.textContent=h.name);
  [0,1,2,3].forEach(k=>$("b"+k).setAttribute("aria-pressed",k===i));
  counts=!!h.counts;
- document.querySelectorAll("#report [data-old]").forEach(e=>e.hidden=!!h.v2);document.querySelectorAll("#report [data-new]").forEach(e=>e.hidden=!h.v2);$("wordscard").className="card "+(h.v2?"s12":"s6");
+ document.querySelectorAll("#report [data-old]").forEach(e=>e.hidden=!!h.v2);document.querySelectorAll("#report [data-new]").forEach(e=>e.hidden=!h.v2);$("wordscard").className="card "+(h.v2&&!(h.better||[]).length?"s12":"s6");
  if(h.custom&&!h.done)pending(h);else{
  $("rtag").textContent=h.custom&&!h.practice?"Your report":"Sample data";
  $("rnote").textContent=h.custom&&!h.practice?"":"Illustrative example, not real event data";

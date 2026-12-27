@@ -104,6 +104,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .chips button{min-height:44px;padding:8px 14px;border-radius:14px;font-size:14px;font-weight:500;text-align:left;overflow-wrap:anywhere;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.1)}
 .chips button[aria-pressed=true],.chips button[aria-expanded=true]{background:var(--blue);box-shadow:none}
 .chips.better button[aria-pressed=true]{background:#FFC53D}
+.muchrow{margin-top:12px}.muchrow p{font-size:14px;font-weight:600;margin-bottom:6px;overflow-wrap:anywhere}
+.muchrow>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.muchrow button{min-height:44px;padding:8px 4px;border-radius:14px;font-size:14px;font-weight:500;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.1)}
+.muchrow button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 .chips.own button[aria-pressed=true]{background:var(--ink);color:#fff}
 .line{display:flex;gap:8px}
 .line button{height:48px;padding:0 16px;flex:none;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
@@ -181,6 +185,7 @@ var COLORS = ["#FF8A3D","#FFC53D","#3DB5A6","#8E8BFF","#FF5C7A"];
 var SWIPES = 5, BAG_MAX = 3, BETTER_MAX = 2;
 // Guests who have nothing to change say so, which is different from skipping the question.
 var AS_IS = "Nothing, it worked as is";
+var MUCH = ["A little","Quite a bit","A lot"];
 var WORDS = ["Like an outsider","Still warming up","Comfortable","Connected","Like family"];
 // Used when an event has no bag list of its own. The setup page keeps the same list.
 var BAG = ["A new friend","A work connection","A sense of belonging","A good laugh","A full belly","A recipe","A new skill","An idea","Inspiration","A new perspective","A business card","A brand I want to support","A playlist","Time for myself","Something to tell a friend about","A reason to come back"];
@@ -198,7 +203,7 @@ var demo = params.has("demo") ? (DEMOS.hasOwnProperty(params.get("demo")) ? para
 var event = null, cfg = null, steps = [], S = null;
 
 function list(a){ var s = {}; return (Array.isArray(a) ? a : []).map(function(x){ return String(x).trim(); }).filter(function(x){ var k = "_" + x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); }
-function fresh(){ return {step:0, spend:{}, keep:{}, better:[], mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
+function fresh(){ return {step:0, spend:{}, keep:{}, better:[], much:{}, fixOther:false, fixText:"", mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
 function setup(){
   var ch = event.choices || {}, host = String(ch.host_name || "").trim();
   var parts = list(ch.spend).length ? list(ch.spend) : list(ch.moments);
@@ -211,7 +216,7 @@ function setup(){
     ownQ: typeof ch.extra_question === "string" ? ch.extra_question.trim() : "",
     ownOpts: list(ch.extra_options), ownMulti: !!ch.extra_multi
   };
-  steps = ["welcome"].concat(cfg.spend.length ? ["spend"] : [], cfg.cards.length ? ["keep"] : [], cfg.better.length ? ["better"] : [], ["mood","bag"], cfg.ownQ ? ["own"] : [], ["message","thanks"]);
+  steps = ["welcome"].concat(cfg.spend.length ? ["spend"] : [], cfg.cards.length ? ["keep"] : [], cfg.better.length ? ["better","much"] : [], ["mood","bag"], cfg.ownQ ? ["own"] : [], ["message","thanks"]);
 }
 var at = function(){ return steps[S.step]; };
 var swipesUsed = function(){ return cfg.spend.reduce(function(n, k){ return n + (S.spend[k] || 0); }, 0); };
@@ -252,8 +257,10 @@ function bump(act){
   t.animate([{opacity:0, transform:"translateY(8px)"},{opacity:1, transform:"none", offset:.2},{opacity:1, transform:"none", offset:.7},{opacity:0, transform:"translateY(-6px)"}], {duration:1400, easing:"ease-out"});
 }
 
+function realFixes(){ return S.better.filter(function(x){ return x !== AS_IS; }); }
+
 // ---------- Screens ----------
-var NAMES = {spend:"Spend your swipes", keep:"Keep or rethink", better:"Make it better", mood:"The mood dial", bag:"Fill the bag", own:"From the host", message:"Leave a message"};
+var NAMES = {spend:"Spend your swipes", keep:"Keep or rethink", better:"Make it better", much:"Make it better", mood:"The mood dial", bag:"Fill the bag", own:"From the host", message:"Leave a message"};
 function kick(text, color){ return '<p class="kick"><i style="background:' + color + '"></i>' + esc(text) + '</p>'; }
 var VIEWS = {
   welcome: function(){
@@ -273,8 +280,13 @@ var VIEWS = {
     return kick(NAMES.keep, COLORS[1]) + '<h2 tabindex="-1">Should ' + esc(cfg.host) + ' keep this for what they host next?</h2><p class="note">Swipe right to keep, left to rethink.</p><div id="deck"></div><div class="screen" id="kept" role="status"></div>';
   },
   better: function(){
-    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="betterQ">What would have made it better? Choose up to 2.</h2><div class="chips better" role="group" aria-labelledby="betterQ">' +
-      cfg.better.concat(AS_IS).map(function(o, i){ return '<button type="button" data-act="better" data-i="' + i + '" aria-pressed="false">' + esc(o) + '</button>'; }).join("") + '</div><p class="note" id="betterLeft" role="status"></p>';
+    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="betterQ">What would have made it better? Choose up to 2.</h2><div class="chips better" id="fixes" role="group" aria-labelledby="betterQ"></div>' +
+      '<div class="line" id="fixLine" hidden><label class="sr" for="fixOther">Something else that would have made it better</label><input id="fixOther" type="text" maxlength="60" placeholder="What would have helped?" autocomplete="off" value="' + esc(S.fixText) + '"><button type="button" data-act="addfix">Add</button></div>' +
+      '<p class="note" id="betterLeft" role="status"></p>';
+  },
+  much: function(){
+    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="muchQ">How much did ' + (realFixes().length > 1 ? "each of these" : "this") + ' affect your experience?</h2>' + realFixes().map(function(k, i){
+      return '<div class="muchrow" role="group" aria-labelledby="muchQ m' + i + '"><p id="m' + i + '">' + esc(k) + '</p><div>' + MUCH.map(function(m){ return '<button type="button" data-act="much" data-i="' + i + '" data-l="' + m + '">' + m + '</button>'; }).join("") + '</div></div>'; }).join("");
   },
   mood: function(){
     return kick(NAMES.mood, COLORS[2]) + '<h2 tabindex="-1">How did ' + esc(event.name) + ' leave you feeling?</h2>' +
@@ -329,9 +341,15 @@ var PAINT = {
     });
   },
   better: function(){
-    var full = S.better.length >= BETTER_MAX;
-    $("main").querySelectorAll("[data-act=better]").forEach(function(b){ b.setAttribute("aria-pressed", S.better.indexOf(cfg.better.concat(AS_IS)[+b.getAttribute("data-i")]) > -1); });
+    var full = realFixes().length >= BETTER_MAX, had = document.activeElement && document.activeElement.getAttribute("data-v");
+    var chip = function(o){ return '<button type="button" data-act="better" data-v="' + esc(o) + '" aria-pressed="' + (S.better.indexOf(o) > -1) + '">' + esc(o) + '</button>'; };
+    $("fixes").innerHTML = cfg.better.concat(S.better.filter(function(x){ return x !== AS_IS && cfg.better.indexOf(x) < 0; })).map(chip).join("") + '<button type="button" data-act="fixother" data-v="+other" aria-expanded="' + S.fixOther + '" aria-controls="fixLine">+ Something else</button>' + chip(AS_IS);
+    $("fixLine").hidden = !S.fixOther;
     $("betterLeft").textContent = full ? "That\'s 2. Tap one to take it back." : "";
+    if (had) [].some.call($("main").querySelectorAll("[data-v]"), function(b){ if (b.getAttribute("data-v") === had) { b.focus({preventScroll:true}); return true; } });
+  },
+  much: function(){
+    $("main").querySelectorAll("[data-act=much]").forEach(function(b){ b.setAttribute("aria-pressed", S.much[realFixes()[+b.getAttribute("data-i")]] === b.getAttribute("data-l")); });
   },
   mood: function(){
     var w = WORDS[Math.min(4, Math.floor(S.mood / 20))];
@@ -367,13 +385,17 @@ function show(view, quiet){
   $("main").scrollTop = 0; chrome(); paintCity();
   var h = $("main").querySelector("h1,h2"); if (h && !quiet) h.focus({preventScroll:true});
 }
-function go(i){ S.step = Math.max(0, Math.min(i, steps.length - 1)); show(at()); persist(); }
+function go(i){
+  // Guests who picked no fix aren't asked how much it mattered.
+  if (steps[i] === "much" && !realFixes().length) i += i > S.step ? 1 : -1;
+  S.step = Math.max(0, Math.min(i, steps.length - 1)); show(at()); persist(); }
 
 // Progress is kept on this phone, so a guest who leaves halfway can pick up where they stopped. Never on a shared device.
 function pkey(){ return "lab-progress2-" + slug; }
 function persist(){ if (ipad || demo || at() === "thanks" || S.step === 0) return; store.set(pkey(), {id:event.id, s:S, at:Date.now()}); }
 
 function next(){
+  if (at() === "better" && S.fixOther && S.fixText.trim()) addFix();
   if (at() === "bag" && S.other && S.otherText.trim()) addOther();
   if (at() === "message") return submit();
   go(S.step + 1);
@@ -384,6 +406,21 @@ function addOther(){
   if (same) t = same;
   S.otherText = ""; S.other = false; $("bagOther").value = "";
   if (S.bag.indexOf(t) < 0) pack(t); else PAINT.bag();
+}
+// Up to 2 fixes. "Nothing, it worked as is" stands on its own.
+function pickFix(k){
+  var was = S.better.length;
+  if (S.better.indexOf(k) > -1) { S.better = S.better.filter(function(x){ return x !== k; }); delete S.much[k]; }
+  else if (k === AS_IS) { S.better = [k]; S.much = {}; S.fixOther = false; S.fixText = ""; $("fixOther").value = ""; }
+  else { if (realFixes().length >= BETTER_MAX) return; S.better = realFixes().concat(k); }
+  PAINT.better(); if (!was) bump(1); else paintCity();
+}
+function addFix(){
+  var t = S.fixText.trim(); if (!t || realFixes().length >= BETTER_MAX) return;
+  var same = cfg.better.concat(S.better, AS_IS).find(function(x){ return x.toLowerCase() === t.toLowerCase(); });
+  if (same) t = same;
+  S.fixText = ""; S.fixOther = false; $("fixOther").value = "";
+  if (S.better.indexOf(t) < 0) pickFix(t); else PAINT.better();
 }
 function pack(v){
   var i = S.bag.indexOf(v);
@@ -412,13 +449,10 @@ $("main").addEventListener("click", function(e){
     persist();
   }
   else if (act === "keep" || act === "rethink") verdict(act, true);
-  else if (act === "better") {
-    k = cfg.better.concat(AS_IS)[+b.getAttribute("data-i")]; var was = S.better.length;
-    if (S.better.indexOf(k) > -1) S.better = S.better.filter(function(x){ return x !== k; });
-    else if (k === AS_IS) S.better = [k];
-    else { var rest = S.better.filter(function(x){ return x !== AS_IS; }); if (rest.length >= BETTER_MAX) return; S.better = rest.concat(k); }
-    PAINT.better(); if (!was) bump(1); else paintCity(); persist();
-  }
+  else if (act === "better") { pickFix(b.getAttribute("data-v")); persist(); }
+  else if (act === "much") { k = realFixes()[+b.getAttribute("data-i")]; if (S.much[k] === b.getAttribute("data-l")) delete S.much[k]; else S.much[k] = b.getAttribute("data-l"); PAINT.much(); persist(); }
+  else if (act === "fixother") { S.fixOther = !S.fixOther; PAINT.better(); if (S.fixOther) $("fixOther").focus(); }
+  else if (act === "addfix") { addFix(); persist(); }
   else if (act === "pack") { pack(b.getAttribute("data-v")); persist(); }
   else if (act === "other") { S.other = !S.other; PAINT.bag(); if (S.other) $("bagOther").focus(); }
   else if (act === "addother") { addOther(); persist(); }
@@ -436,6 +470,7 @@ $("main").addEventListener("input", function(e){
   var id = e.target.id, v = e.target.value;
   if (id === "mood") return setMood();
   if (id === "bagOther") S.otherText = v;
+  else if (id === "fixOther") S.fixText = v;
   else if (id === "ownText") S.ownText = v;
   else if (id === "joinEmail") { S.email = v; $("joinErr").textContent = ""; return; }
   else if (id === "msgText") { var had = !!S.message.trim(); S.message = v; if (!had && v.trim()) bump(4); else paintCity(); chrome(); }
@@ -443,7 +478,7 @@ $("main").addEventListener("input", function(e){
 });
 // Tapping the dial where it already sits counts as an answer too.
 $("main").addEventListener("pointerup", function(e){ if (e.target.id === "mood" && !S.moodSet) setMood(); });
-$("main").addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "bagOther") { e.preventDefault(); addOther(); persist(); } });
+$("main").addEventListener("keydown", function(e){ if (e.key === "Enter" && e.target.id === "bagOther") { e.preventDefault(); addOther(); persist(); } if (e.key === "Enter" && e.target.id === "fixOther") { e.preventDefault(); addFix(); persist(); } });
 $("main").addEventListener("submit", function(e){ e.preventDefault(); if (e.target.id === "join") join(); });
 $("prev").addEventListener("click", function(){ go(S.step - 1); });
 $("next").addEventListener("click", next);
@@ -505,10 +540,12 @@ function collect(){
   cfg.spend.forEach(function(k){ if (S.spend[k]) a.spend[k] = S.spend[k]; });
   cfg.cards.forEach(function(k){ if (S.keep[k]) a.keep[k] = S.keep[k]; });
   var better = S.better.filter(function(x){ return x === AS_IS || cfg.better.indexOf(x) > -1; }); if (better.length) a.better = better;
+  var ownFix = realFixes().filter(function(x){ return cfg.better.indexOf(x) < 0; }).join("; "); if (ownFix) a.better_other = ownFix;
+  realFixes().forEach(function(k){ if (S.much[k]) (a.better_much = a.better_much || {})[k] = S.much[k]; });
   var other = S.bag.filter(function(x){ return cfg.bag.indexOf(x) < 0; }).join("; "); if (other) a.bag_other = other;
   if (cfg.ownOpts.length) { if (S.own.length) a.own_answer = cfg.ownMulti ? S.own : S.own[0]; } else if (S.ownText.trim()) a.own_answer = S.ownText.trim();
   if (S.message.trim()) a.message = S.message.trim();
-  var any = Object.keys(a.spend).length || Object.keys(a.keep).length || a.better || a.mood !== null || S.bag.length || a.own_answer || a.message;
+  var any = Object.keys(a.spend).length || Object.keys(a.keep).length || a.better || a.better_other || a.mood !== null || S.bag.length || a.own_answer || a.message;
   return any ? a : null;
 }
 function submit(){

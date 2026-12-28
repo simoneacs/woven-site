@@ -130,7 +130,10 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .line button{height:48px;padding:0 16px;flex:none;border-radius:14px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
 input[type=text],input[type=email],textarea{width:100%;min-width:0;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.15);color:var(--ink);font:500 16px/1.45 var(--text)}
 input[type=text],input[type=email]{flex:1;height:48px;padding:0 14px}
-textarea{padding:14px;min-height:140px;resize:vertical}
+textarea{padding:14px;min-height:120px;resize:vertical}
+.talk{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font-size:15px;font-weight:700}
+.talk.on{background:var(--ink);color:#fff}.talk.on svg{animation:hear 1.2s ease-in-out infinite}
+@keyframes hear{50%{transform:scale(1.25)}}
 ::placeholder{color:#6B6475;opacity:1}
 .bagwrap{position:sticky;top:-6px;z-index:2;background:var(--bg);margin:0 -20px;padding:6px 20px 10px}
 .bagwrap svg{display:block;margin:0 auto}
@@ -149,7 +152,7 @@ textarea{padding:14px;min-height:140px;resize:vertical}
 .join input{background:var(--bg);flex:1 1 200px}.join .line{flex-wrap:wrap}.join .line button{flex:1 0 auto}
 .join .ok{font-size:15px;font-weight:600;color:var(--ink)}
 .join .err:empty{display:none}.join .err{color:#A3213D;font-weight:600}
-@media(max-width:359px){h1{font-size:36px}.bld{height:114px}.lots::before{top:114px}.lot.solo{height:117px}}
+@media(max-width:359px){h1{font-size:36px}.bld{height:114px}.lots::before{top:114px}.lot.solo{height:117px}textarea{height:78px;min-height:78px}}
 
 .nav{display:flex;align-items:center;gap:10px;flex:none;padding:12px 20px max(22px,env(safe-area-inset-bottom));border-top:1px solid rgba(22,19,28,.08)}
 .nav button{height:52px;border-radius:16px}
@@ -321,7 +324,10 @@ var VIEWS = {
   },
   message: function(){
     return kick(NAMES.message + " \u00b7 Optional", COLORS[4]) + '<h2 tabindex="-1" id="msgQ">Anything else you want ' + esc(cfg.host) + ' to know?</h2>' +
-      '<textarea id="msgText" maxlength="1000" aria-labelledby="msgQ" placeholder="Type your answer here">' + esc(S.message) + '</textarea><p class="fine">No names, and everything is combined before ' + esc(cfg.host) + ' reads it.</p>';
+      '<textarea id="msgText" maxlength="1000" aria-labelledby="msgQ" placeholder="Type your answer here">' + esc(S.message) + '</textarea>' +
+      (Rec() ? '<button type="button" class="talk" id="talk" data-act="talk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg><span>Tap to talk</span></button><p class="fine" id="talkNote" role="status">' + TALK_NOTE + '</p>'
+        : matchMedia("(pointer:coarse)").matches ? '<p class="fine">' + KEY_MIC + '</p>' : "") +
+      '<p class="fine">No names, and everything is combined before ' + esc(cfg.host) + ' reads it.</p>';
   },
   thanks: function(){
     return '<h1 tabindex="-1">Thank you. Your voice shapes what comes next.</h1><p class="lede">Your answers join everyone else\'s before ' + esc(cfg.host) + ' sees them.</p><p class="note" id="pending" role="status" hidden></p>' +
@@ -410,6 +416,7 @@ function chrome(){
   $("skyLabel").textContent = k === "thanks" ? "You added your color. Thank you." : [event.event_date ? new Date(event.event_date + "T12:00").toLocaleDateString("en-US", {month:"long", day:"numeric", year:"numeric"}) : "", cfg.named ? "hosted by " + cfg.host : ""].filter(Boolean).join(" \u00b7 ");
 }
 function show(view, quiet){
+  hush();
   $("main").innerHTML = '<div class="screen enter">' + VIEWS[view]() + '</div>';
   if (PAINT[view]) PAINT[view]();
   $("main").scrollTop = 0; chrome(); paintCity();
@@ -494,6 +501,7 @@ $("main").addEventListener("click", function(e){
   }
   else if (act === "keep" || act === "rethink") verdict(act, true);
   else if (act === "better") { pickFix(b.getAttribute("data-v")); persist(); }
+  else if (act === "talk") talk();
   else if (act === "floor") setFloor(+b.closest(".bld").getAttribute("data-i"), +b.getAttribute("data-l"));
   else if (act === "fixother") { S.fixOther = !S.fixOther; PAINT.better(); if (S.fixOther) $("fixOther").focus(); }
   else if (act === "addfix") { addFix(); persist(); }
@@ -533,6 +541,44 @@ function riseTo(e){ var b = $("lots") && $("lots").querySelector('[data-i="' + r
 $("main").addEventListener("pointerdown", function(e){ var b = e.target.closest(".bld[data-i]"); if (!b || rise) return; rise = {id:e.pointerId, i:+b.getAttribute("data-i")}; riseTo(e); });
 document.addEventListener("pointermove", function(e){ if (rise && e.pointerId === rise.id) riseTo(e); });
 ["pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t, function(e){ if (rise && e.pointerId === rise.id) rise = null; }); });
+
+// Talking instead of typing. The phone or browser turns speech into words in the box, and no recording reaches us.
+var TALK_NOTE = "Your phone or browser turns what you say into text. We only get the words, never a recording.";
+var KEY_MIC = "To talk instead, tap the microphone on your keyboard.";
+var ear = null;
+function Rec(){ return window.SpeechRecognition || window.webkitSpeechRecognition; }
+function talkLook(on, note){
+  var b = $("talk"); if (!b) return;
+  b.classList.toggle("on", on); b.querySelector("span").textContent = on ? "Listening. Tap to stop." : S.message.trim() ? "Tap to add more" : "Tap to talk";
+  $("talkNote").textContent = note || TALK_NOTE;
+}
+// Stops listening and ignores anything that arrives late, so words never reach the next guest.
+function hush(){ var e = ear; ear = null; if (!e) return; clearTimeout(e.timer); try { e.rec.abort(); } catch (x) {} }
+function talk(){
+  if (ear) { var cur = ear; clearTimeout(cur.timer); cur.timer = setTimeout(function(){ if (ear === cur) { hush(); talkLook(false); } }, 1500); try { cur.rec.stop(); } catch (x) { hush(); talkLook(false); } return; }
+  var R = Rec(), rec = new R(), me = {rec:rec, base:S.message.trim(), note:"", heard:false};
+  rec.lang = "en-US"; rec.interimResults = true; rec.continuous = !/Android/i.test(navigator.userAgent);
+  rec.onresult = function(e){
+    if (ear !== me) return;
+    var said = Array.prototype.map.call(e.results, function(x){ return x[0].transcript.trim(); }).filter(Boolean).join(" ");
+    if (!said) return;
+    me.heard = true;
+    var box = $("msgText"); box.value = ((me.base ? me.base + " " : "") + said).slice(0, 1000); box.scrollTop = box.scrollHeight;
+    box.dispatchEvent(new Event("input", {bubbles:true}));
+  };
+  rec.onerror = function(e){
+    if (ear !== me) return;
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") me.note = "The microphone is off for this page. You can type instead.";
+    else if (e.error === "network") me.note = "Talking needs a signal. You can type instead.";
+    else if (e.error !== "aborted") me.note = "We didn't catch that. Try again or type instead.";
+  };
+  rec.onend = function(){ if (ear !== me) return; clearTimeout(me.timer); ear = null; talkLook(false, me.heard ? "" : me.note); };
+  ear = me; me.timer = setTimeout(function(){ if (ear === me) talk(); }, 60000);
+  try { rec.start(); talkLook(true); } catch (x) { hush(); talkLook(false, "We couldn't turn on the microphone. You can type instead."); }
+}
+document.addEventListener("visibilitychange", function(){ if (document.hidden && ear) { hush(); talkLook(false); } });
+// Typing takes over from talking
+$("main").addEventListener("input", function(e){ if (ear && e.isTrusted && e.target.id === "msgText") { hush(); talkLook(false); } });
 
 // Dragging a card
 var drag = null;

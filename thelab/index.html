@@ -1207,7 +1207,7 @@ function load(i){
 }
 // The sample guest activity is the real one at /lab/, in demo mode. It loads the first time someone opens the tab.
 // Raise v each time /lab/ changes, so browsers don't show a saved older copy.
-function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=4",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
+function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=5",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){view(g.dataset.goto);scrollTo(0,0);}});
 let shown="over";
 function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over").hidden=v!=="over";$("setup").hidden=v!=="setup";$("report").hidden=v!=="host"||mine;$("pending").hidden=v!=="host"||!mine;$("guest").hidden=v!=="guest";if(v==="guest")demoForm();$("events").hidden=v==="over"||v==="setup";

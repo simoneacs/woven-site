@@ -1151,7 +1151,7 @@ function sample(h){
  $("bettercard").hidden=!fixes.length;// Fewer than 3 guests: no detail, so no one guest stands out.
  const much=m=>m&&m[0]+m[1]+m[2]>=3;
  $("betters").innerHTML=fixes.map(([l,v,m])=>row(l,v,wn,`${v} of ${wn}`)+(much(m)?`<p class="mid small much">A lot ${m[2]} · Quite a bit ${m[1]} · A little ${m[0]}</p>`:"")).join("");
- $("betterhow").textContent="Guests could choose up to 2"+(fixes.some(x=>much(x[2]))?", then say how much each one affected their experience.":".");
+ $("betterhow").textContent="Guests could choose up to 2"+(fixes.some(x=>much(x[2]))?", then show how much each one affected their experience.":".");
  const tm=h.timing,g=h.gap;$("timed").hidden=!tm;$("timed").textContent=tm?`${tm.label}: planned for ${tm.planned}, actual ${tm.actual} (${tm.says}).`:"";
  $("gapnote").hidden=!g;$("gapnote").textContent=g?`On the mood dial, ${g.up} of ${g.n} guests who wanted ${g.fix[0].toLowerCase()+g.fix.slice(1)} felt closer to family. Among everyone else who answered, ${g.restUp} of ${g.restN} did. This is a pattern to look into, not proof of a cause.`:"";
  $("bagged").innerHTML=h.bag.map(([l,v])=>row(l,v,bn,`${v} of ${bn}`)).join("");
@@ -1207,7 +1207,7 @@ function load(i){
 }
 // The sample guest activity is the real one at /lab/, in demo mode. It loads the first time someone opens the tab.
 // Raise v each time /lab/ changes, so browsers don't show a saved older copy.
-function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=3",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
+function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=4",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){view(g.dataset.goto);scrollTo(0,0);}});
 let shown="over";
 function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over").hidden=v!=="over";$("setup").hidden=v!=="setup";$("report").hidden=v!=="host"||mine;$("pending").hidden=v!=="host"||!mine;$("guest").hidden=v!=="guest";if(v==="guest")demoForm();$("events").hidden=v==="over"||v==="setup";

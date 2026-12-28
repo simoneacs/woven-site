@@ -190,6 +190,10 @@ details.past summary{font:600 12px Inter,system-ui,sans-serif;letter-spacing:.12
 .lead-box .waiting{margin:12px 0 0;font-size:13.5px;color:#fff}
 .lead-box .waiting b{color:var(--linen)}
 @media(max-width:520px){header .home b{font-size:23px}header{gap:10px}.tabs{gap:22px}.tools{grid-template-columns:1fr 1fr}.counts{grid-template-columns:repeat(3,1fr)}.card{padding:18px;border-radius:18px}.due-item{grid-template-columns:92px 1fr}.cal .day{min-height:46px}}
+.sortrow{display:grid;grid-template-columns:1fr minmax(0,240px);gap:12px;align-items:start;padding:10px 0;border-top:1px solid rgba(22,19,28,.1)}
+.sortrow>span{padding-top:10px;overflow-wrap:anywhere}.sortrow select{width:100%;margin:0}
+.newgroup{display:flex;gap:8px;margin-top:8px}.newgroup input{flex:1;min-width:0;margin:0}
+@media(max-width:560px){.sortrow{grid-template-columns:1fr;gap:6px}.sortrow>span{padding-top:0}}
 </style>
 </head>
 <body>
@@ -563,6 +567,54 @@ function keysOf(rs, base, field){ var out = (base || []).slice(); rs.forEach(fun
 function barRow(label, n, of){ var p = of ? Math.round(n / of * 100) : 0; return '<div class="bar"><span>' + esc(label) + '</span><i><em style="width:' + p + '%"></em></i><span>' + n + ' · ' + p + '%</span></div>'; }
 function quoteList(t){ return t.length ? '<ul class="quotes">' + t.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : ""; }
 var MUCH = ["A little","Quite a bit","A lot"], OTHER = "Something else";
+// Typed ideas, sorted by hand into groups. The guests' own words are never changed: the map is {typed idea: group}, saved with the event's private details.
+function ideaKey(t){ return String(t).trim().toLowerCase(); }
+function ideasOf(r){ return String((r.answers || {}).better_other || "").split("; ").map(function(t){ return t.trim(); }).filter(Boolean); }
+function sortIdeas(rs, groups){
+  if (!groups || !Object.keys(groups).length) return rs;
+  return rs.map(function(r){
+    var better = (r.answers.better || []).slice(), much = Object.assign({}, r.answers.better_much), rest = [];
+    ideasOf(r).forEach(function(t){ var g = Object.prototype.hasOwnProperty.call(groups, ideaKey(t)) ? groups[ideaKey(t)] : ""; if (!g) { rest.push(t); return; } if (better.indexOf(g) < 0) better.push(g); if (much[t]) { much[g] = much[g] || much[t]; delete much[t]; } });
+    var a = Object.assign({}, r.answers, {better_other:rest.join("; ")}); if (better.length) a.better = better; if (r.answers.better_much) a.better_much = much;
+    return Object.assign({}, r, {answers:a});
+  });
+}
+// On the report, a group made from typed ideas needs 3 or more guests, so no one guest stands out. Smaller ones stay under Something else.
+function safeGroups(rs, ch, groups){
+  var n = {}, out = {}, sorted = sortIdeas(rs, groups);
+  Object.keys(groups || {}).forEach(function(k){ var g = groups[k]; if (n[g] == null) n[g] = sorted.filter(function(r){ return (r.answers.better || []).indexOf(g) > -1; }).length; if (g === AS_IS || (ch.better || []).indexOf(g) > -1 || n[g] >= 3) out[k] = g; });
+  return out;
+}
+function sorterView(rs, ch, groups){
+  var seen = {}, list = [];
+  rs.forEach(function(r){ ideasOf(r).forEach(function(t){ var k = "_" + ideaKey(t); if (!seen[k]) { seen[k] = {t:t, n:0}; list.push(seen[k]); } seen[k].n++; }); });
+  if (!list.length) return "";
+  groups = groups || {};
+  var names = (ch.better || []).slice(); Object.keys(groups).forEach(function(k){ if (names.indexOf(groups[k]) < 0 && groups[k] !== AS_IS) names.push(groups[k]); }); names.push(AS_IS);
+  var left = list.filter(function(x){ return !groups[ideaKey(x.t)]; }).length;
+  return '<h4 style="margin-top:14px">Sort their own words <span class="hint">' + (left ? left + " of " + list.length + " left to sort" : "All sorted") + '</span></h4><p class="hint">Put ideas that mean the same thing in one group, and they count together in the bars above and in the report. Name a new group after the fix, like "Name tags." The report shows a new group once 3 or more guests are in it.</p>' +
+    list.map(function(x, i){ var on = groups[ideaKey(x.t)] || "";
+      return '<div class="sortrow"><span>' + esc(x.t) + (x.n > 1 ? ' <span class="hint">(' + x.n + ' guests)</span>' : "") + '</span><div><select data-idea="' + esc(ideaKey(x.t)) + '" aria-label="Group for: ' + esc(x.t) + '"><option value="">Not sorted</option>' + names.map(function(g){ return '<option value="' + esc(g) + '"' + (g === on ? " selected" : "") + '>' + esc(g) + '</option>'; }).join("") + '<option value="+new">+ New group</option></select>' +
+        '<div class="newgroup" hidden><input maxlength="60" placeholder="Name the group" aria-label="New group name"><button type="button" class="ghost" data-act="new-group">Add</button></div></div></div>'; }).join("") + '<p class="msg" id="smsg" role="status"></p>';
+}
+function addGroup(row){
+  var name = row.querySelector("input").value.trim(); if (!name) { row.querySelector("input").focus(); return; }
+  if (name.toLowerCase() === OTHER.toLowerCase()) name = "";
+  var same = [].map.call(row.querySelectorAll("option"), function(o){ return o.value; }).filter(function(v){ return v && v !== "+new" && v.toLowerCase() === name.toLowerCase(); })[0];
+  setGroup(row.querySelector("select").getAttribute("data-idea"), same || name);
+}
+var sorting = Promise.resolve();
+function setGroup(key, name){
+  var ed = S.editing, pv = ed.priv = ed.priv || {}, id = ed.row.id, y = scrollY, was = (pv.idea_groups || {})[key];
+  pv.idea_groups = Object.assign({}, pv.idea_groups); if (name) pv.idea_groups[key] = name; else delete pv.idea_groups[key];
+  var map = pv.idea_groups; render(); scrollTo(0, y);
+  var el = [].filter.call(document.querySelectorAll("[data-idea]"), function(x){ return x.getAttribute("data-idea") === key; })[0]; if (el) el.focus({preventScroll:true});
+  var say = function(t){ if (S.editing === ed && $("smsg")) $("smsg").textContent = t; };
+  say("Saving...");
+  // A group that didn't save goes back to how it was, so the screen never shows something that isn't stored.
+  var undo = function(why){ if (pv.idea_groups[key] === (name || undefined)) { pv.idea_groups = Object.assign({}, pv.idea_groups); if (was) pv.idea_groups[key] = was; else delete pv.idea_groups[key]; } if (S.editing === ed && ed.kind === "answers") { var y2 = scrollY; render(); scrollTo(0, y2); } say("That group didn't save, so it was put back. " + why); };
+  sorting = sorting.then(function(){ return sb.from("lab_event_private").upsert({event_id:id, idea_groups:map}); }).then(function(r){ if (r.error) undo(r.error.message); else say("Saved."); }, function(){ undo("Check your connection and try again."); });
+}
 function fixersOf(rs){ return rs.filter(function(r){ return (r.answers.better || []).length || r.answers.better_other; }); }
 // What guests would change, most wanted first: [fix, guests, [a little, quite a bit, a lot]]. Write-ins count together, then "worked as is".
 function betterOf(rs, ch){
@@ -580,15 +632,16 @@ function moodGap(fixers, k){
   var yes = set.filter(function(r){ return (r.answers.better || []).indexOf(k) > -1; }), no = set.filter(function(r){ return yes.indexOf(r) < 0; });
   return yes.length >= 5 && no.length >= 5 ? {fix:k, up:up(yes), n:yes.length, restUp:up(no), restN:no.length} : null;
 }
-function v2View(rs, ch, pv){
-  if (!rs.length) return "";
+function v2View(raw, ch, pv){
+  if (!raw.length) return "";
+  var rs = sortIdeas(raw, pv.idea_groups);
   var q = function(title, hint, body){ return '<div class="q"><h4>' + esc(title) + ' <span class="hint">' + esc(hint) + '</span></h4>' + body + '</div>'; };
   var big = function(a, b){ return b[1] - a[1]; };
   var swipes = keysOf(rs, ch.spend, "spend").map(function(k){ return [k, rs.reduce(function(n, r){ return n + (+(r.answers.spend || {})[k] || 0); }, 0)]; }).sort(big);
   var total = swipes.reduce(function(n, x){ return n + x[1]; }, 0);
   var cards = keysOf(rs, ch.cards, "keep").map(function(k){ var c = function(v){ return rs.filter(function(r){ return (r.answers.keep || {})[k] === v; }).length; }; return [k, c("keep"), c("rethink")]; });
   var fixers = fixersOf(rs), fixes = betterOf(fixers, ch);
-  var fixWords = rs.map(function(r){ return r.answers.better_other; }).filter(Boolean), late = lateness(pv.timing);
+  var late = lateness(pv.timing);
   var moods = moodsOf(rs), avg = moods.length ? Math.round(moods.reduce(function(a, b){ return a + b; }, 0) / moods.length) : null;
   var packers = rs.filter(function(r){ return (r.answers.bag || []).length || r.answers.bag_other; }).length;
   var packed = function(k){ return rs.filter(function(r){ return (r.answers.bag || []).indexOf(k) > -1; }).length; };
@@ -600,10 +653,10 @@ function v2View(rs, ch, pv){
     '<h3>Answers (' + rs.length + ')</h3>' +
     q("Where the swipes went", total + " swipes given", swipes.map(function(x){ return barRow(x[0], x[1], total); }).join("")) +
     q("Keep or rethink", "Share of guests who swiped each card and said keep", cards.map(function(x){ return barRow(x[0], x[1], x[1] + x[2]).replace(/<\/span><\/div>$/, '</span></div><p class="hint">' + x[1] + ' keep, ' + x[2] + ' rethink</p>'); }).join("")) +
-    (fixers.length ? q("Make it better", fixers.length + " answered, up to 2 each. Guests write their own first and can open a list of ideas. Their own words are counted as Something else.", fixes.map(function(x){
+    (fixers.length ? q("Make it better", fixers.length + " answered, up to 2 each. Guests write their own first and can open a list of ideas. Their own words count as Something else until you sort them below.", fixes.map(function(x){
       var g = x[2] && x[0] !== OTHER ? moodGap(fixers, x[0]) : null, sub = [muchText(x[2]), g ? "Closer to family on the mood dial: " + g.up + " of " + g.n + " who wanted this, " + g.restUp + " of " + g.restN + " who didn\'t" : ""].filter(Boolean);
       return barRow(x[0], x[1], fixers.length) + sub.map(function(t){ return '<p class="hint">' + t + '</p>'; }).join(""); }).join("") +
-      (fixWords.length ? '<p class="hint" style="margin-top:6px">Their own words:</p>' + quoteList(fixWords) : "") + (late ? '<p class="hint" style="margin-top:6px"><b>' + esc(pv.timing.label) + ':</b> planned for ' + clock(pv.timing.planned) + ', actual ' + clock(pv.timing.actual) + ' (' + late.says + ')</p>' : "")) : "") +
+      (late ? '<p class="hint" style="margin-top:6px"><b>' + esc(pv.timing.label) + ':</b> planned for ' + clock(pv.timing.planned) + ', actual ' + clock(pv.timing.actual) + ' (' + late.says + ')</p>' : "") + sorterView(raw, ch, pv.idea_groups)) : "") +
     q("The mood dial", avg === null ? "No one has set it yet" : "Average " + avg + " of 100: " + moodWord(avg), MOODS.map(function(w){ return barRow(w, moods.filter(function(m){ return moodWord(m) === w; }).length, moods.length); }).join("")) +
     q("In everyone\'s bag", packers + " guest" + (packers === 1 ? "" : "s") + " packed something", bag.map(function(x){ return barRow(x[0], x[1], packers); }).join("") + (others.length ? '<p class="hint" style="margin-top:6px">Their own words:</p>' + quoteList(others) : "")) +
     (ch.extra_question || own.length ? q("Their own question: " + (ch.extra_question || ""), own.length + " answered", (ch.extra_options || []).length ?
@@ -618,6 +671,7 @@ function answersCsv(ed){
     keysOf(v2, ch.cards, "keep").forEach(function(k){ add("Keep or rethink: " + k, function(a){ return a.v === 2 ? (a.keep || {})[k] : ""; }); });
     if (v2.some(function(r){ return r.answers.better; })) add("Would have made it better", function(a){ return a.better; });
     if (v2.some(function(r){ return r.answers.better_other; })) add("Would have made it better (own words)", function(a){ return a.better_other; });
+    var sg = (ed.priv || {}).idea_groups || {}; if (Object.keys(sg).length) add("Their own words, sorted into", function(a){ return ideasOf({answers:a}).map(function(t){ return sg[ideaKey(t)] || "Not sorted"; }); });
     if (v2.some(function(r){ return r.answers.better_much; })) add("How much it affected them", function(a){ return Object.keys(a.better_much || {}).map(function(k){ return k + ": " + a.better_much[k]; }); });
     add("Mood (0 to 100)", function(a){ return a.mood; }); add("Mood", function(a){ return typeof a.mood === "number" ? moodWord(a.mood) : ""; });
     add("In their bag", function(a){ return a.bag; }); add("In their bag (own words)", function(a){ return a.bag_other; });
@@ -678,6 +732,7 @@ var STEP_WORDS = ["Do now","Report out","Carry forward"];
 function lowFirst(t){ return String(t || "").replace(/^(The|A|An|Our|Their|Your) /, function(m){ return m.toLowerCase(); }); }
 function reportTotals(ed){
   var e = ed.row, ch = e.choices || {}, pv = ed.priv || {}, costs = pv.part_costs || {}, rs = (ed.resp || []).filter(isV2);
+  rs = sortIdeas(rs, safeGroups(rs, ch, pv.idea_groups));
   var swipes = keysOf(rs, ch.spend, "spend").map(function(k){ var x = [k, rs.reduce(function(n, r){ return n + (+(r.answers.spend || {})[k] || 0); }, 0)]; if (costs[k] != null) x.push(+costs[k]); return x; }).sort(function(a, b){ return b[1] - a[1]; });
   if (!swipes.some(function(x){ return x[1]; })) swipes = [];
   var keep = keysOf(rs, ch.cards, "keep").map(function(k){ var c = function(v){ return rs.filter(function(r){ return (r.answers.keep || {})[k] === v; }).length; }; return [k, c("keep"), c("rethink")]; })
@@ -760,7 +815,8 @@ function buildReport(ed, w){
 function reportView(){
   var ed = S.editing, w = ed.report, once = !ed.row.is_recurring, t = reportTotals(ed), pv = ed.priv || {};
   var rs = ed.resp.filter(isV2), old = ed.resp.length - rs.length;
-  var words = rs.map(function(r){ return r.answers.message; }).concat(rs.map(function(r){ return r.answers.better_other; }), rs.map(function(r){ return r.answers.bag_other; }), (ed.row.choices.extra_options || []).length ? [] : rs.map(function(r){ return r.answers.own_answer; })).filter(Boolean);
+  // Sorted ideas already count under What would make it better, so only the rest are listed here to group.
+  var words = rs.map(function(r){ return r.answers.message; }).concat(sortIdeas(rs, safeGroups(rs, ed.row.choices || {}, pv.idea_groups)).map(function(r){ return r.answers.better_other; }), rs.map(function(r){ return r.answers.bag_other; }), (ed.row.choices.extra_options || []).length ? [] : rs.map(function(r){ return r.answers.own_answer; })).filter(Boolean);
   var inp = function(id, label, v, ph){ return '<label for="' + id + '">' + label + '</label><input id="' + id + '" value="' + esc(v) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : "") + '>'; };
   var area = function(id, label, hint, v, rows){ return '<label for="' + id + '">' + label + '</label>' + (hint ? '<p class="hint">' + hint + '</p>' : "") + '<textarea id="' + id + '" rows="' + rows + '">' + esc(v) + '</textarea>'; };
   return '<div class="card"><div class="row"><h2>' + esc(ed.row.name) + ': report</h2><button type="button" class="link" data-act="report-back">Back to answers</button></div>' +
@@ -938,6 +994,7 @@ document.addEventListener("click", async function(ev){
   else if (act === "save-event") saveEvent();
   else if (act === "answers") openAnswers();
   else if (act === "report") { var pr = S.editing.priv = S.editing.priv || {}; S.editing.fresh = !pr.report; S.editing.report = pr.report || draftReport(S.editing); S.editing.kind = "report"; render(); }
+  else if (act === "new-group") addGroup(b.closest(".sortrow"));
   else if (act === "report-save") saveReport();
   else if (act === "report-preview") previewReport();
   else if (act === "report-back") { if (await saveReport()) { S.editing.kind = "answers"; render(); } }
@@ -963,7 +1020,13 @@ document.addEventListener("click", async function(ev){
     render(); fmsg("This is a copy. Update the date, link name, and anything new, then save.");
   }
 });
+document.addEventListener("keydown", function(ev){ if (ev.key === "Enter" && ev.target.closest(".newgroup") && ev.target.tagName === "INPUT") { ev.preventDefault(); addGroup(ev.target.closest(".sortrow")); } });
 document.addEventListener("change", function(ev){
+  if (ev.target.hasAttribute("data-idea")) {
+    var box = ev.target.parentNode.querySelector(".newgroup"), isNew = ev.target.value === "+new";
+    box.hidden = !isNew; if (isNew) box.querySelector("input").focus(); else setGroup(ev.target.getAttribute("data-idea"), ev.target.value);
+    return;
+  }
   if (ev.target.id === "sort") { S.sort = ev.target.value; render(); return; }
   if (ev.target.id === "by") { S.by = ev.target.value; render(); return; }
   if (ev.target.id === "e-org" && !$("e-host").value.trim() && ev.target.value) $("e-host").value = orgName(ev.target.value);

@@ -1004,7 +1004,7 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
       <div class="card s6" data-old><h2>How people left feeling</h2><p class="mid small">Guests could pick more than one.</p><div id="feels"></div></div>
       <div class="card s6" data-new><h2>How guests spent their swipes</h2><p class="mid small">Each guest had 5 to give.</p><div id="swipes"></div></div>
       <div class="card s6" data-new><h2>Keep or rethink</h2><p class="mid small">Guests who would keep each one.</p><div id="keeps"></div></div>
-      <div class="card s6" data-new id="bettercard"><h2>What would make it better</h2><p class="mid small"><span id="betterhow">Guests could choose up to 2.</span></p><div id="betters"></div><p class="mid small gaptop" id="timed"></p><p class="mid small" id="gapnote"></p></div>
+      <div class="card s6" data-new id="bettercard"><h2>What would make it better</h2><p class="mid small"><span id="betterhow">Guests could name up to 2 things.</span></p><div id="betters"></div><p class="mid small gaptop" id="timed"></p><p class="mid small" id="gapnote"></p></div>
       <div class="card s6" data-new><h2>How people felt</h2><p class="mid small">Guests turned a dial from "Like an outsider" to "Like family."</p><div id="felt"></div></div>
       <div class="card s6" data-new><h2>What they left with</h2><p class="mid small">Guests could choose up to 3.</p><div id="bagged"></div></div>
       <div class="card s6" id="wordscard"><h2>In their words, grouped</h2><p class="mid small">Comments and write-ins, shown once 3 are similar</p><div id="themes"></div></div>
@@ -1151,7 +1151,7 @@ function sample(h){
  $("bettercard").hidden=!fixes.length;// Fewer than 3 guests: no detail, so no one guest stands out.
  const much=m=>m&&m[0]+m[1]+m[2]>=3;
  $("betters").innerHTML=fixes.map(([l,v,m])=>row(l,v,wn,`${v} of ${wn}`)+(much(m)?`<p class="mid small much">A lot ${m[2]} · Quite a bit ${m[1]} · A little ${m[0]}</p>`:"")).join("");
- $("betterhow").textContent="Guests could choose up to 2"+(fixes.some(x=>much(x[2]))?", then show how much each one affected their experience.":".");
+ $("betterhow").textContent="Guests could name up to 2 things"+(fixes.some(x=>much(x[2]))?", then show how much each one affected their experience.":".");
  const tm=h.timing,g=h.gap;$("timed").hidden=!tm;$("timed").textContent=tm?`${tm.label}: planned for ${tm.planned}, actual ${tm.actual} (${tm.says}).`:"";
  $("gapnote").hidden=!g;$("gapnote").textContent=g?`On the mood dial, ${g.up} of ${g.n} guests who wanted ${g.fix[0].toLowerCase()+g.fix.slice(1)} felt closer to family. Among everyone else who answered, ${g.restUp} of ${g.restN} did. This is a pattern to look into, not proof of a cause.`:"";
  $("bagged").innerHTML=h.bag.map(([l,v])=>row(l,v,bn,`${v} of ${bn}`)).join("");
@@ -1207,7 +1207,7 @@ function load(i){
 }
 // The sample guest activity is the real one at /lab/, in demo mode. It loads the first time someone opens the tab.
 // Raise v each time /lab/ changes, so browsers don't show a saved older copy.
-function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=6",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
+function demoForm(){const u="/lab/?demo="+(["dinner","party","panel"][cur]||"dinner")+"&v=7",f=$("gframe");if(f.getAttribute("src")!==u)f.src=u;}
 document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g){view(g.dataset.goto);scrollTo(0,0);}});
 let shown="over";
 function view(v){shown=v;const mine=hosts[cur].custom&&!hosts[cur].done;$("over").hidden=v!=="over";$("setup").hidden=v!=="setup";$("report").hidden=v!=="host"||mine;$("pending").hidden=v!=="host"||!mine;$("guest").hidden=v!=="guest";if(v==="guest")demoForm();$("events").hidden=v==="over"||v==="setup";

@@ -225,7 +225,7 @@ var demo = params.has("demo") ? (DEMOS.hasOwnProperty(params.get("demo")) ? para
 var event = null, cfg = null, steps = [], S = null;
 
 function list(a){ var s = {}; return (Array.isArray(a) ? a : []).map(function(x){ return String(x).trim(); }).filter(function(x){ var k = "_" + x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); }
-function fresh(){ return {step:0, spend:{}, keep:{}, better:[], much:{}, fixOther:false, fixText:"", nudged:false, mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
+function fresh(){ return {step:0, spend:{}, keep:{}, better:[], much:{}, ideas:false, order:[], fixText:"", nudged:false, mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
 function setup(){
   var ch = event.choices || {}, host = String(ch.host_name || "").trim();
   var parts = list(ch.spend).length ? list(ch.spend) : list(ch.moments);
@@ -302,8 +302,10 @@ var VIEWS = {
     return kick(NAMES.keep, COLORS[1]) + '<h2 tabindex="-1">Should ' + esc(cfg.host) + ' keep this for what they host next?</h2><p class="note">Swipe right to keep, left to rethink.</p><div id="deck"></div><div class="screen" id="kept" role="status"></div>';
   },
   better: function(){
-    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="betterQ">What would have made it better? Build up to 2.</h2><p class="note" id="betterLeft" role="status"></p><div class="lots" id="lots"></div><div class="chips better" id="fixes" role="group" aria-labelledby="betterQ"></div>' +
-      '<div class="line" id="fixLine" hidden><label class="sr" for="fixOther">Something else that would have made it better</label><input id="fixOther" type="text" maxlength="60" placeholder="What would have helped?" autocomplete="off" value="' + esc(S.fixText) + '"><button type="button" data-act="addfix">Add</button></div>';
+    // Own words come first. The host's ideas stay out of sight until a guest asks, so the list doesn't put answers in their head.
+    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="betterQ">What, if anything, would you change about ' + esc(event.name) + '?</h2><p class="note" id="betterLeft" role="status"></p>' +
+      '<div class="line" id="fixLine"><label class="sr" for="fixOther">Something you would change, in your own words</label><input id="fixOther" type="text" maxlength="120" placeholder="In your own words" autocomplete="off" value="' + esc(S.fixText) + '"><button type="button" data-act="addfix">Add</button></div>' +
+      '<div class="lots" id="lots" hidden></div><div class="chips better" id="fixes" role="group" aria-labelledby="betterQ"></div><button type="button" class="plain" id="ideasBtn" data-act="ideas" aria-controls="fixes"></button>';
   },
   mood: function(){
     return kick(NAMES.mood, COLORS[2]) + '<h2 tabindex="-1">How did ' + esc(event.name) + ' leave you feeling?</h2>' +
@@ -365,18 +367,21 @@ var PAINT = {
   better: function(){
     var had = document.activeElement && document.activeElement.getAttribute("data-v");
     var chip = function(o){ return '<button type="button" data-act="better" data-v="' + esc(o) + '" aria-pressed="' + (S.better.indexOf(o) > -1) + '">' + esc(o) + '</button>'; };
-    $("fixes").innerHTML = cfg.better.concat(S.better.filter(function(x){ return x !== AS_IS && cfg.better.indexOf(x) < 0; })).map(chip).join("") + '<button type="button" data-act="fixother" data-v="+other" aria-expanded="' + S.fixOther + '" aria-controls="fixLine">+ Something else</button>' + chip(AS_IS);
-    $("fixLine").hidden = !S.fixOther;
+    var ideas = S.ideas ? S.order : [], mine = realFixes().filter(function(x){ return ideas.indexOf(x) < 0; });
+    $("fixes").innerHTML = mine.concat(AS_IS, ideas).map(chip).join("");
+    $("fixLine").hidden = realFixes().length >= BETTER_MAX;
+    $("ideasBtn").textContent = S.ideas ? "Hide the ideas" : "Stuck? See a few ideas"; $("ideasBtn").setAttribute("aria-expanded", S.ideas);
     PAINT.lots();
     if (had) [].some.call($("main").querySelectorAll("[data-v]"), function(b){ if (b.getAttribute("data-v") === had) { b.focus({preventScroll:true}); return true; } });
   },
   // Two empty lots. Each fix becomes a building, and its height is how much it mattered. No floor is filled until the guest chooses one.
   lots: function(){
     var fixes = realFixes(), asIs = S.better.indexOf(AS_IS) > -1, key = JSON.stringify([asIs, fixes]);
+    $("lots").hidden = !asIs && !fixes.length;
     if ($("lots").getAttribute("data-key") !== key) {
       $("lots").setAttribute("data-key", key);
-      $("lots").innerHTML = asIs ? '<div class="lot solo"><span>Nothing to build. It worked as is.</span></div>' : [0,1].map(function(i){
-        var k = fixes[i]; if (!k) return '<div class="lot"><div class="bld empty"><span>' + (i ? "Room for one more" : "Your first building") + '</span></div></div>';
+      $("lots").innerHTML = asIs ? '<div class="lot solo"><span>Got it. It worked as is.</span></div>' : [0,1].map(function(i){
+        var k = fixes[i]; if (!k) return '<div class="lot"></div>';
         return '<div class="lot"><div class="bld drop" data-i="' + i + '" role="group" aria-label="How much did this affect your experience? ' + esc(k) + '">' + [2,1,0].map(function(l){ return '<button type="button" data-act="floor" data-l="' + l + '" aria-label="' + MUCH[l] + '"><i></i><i></i><i></i></button>'; }).join("") + '<em aria-hidden="true">&uarr;</em></div><p>' + esc(k) + '<span></span></p></div>'; }).join("");
     }
     $("lots").querySelectorAll("[data-act=floor]").forEach(function(b){
@@ -385,7 +390,7 @@ var PAINT = {
     });
     fixes.forEach(function(k, i){ var b = $("lots").querySelector('[data-i="' + i + '"]'); if (!b) return; b.classList.toggle("built", !!S.much[k]); b.parentNode.querySelector("p span").textContent = S.much[k] ? "Affected me " + S.much[k].toLowerCase() : ""; });
     $("betterLeft").classList.toggle("ask", !asIs && unbuilt().length > 0);
-    $("betterLeft").textContent = asIs ? "" : !fixes.length ? "Tap a fix to start building." : unbuilt().length ? (unbuilt().length > 1 ? "How much did each of these affect your experience? Drag each building up to show it." : "How much did this affect your experience? Drag the building up to show it.") : fixes.length < BETTER_MAX ? "You can build one more." : "That\'s 2. To swap one, tap it below.";
+    $("betterLeft").textContent = asIs ? "" : !fixes.length ? "Name up to 2 things, or none." : unbuilt().length ? (unbuilt().length > 1 ? "How much did each of these affect your experience? Drag each building up to show it." : "How much did this affect your experience? Drag the building up to show it.") : fixes.length < BETTER_MAX ? "You can add one more, or go on." : "That\'s 2. To swap one, tap it below.";
   },
   mood: function(){
     var w = WORDS[Math.min(4, Math.floor(S.mood / 20))];
@@ -431,7 +436,7 @@ function persist(){ if (ipad || demo || at() === "thanks" || S.step === 0) retur
 
 function next(){
   if (at() === "better") {
-    if (S.fixOther && S.fixText.trim()) addFix();
+    if (S.fixText.trim()) addFix();
     // One reminder to build, then they can move on.
     if (unbuilt().length && !S.nudged) {
       S.nudged = true; PAINT.lots(); showLots();
@@ -450,6 +455,8 @@ function addOther(){
   S.otherText = ""; S.other = false; $("bagOther").value = "";
   if (S.bag.indexOf(t) < 0) pack(t); else PAINT.bag();
 }
+// Each guest sees the ideas in a different order, so the first one on the list gets no head start.
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 // Up to 2 fixes. "Nothing, it worked as is" stands on its own.
 // Small phones: bring the buildings into view
 function showLots(){ var m = $("main"), l = $("lots").getBoundingClientRect(), v = m.getBoundingClientRect(); if (l.bottom > v.bottom) m.scrollTop += l.bottom - v.bottom + 8; else if (l.top < v.top + 30) m.scrollTop += l.top - v.top - 30; }
@@ -461,7 +468,7 @@ function setFloor(i, l){
 function pickFix(k){
   var was = S.better.length;
   if (S.better.indexOf(k) > -1) { S.better = S.better.filter(function(x){ return x !== k; }); delete S.much[k]; }
-  else if (k === AS_IS) { S.better = [k]; S.much = {}; S.fixOther = false; S.fixText = ""; $("fixOther").value = ""; }
+  else if (k === AS_IS) { S.better = [k]; S.much = {}; S.fixText = ""; $("fixOther").value = ""; }
   else { if (realFixes().length >= BETTER_MAX) return; S.better = realFixes().concat(k); }
   PAINT.better(); if (!was) bump(1); else paintCity();
   if (S.better.indexOf(k) > -1 && k !== AS_IS) showLots();
@@ -470,7 +477,7 @@ function addFix(){
   var t = S.fixText.trim(); if (!t || realFixes().length >= BETTER_MAX) return;
   var same = cfg.better.concat(S.better, AS_IS).find(function(x){ return x.toLowerCase() === t.toLowerCase(); });
   if (same) t = same;
-  S.fixText = ""; S.fixOther = false; $("fixOther").value = "";
+  S.fixText = ""; $("fixOther").value = "";
   if (S.better.indexOf(t) < 0) pickFix(t); else PAINT.better();
 }
 function pack(v){
@@ -503,7 +510,7 @@ $("main").addEventListener("click", function(e){
   else if (act === "better") { pickFix(b.getAttribute("data-v")); persist(); }
   else if (act === "talk") talk();
   else if (act === "floor") setFloor(+b.closest(".bld").getAttribute("data-i"), +b.getAttribute("data-l"));
-  else if (act === "fixother") { S.fixOther = !S.fixOther; PAINT.better(); if (S.fixOther) $("fixOther").focus(); }
+  else if (act === "ideas") { S.ideas = !S.ideas; if (!S.order.length) S.order = shuffle(cfg.better); PAINT.better(); persist(); }
   else if (act === "addfix") { addFix(); persist(); }
   else if (act === "pack") { pack(b.getAttribute("data-v")); persist(); }
   else if (act === "other") { S.other = !S.other; PAINT.bag(); if (S.other) $("bagOther").focus(); }

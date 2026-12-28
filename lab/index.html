@@ -106,7 +106,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .chips.better button[aria-pressed=true]{background:#FFC53D}
 .note.ask{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
 .lots{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:0 10px;position:relative}
-.lots::before{content:"";position:absolute;left:0;right:0;top:138px;height:3px;border-radius:2px;background:var(--ink)}
+.lots::before{content:"";position:absolute;left:0;right:0;top:224px;height:3px;border-radius:2px;background:var(--ink)}
+.lots.asis::before{top:138px}
 .lot{min-width:0;text-align:center}.lot p{margin-top:12px;font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 .lot p span{display:block;min-height:20px;margin-top:2px;font:800 14px/20px var(--display)}
 .bld{position:relative;width:104px;height:138px;margin:0 auto;display:grid;grid-template-rows:repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
@@ -122,8 +123,18 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .bld em{position:absolute;left:50%;bottom:3px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 20px var(--text);pointer-events:none;animation:lift 1.4s var(--ease) infinite}
 .bld.built em{display:none}
 @keyframes lift{0%,100%{transform:none}50%{transform:translateY(-12px)}}
-.bld.empty{display:grid;grid-template-rows:1fr;place-items:end center;cursor:auto;touch-action:auto}
-.bld.empty{width:auto}.bld.empty span{width:100%;height:42px;display:grid;place-items:center;border:1.5px dashed var(--back);border-bottom:0;border-radius:8px 8px 0 0;font-size:13px;color:var(--mid)}
+/* the guest's sign, on two posts above its building */
+.sign{position:relative;height:78px;margin-bottom:8px;border-radius:12px;display:grid;place-items:center}
+.sign.up{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);padding:6px 24px 6px 10px}
+.sign.up::after,.sign.write::after{content:"";position:absolute;top:100%;left:50%;width:44px;height:8px;margin-left:-22px;border:solid var(--ink);border-width:0 3px}
+.sign b{font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;max-height:66px;overflow:auto}
+.sign textarea{height:78px;min-height:0;padding:8px 10px;resize:none;font-weight:600;line-height:1.3;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink)}
+.sign .off{position:absolute;top:-10px;right:-10px;width:44px;height:44px;background:none;font-size:18px;color:var(--mid)}
+.bld.plot{cursor:auto;touch-action:auto;grid-template-rows:1fr}
+.bld.plot button{align-items:center;padding:0;font-size:14px;font-weight:700;line-height:1.25}
+.bld.plot button u{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font:500 28px/1 var(--text);text-decoration:none}
+.bld.plot .hang{position:absolute;left:8px;right:8px;bottom:14px;min-height:48px;border-radius:12px;background:var(--ink);color:#fff}
+.bld.plot.later{opacity:.45}
 .lot.solo{grid-column:1/-1;height:141px;display:grid;place-items:center;font:700 18px/1.2 var(--display)}
 .chips.own button[aria-pressed=true]{background:var(--ink);color:#fff}
 .line{display:flex;gap:8px}
@@ -152,7 +163,7 @@ textarea{padding:14px;min-height:120px;resize:vertical}
 .join input{background:var(--bg);flex:1 1 200px}.join .line{flex-wrap:wrap}.join .line button{flex:1 0 auto}
 .join .ok{font-size:15px;font-weight:600;color:var(--ink)}
 .join .err:empty{display:none}.join .err{color:#A3213D;font-weight:600}
-@media(max-width:359px){h1{font-size:36px}.bld{height:114px}.lots::before{top:114px}.lot.solo{height:117px}textarea{height:78px;min-height:78px}}
+@media(max-width:359px){h1{font-size:36px}.bld{height:114px}.lots::before{top:200px}.lots.asis::before{top:114px}.lot.solo{height:117px}textarea{height:78px;min-height:78px}}
 
 .nav{display:flex;align-items:center;gap:10px;flex:none;padding:12px 20px max(22px,env(safe-area-inset-bottom));border-top:1px solid rgba(22,19,28,.08)}
 .nav button{height:52px;border-radius:16px}
@@ -225,7 +236,7 @@ var demo = params.has("demo") ? (DEMOS.hasOwnProperty(params.get("demo")) ? para
 var event = null, cfg = null, steps = [], S = null;
 
 function list(a){ var s = {}; return (Array.isArray(a) ? a : []).map(function(x){ return String(x).trim(); }).filter(function(x){ var k = "_" + x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); }
-function fresh(){ return {step:0, spend:{}, keep:{}, better:[], much:{}, ideas:false, order:[], fixText:"", nudged:false, mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
+function fresh(){ return {step:0, spend:{}, keep:{}, better:[], much:{}, draft:false, ideas:false, order:[], fixText:"", nudged:false, mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
 function setup(){
   var ch = event.choices || {}, host = String(ch.host_name || "").trim();
   var parts = list(ch.spend).length ? list(ch.spend) : list(ch.moments);
@@ -302,10 +313,9 @@ var VIEWS = {
     return kick(NAMES.keep, COLORS[1]) + '<h2 tabindex="-1">Should ' + esc(cfg.host) + ' keep this for what they host next?</h2><p class="note">Swipe right to keep, left to rethink.</p><div id="deck"></div><div class="screen" id="kept" role="status"></div>';
   },
   better: function(){
-    // Own words come first. The host's ideas stay out of sight until a guest asks, so the list doesn't put answers in their head.
-    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="betterQ">What, if anything, would you change about ' + esc(event.name) + '?</h2><p class="note" id="betterLeft" role="status"></p>' +
-      '<div class="line" id="fixLine"><label class="sr" for="fixOther">Something you would change, in your own words</label><input id="fixOther" type="text" maxlength="120" placeholder="In your own words" autocomplete="off" value="' + esc(S.fixText) + '"><button type="button" data-act="addfix">Add</button></div>' +
-      '<div class="lots" id="lots" hidden></div><div class="chips better" id="fixes" role="group" aria-labelledby="betterQ"></div><button type="button" class="plain" id="ideasBtn" data-act="ideas" aria-controls="fixes"></button>';
+    // Guests write the signs, so every idea starts with them. The host's list stays out of sight until a guest asks for it.
+    return kick(NAMES.better, COLORS[1]) + '<h2 tabindex="-1" id="betterQ">You\'re the host now. What would you do differently?</h2><p class="note" id="betterLeft" role="status"></p>' +
+      '<div class="lots" id="lots"></div><div class="chips better" id="fixes" role="group" aria-labelledby="betterQ"></div><button type="button" class="plain" id="ideasBtn" data-act="ideas" aria-controls="fixes"></button>';
   },
   mood: function(){
     return kick(NAMES.mood, COLORS[2]) + '<h2 tabindex="-1">How did ' + esc(event.name) + ' leave you feeling?</h2>' +
@@ -367,22 +377,22 @@ var PAINT = {
   better: function(){
     var had = document.activeElement && document.activeElement.getAttribute("data-v");
     var chip = function(o){ return '<button type="button" data-act="better" data-v="' + esc(o) + '" aria-pressed="' + (S.better.indexOf(o) > -1) + '">' + esc(o) + '</button>'; };
-    var ideas = S.ideas ? S.order : [], mine = realFixes().filter(function(x){ return ideas.indexOf(x) < 0; });
-    $("fixes").innerHTML = mine.concat(AS_IS, ideas).map(chip).join("");
-    $("fixLine").hidden = realFixes().length >= BETTER_MAX;
+    $("fixes").innerHTML = [AS_IS].concat(S.ideas ? S.order : []).map(chip).join("");
     $("ideasBtn").textContent = S.ideas ? "Hide the ideas" : "Stuck? See a few ideas"; $("ideasBtn").setAttribute("aria-expanded", S.ideas);
     PAINT.lots();
     if (had) [].some.call($("main").querySelectorAll("[data-v]"), function(b){ if (b.getAttribute("data-v") === had) { b.focus({preventScroll:true}); return true; } });
   },
-  // Two empty lots. Each fix becomes a building, and its height is how much it mattered. No floor is filled until the guest chooses one.
+  // Two empty lots. A guest taps one, writes its sign, and it becomes a building, and its height is how much it mattered. No floor is filled until the guest chooses one.
   lots: function(){
-    var fixes = realFixes(), asIs = S.better.indexOf(AS_IS) > -1, key = JSON.stringify([asIs, fixes]);
-    $("lots").hidden = !asIs && !fixes.length;
+    var fixes = realFixes(), asIs = S.better.indexOf(AS_IS) > -1, key = JSON.stringify([asIs, fixes, S.draft]);
+    $("lots").classList.toggle("asis", asIs);
     if ($("lots").getAttribute("data-key") !== key) {
       $("lots").setAttribute("data-key", key);
-      $("lots").innerHTML = asIs ? '<div class="lot solo"><span>Got it. It worked as is.</span></div>' : [0,1].map(function(i){
-        var k = fixes[i]; if (!k) return '<div class="lot"></div>';
-        return '<div class="lot"><div class="bld drop" data-i="' + i + '" role="group" aria-label="How much did this affect your experience? ' + esc(k) + '">' + [2,1,0].map(function(l){ return '<button type="button" data-act="floor" data-l="' + l + '" aria-label="' + MUCH[l] + '"><i></i><i></i><i></i></button>'; }).join("") + '<em aria-hidden="true">&uarr;</em></div><p>' + esc(k) + '<span></span></p></div>'; }).join("");
+      $("lots").innerHTML = asIs ? '<div class="lot solo"><span>The city stays just as it is.</span></div>' : [0,1].map(function(i){
+        var k = fixes[i], next = i === fixes.length;
+        if (!k && next && S.draft) return '<div class="lot"><div class="sign write drop"><label class="sr" for="fixOther">Your sign: what you would do differently</label><textarea id="fixOther" maxlength="100" placeholder="Write your sign" autocomplete="off" enterkeyhint="done">' + esc(S.fixText) + '</textarea></div><div class="bld plot"><button type="button" class="hang" data-act="addfix">Put it up</button></div></div>';
+        if (!k) return '<div class="lot"><div class="sign"></div><div class="bld plot' + (next ? '"><button type="button" data-act="plot" aria-label="Build something here"><u aria-hidden="true">+</u></button>' : ' later">') + '</div></div>';
+        return '<div class="lot"><div class="sign up drop"><b>' + esc(k) + '</b><button type="button" class="off" data-act="better" data-v="' + esc(k) + '" aria-label="Take down ' + esc(k) + '">&times;</button></div><div class="bld" data-i="' + i + '" role="group" aria-label="How much did this affect your experience? ' + esc(k) + '">' + [2,1,0].map(function(l){ return '<button type="button" data-act="floor" data-l="' + l + '" aria-label="' + MUCH[l] + '"><i></i><i></i><i></i></button>'; }).join("") + '<em aria-hidden="true">&uarr;</em></div><p><span></span></p></div>'; }).join("");
     }
     $("lots").querySelectorAll("[data-act=floor]").forEach(function(b){
       var at = MUCH.indexOf(S.much[fixes[+b.closest(".bld").getAttribute("data-i")]]), l = +b.getAttribute("data-l");
@@ -390,7 +400,7 @@ var PAINT = {
     });
     fixes.forEach(function(k, i){ var b = $("lots").querySelector('[data-i="' + i + '"]'); if (!b) return; b.classList.toggle("built", !!S.much[k]); b.parentNode.querySelector("p span").textContent = S.much[k] ? "Affected me " + S.much[k].toLowerCase() : ""; });
     $("betterLeft").classList.toggle("ask", !asIs && unbuilt().length > 0);
-    $("betterLeft").textContent = asIs ? "" : !fixes.length ? "Name up to 2 things, or none." : unbuilt().length ? (unbuilt().length > 1 ? "How much did each of these affect your experience? Drag each building up to show it." : "How much did this affect your experience? Drag the building up to show it.") : fixes.length < BETTER_MAX ? "You can add one more, or go on." : "That\'s 2. To swap one, tap it below.";
+    $("betterLeft").textContent = asIs ? "" : !fixes.length ? S.draft ? "Say it your way." : "Tap + to build your idea. There\'s room for 2." : unbuilt().length ? (unbuilt().length > 1 ? "How much did each of these affect your experience? Drag each building up to show it." : "How much did this affect your experience? Drag the building up to show it.") : fixes.length < BETTER_MAX ? S.draft ? "Say it your way." : "There\'s room for one more, if you have one." : "Your city is built.";
   },
   mood: function(){
     var w = WORDS[Math.min(4, Math.floor(S.mood / 20))];
@@ -468,16 +478,16 @@ function setFloor(i, l){
 function pickFix(k){
   var was = S.better.length;
   if (S.better.indexOf(k) > -1) { S.better = S.better.filter(function(x){ return x !== k; }); delete S.much[k]; }
-  else if (k === AS_IS) { S.better = [k]; S.much = {}; S.fixText = ""; $("fixOther").value = ""; }
-  else { if (realFixes().length >= BETTER_MAX) return; S.better = realFixes().concat(k); }
+  else if (k === AS_IS) { S.better = [k]; S.much = {}; S.fixText = ""; S.draft = false; }
+  else { if (realFixes().length >= BETTER_MAX) return; S.better = realFixes().concat(k); S.draft = false; }
   PAINT.better(); if (!was) bump(1); else paintCity();
   if (S.better.indexOf(k) > -1 && k !== AS_IS) showLots();
 }
 function addFix(){
-  var t = S.fixText.trim(); if (!t || realFixes().length >= BETTER_MAX) return;
+  var t = S.fixText.trim().replace(/\s+/g, " "); if (!t || realFixes().length >= BETTER_MAX) return;
   var same = cfg.better.concat(S.better, AS_IS).find(function(x){ return x.toLowerCase() === t.toLowerCase(); });
   if (same) t = same;
-  S.fixText = ""; $("fixOther").value = "";
+  S.fixText = ""; S.draft = false;
   if (S.better.indexOf(t) < 0) pickFix(t); else PAINT.better();
 }
 function pack(v){
@@ -511,6 +521,7 @@ $("main").addEventListener("click", function(e){
   else if (act === "talk") talk();
   else if (act === "floor") setFloor(+b.closest(".bld").getAttribute("data-i"), +b.getAttribute("data-l"));
   else if (act === "ideas") { S.ideas = !S.ideas; if (!S.order.length) S.order = shuffle(cfg.better); PAINT.better(); persist(); }
+  else if (act === "plot") { S.better = realFixes(); S.draft = true; PAINT.better(); showLots(); $("fixOther").focus({preventScroll:true}); persist(); }
   else if (act === "addfix") { addFix(); persist(); }
   else if (act === "pack") { pack(b.getAttribute("data-v")); persist(); }
   else if (act === "other") { S.other = !S.other; PAINT.bag(); if (S.other) $("bagOther").focus(); }

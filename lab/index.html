@@ -104,25 +104,22 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .chips button{min-height:44px;padding:8px 14px;border-radius:14px;font-size:14px;font-weight:500;text-align:left;overflow-wrap:anywhere;background:#fff;box-shadow:inset 0 0 0 1px rgba(22,19,28,.1)}
 .chips button[aria-pressed=true],.chips button[aria-expanded=true]{background:var(--blue);box-shadow:none}
 .chips.better button[aria-pressed=true]{background:#FFC53D}
-.note.ask{font-size:16px;font-weight:700;line-height:1.35;color:var(--ink)}
 .lots{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:0 10px;position:relative}
 .lots::before{content:"";position:absolute;left:0;right:0;top:224px;height:3px;border-radius:2px;background:var(--ink)}
 .lots.asis::before{top:138px}
-.lot{min-width:0;text-align:center}.lot p{margin-top:12px;font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.lot p span{display:block;min-height:20px;margin-top:2px;font:800 14px/20px var(--display)}
-.bld{position:relative;width:104px;height:138px;margin:0 auto;display:grid;grid-template-rows:repeat(3,1fr);touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+.lot{min-width:0;text-align:center}.bld{position:relative;width:104px;height:138px;margin:0 auto;display:grid;grid-template-rows:repeat(3,1fr)}
 .bld:not(.empty)::before{content:"";position:absolute;inset:0;border:2px dashed var(--back);border-bottom:0;border-radius:52px 52px 0 0}
 .lot+.lot .bld:not(.empty)::before{border-radius:8px 8px 0 0}
-.bld button{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 0 12px;background:transparent;transition:background .25s var(--ease)}
+.bld button{position:relative;display:flex;justify-content:center;background:transparent}
 .bld button:active{transform:none}
-.bld button i{width:13px;height:17px;border-radius:3px;background:var(--track);transition:background .25s var(--ease)}
-.bld button.on{background:var(--yellow)}.lot+.lot .bld button.on{background:var(--orange)}.bld button.on i{background:#FFF6DC}
-.bld button.top{border-radius:52px 52px 0 0}.lot+.lot .bld button.top{border-radius:0;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
-.bld button.top i{height:13px}
-.bld button.on:not(.top){margin-top:-1px}
-.bld em{position:absolute;left:50%;bottom:3px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 20px var(--text);pointer-events:none;animation:lift 1.4s var(--ease) infinite}
-.bld.built em{display:none}
-@keyframes lift{0%,100%{transform:none}50%{transform:translateY(-12px)}}
+.bld>span{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:0 0 12px;background:var(--yellow)}
+.bld>span+span{margin-top:-1px}
+.lot+.lot .bld>span{background:var(--orange)}
+.bld>span i{width:13px;height:17px;border-radius:3px;background:#FFF6DC}
+.bld>span:first-child{border-radius:52px 52px 0 0}.lot+.lot .bld>span:first-child{border-radius:0;clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%)}
+.bld>span:first-child i{height:13px}
+.bld.rising{animation:build .9s steps(3,end) .15s both}
+@keyframes build{from{clip-path:inset(100% -2px 0)}to{clip-path:inset(0 -2px)}}
 /* the guest's sign, on two posts above its building */
 .sign{position:relative;height:78px;margin-bottom:8px;border-radius:12px;display:grid;place-items:center}
 .sign.up{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);padding:6px 24px 6px 10px}
@@ -130,7 +127,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink)}
 .sign b{font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere;max-height:66px;overflow:auto}
 .sign textarea{height:78px;min-height:0;padding:8px 10px;resize:none;font-weight:600;line-height:1.3;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink)}
 .sign .off{position:absolute;top:-10px;right:-10px;width:44px;height:44px;background:none;font-size:18px;color:var(--mid)}
-.bld.plot{cursor:auto;touch-action:auto;grid-template-rows:1fr}
+.bld.plot{grid-template-rows:1fr}
 .bld.plot button{align-items:center;padding:0;font-size:14px;font-weight:700;line-height:1.25}
 .bld.plot button u{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font:500 28px/1 var(--text);text-decoration:none}
 .bld.plot .hang{position:absolute;left:8px;right:8px;bottom:14px;min-height:48px;border-radius:12px;background:var(--ink);color:#fff}
@@ -218,7 +215,6 @@ var COLORS = ["#FF8A3D","#FFC53D","#3DB5A6","#8E8BFF","#FF5C7A"];
 var SWIPES = 5, BAG_MAX = 3, BETTER_MAX = 2;
 // Guests who have nothing to change say so, which is different from skipping the question.
 var AS_IS = "Nothing, it worked as is";
-var MUCH = ["A little","Quite a bit","A lot"];
 var WORDS = ["Like an outsider","Still warming up","Comfortable","Connected","Like family"];
 // Used when an event has no bag list of its own. The setup page keeps the same list.
 var BAG = ["A new friend","A work connection","A sense of belonging","A good laugh","A full belly","A recipe","A new skill","An idea","Inspiration","A new perspective","A business card","A brand I want to support","A playlist","Time for myself","Something to tell a friend about","A reason to come back"];
@@ -236,7 +232,7 @@ var demo = params.has("demo") ? (DEMOS.hasOwnProperty(params.get("demo")) ? para
 var event = null, cfg = null, steps = [], S = null;
 
 function list(a){ var s = {}; return (Array.isArray(a) ? a : []).map(function(x){ return String(x).trim(); }).filter(function(x){ var k = "_" + x.toLowerCase(); if (!x || s[k]) return false; s[k] = 1; return true; }); }
-function fresh(){ return {step:0, spend:{}, keep:{}, better:[], much:{}, draft:false, ideas:false, order:[], fixText:"", nudged:false, mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
+function fresh(){ return {step:0, spend:{}, keep:{}, better:[], draft:false, ideas:false, order:[], fixText:"", mood:50, moodSet:false, bag:[], other:false, otherText:"", own:[], ownText:"", message:"", email:"", joined:false}; }
 function setup(){
   var ch = event.choices || {}, host = String(ch.host_name || "").trim();
   var parts = list(ch.spend).length ? list(ch.spend) : list(ch.moments);
@@ -382,7 +378,7 @@ var PAINT = {
     PAINT.lots();
     if (had) [].some.call($("main").querySelectorAll("[data-v]"), function(b){ if (b.getAttribute("data-v") === had) { b.focus({preventScroll:true}); return true; } });
   },
-  // Two empty lots. A guest taps one, writes its sign, and it becomes a building, and its height is how much it mattered. No floor is filled until the guest chooses one.
+  // Two empty lots. A guest taps one, writes its sign, and a building rises under it. Writing it down already says it mattered, so guests are never asked how much.
   lots: function(){
     var fixes = realFixes(), asIs = S.better.indexOf(AS_IS) > -1, key = JSON.stringify([asIs, fixes, S.draft]);
     $("lots").classList.toggle("asis", asIs);
@@ -392,15 +388,10 @@ var PAINT = {
         var k = fixes[i], next = i === fixes.length;
         if (!k && next && S.draft) return '<div class="lot"><div class="sign write drop"><label class="sr" for="fixOther">Your sign: what you would do differently</label><textarea id="fixOther" maxlength="100" placeholder="Write your sign" autocomplete="off" enterkeyhint="done">' + esc(S.fixText) + '</textarea></div><div class="bld plot"><button type="button" class="hang" data-act="addfix">Put it up</button></div></div>';
         if (!k) return '<div class="lot"><div class="sign"></div><div class="bld plot' + (next ? '"><button type="button" data-act="plot" aria-label="Build something here"><u aria-hidden="true">+</u></button>' : ' later">') + '</div></div>';
-        return '<div class="lot"><div class="sign up drop"><b>' + esc(k) + '</b><button type="button" class="off" data-act="better" data-v="' + esc(k) + '" aria-label="Take down ' + esc(k) + '">&times;</button></div><div class="bld" data-i="' + i + '" role="group" aria-label="How much did this affect your experience? ' + esc(k) + '">' + [2,1,0].map(function(l){ return '<button type="button" data-act="floor" data-l="' + l + '" aria-label="' + MUCH[l] + '"><i></i><i></i><i></i></button>'; }).join("") + '<em aria-hidden="true">&uarr;</em></div><p><span></span></p></div>'; }).join("");
+        return '<div class="lot"><div class="sign up' + (k === risen ? " drop" : "") + '"><b>' + esc(k) + '</b><button type="button" class="off" data-act="better" data-v="' + esc(k) + '" aria-label="Take down ' + esc(k) + '">&times;</button></div><div class="bld' + (k === risen ? " rising" : "") + '" aria-hidden="true">' + new Array(4).join("<span><i></i><i></i><i></i></span>") + '</div></div>'; }).join("");
+      risen = "";
     }
-    $("lots").querySelectorAll("[data-act=floor]").forEach(function(b){
-      var at = MUCH.indexOf(S.much[fixes[+b.closest(".bld").getAttribute("data-i")]]), l = +b.getAttribute("data-l");
-      b.classList.toggle("on", l <= at); b.classList.toggle("top", l === at); b.setAttribute("aria-pressed", l === at);
-    });
-    fixes.forEach(function(k, i){ var b = $("lots").querySelector('[data-i="' + i + '"]'); if (!b) return; b.classList.toggle("built", !!S.much[k]); b.parentNode.querySelector("p span").textContent = S.much[k] ? "Affected me " + S.much[k].toLowerCase() : ""; });
-    $("betterLeft").classList.toggle("ask", !asIs && unbuilt().length > 0);
-    $("betterLeft").textContent = asIs ? "" : !fixes.length ? S.draft ? "Say it your way." : "Tap + to build your idea. There\'s room for 2." : unbuilt().length ? (unbuilt().length > 1 ? "How much did each of these affect your experience? Drag each building up to show it." : "How much did this affect your experience? Drag the building up to show it.") : fixes.length < BETTER_MAX ? S.draft ? "Say it your way." : "There\'s room for one more, if you have one." : "Your city is built.";
+    $("betterLeft").textContent = asIs ? "" : !fixes.length ? S.draft ? "Say it your way." : "Tap + to build your idea. There\'s room for 2." : fixes.length < BETTER_MAX ? S.draft ? "Say it your way." : "There\'s room for one more, if you have one." : "Your city is built.";
   },
   mood: function(){
     var w = WORDS[Math.min(4, Math.floor(S.mood / 20))];
@@ -447,12 +438,6 @@ function persist(){ if (ipad || demo || at() === "thanks" || S.step === 0) retur
 function next(){
   if (at() === "better") {
     if (S.fixText.trim()) addFix();
-    // One reminder to build, then they can move on.
-    if (unbuilt().length && !S.nudged) {
-      S.nudged = true; PAINT.lots(); showLots();
-      realFixes().forEach(function(k, i){ var el = $("lots").querySelector('[data-i="' + i + '"]'); if (!S.much[k] && !calm() && el.animate) el.animate([{transform:"none"},{transform:"translateY(-8px)"},{transform:"none"},{transform:"translateY(-4px)"},{transform:"none"}], {duration:600, easing:"ease-in-out"}); });
-      return;
-    }
   }
   if (at() === "bag" && S.other && S.otherText.trim()) addOther();
   if (at() === "message") return submit();
@@ -470,16 +455,12 @@ function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var 
 // Up to 2 fixes. "Nothing, it worked as is" stands on its own.
 // Small phones: bring the buildings into view
 function showLots(){ var m = $("main"), l = $("lots").getBoundingClientRect(), v = m.getBoundingClientRect(); if (l.bottom > v.bottom) m.scrollTop += l.bottom - v.bottom + 8; else if (l.top < v.top + 30) m.scrollTop += l.top - v.top - 30; }
-function unbuilt(){ return realFixes().filter(function(k){ return !S.much[k]; }); }
-function setFloor(i, l){
-  var k = realFixes()[i]; if (!k || S.much[k] === MUCH[l]) return;
-  S.much[k] = MUCH[l]; PAINT.lots(); persist();
-}
+var risen = ""; // the building going up right now
 function pickFix(k){
   var was = S.better.length;
-  if (S.better.indexOf(k) > -1) { S.better = S.better.filter(function(x){ return x !== k; }); delete S.much[k]; }
-  else if (k === AS_IS) { S.better = [k]; S.much = {}; S.fixText = ""; S.draft = false; }
-  else { if (realFixes().length >= BETTER_MAX) return; S.better = realFixes().concat(k); S.draft = false; }
+  if (S.better.indexOf(k) > -1) { S.better = S.better.filter(function(x){ return x !== k; }); }
+  else if (k === AS_IS) { S.better = [k]; S.fixText = ""; S.draft = false; }
+  else { if (realFixes().length >= BETTER_MAX) return; S.better = realFixes().concat(k); S.draft = false; risen = k; }
   PAINT.better(); if (!was) bump(1); else paintCity();
   if (S.better.indexOf(k) > -1 && k !== AS_IS) showLots();
 }
@@ -519,7 +500,6 @@ $("main").addEventListener("click", function(e){
   else if (act === "keep" || act === "rethink") verdict(act, true);
   else if (act === "better") { pickFix(b.getAttribute("data-v")); persist(); }
   else if (act === "talk") talk();
-  else if (act === "floor") setFloor(+b.closest(".bld").getAttribute("data-i"), +b.getAttribute("data-l"));
   else if (act === "ideas") { S.ideas = !S.ideas; if (!S.order.length) S.order = shuffle(cfg.better); PAINT.better(); persist(); }
   else if (act === "plot") { S.better = realFixes(); S.draft = true; PAINT.better(); showLots(); $("fixOther").focus({preventScroll:true}); persist(); }
   else if (act === "addfix") { addFix(); persist(); }
@@ -552,13 +532,6 @@ $("main").addEventListener("keydown", function(e){ if (e.key === "Enter" && e.ta
 $("main").addEventListener("submit", function(e){ e.preventDefault(); if (e.target.id === "join") join(); });
 $("prev").addEventListener("click", function(){ go(S.step - 1); });
 $("next").addEventListener("click", next);
-
-// Building up a fix
-var rise = null;
-function riseTo(e){ var b = $("lots") && $("lots").querySelector('[data-i="' + rise.i + '"]'); if (!b) return; var q = b.getBoundingClientRect(); setFloor(rise.i, Math.max(0, Math.min(2, Math.ceil((q.bottom - e.clientY) / q.height * 3) - 1))); }
-$("main").addEventListener("pointerdown", function(e){ var b = e.target.closest(".bld[data-i]"); if (!b || rise) return; rise = {id:e.pointerId, i:+b.getAttribute("data-i")}; riseTo(e); });
-document.addEventListener("pointermove", function(e){ if (rise && e.pointerId === rise.id) riseTo(e); });
-["pointerup","pointercancel"].forEach(function(t){ document.addEventListener(t, function(e){ if (rise && e.pointerId === rise.id) rise = null; }); });
 
 // Talking instead of typing. The phone or browser turns speech into words in the box, and no recording reaches us.
 var TALK_NOTE = "Your phone or browser turns what you say into text. We only get the words, never a recording.";
@@ -656,7 +629,6 @@ function collect(){
   cfg.cards.forEach(function(k){ if (S.keep[k]) a.keep[k] = S.keep[k]; });
   var better = S.better.filter(function(x){ return x === AS_IS || cfg.better.indexOf(x) > -1; }); if (better.length) a.better = better;
   var ownFix = realFixes().filter(function(x){ return cfg.better.indexOf(x) < 0; }).join("; "); if (ownFix) a.better_other = ownFix;
-  realFixes().forEach(function(k){ if (S.much[k]) (a.better_much = a.better_much || {})[k] = S.much[k]; });
   var other = S.bag.filter(function(x){ return cfg.bag.indexOf(x) < 0; }).join("; "); if (other) a.bag_other = other;
   if (cfg.ownOpts.length) { if (S.own.length) a.own_answer = cfg.ownMulti ? S.own : S.own[0]; } else if (S.ownText.trim()) a.own_answer = S.ownText.trim();
   if (S.message.trim()) a.message = S.message.trim();
@@ -679,7 +651,7 @@ function join(){
 }
 
 // Shared device: many guests. Each guest starts clean, and an idle activity clears itself.
-function freshStart(){ S = fresh(); drag = rise = null; go(0); }
+function freshStart(){ S = fresh(); drag = null; go(0); }
 var lastTouch = Date.now();
 if (ipad) {
   ["pointerdown","keydown","input"].forEach(function(t){ document.addEventListener(t, function(){ lastTouch = Date.now(); }, true); });

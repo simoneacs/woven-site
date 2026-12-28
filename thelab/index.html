@@ -1036,16 +1036,16 @@ var raf=0;addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame
 </footer>
 <script>
 // The three samples use only what the activity asks: swipes, keep or rethink, make it better, the dial, the bag and messages.
-// swipes: [part, swipes given, cost or null]. keep: [card, keep, rethink]. better: [fix, guests who chose it, [a little, quite a bit, a lot]], up to 2 each, "worked as is" last. felt: guests on the family half of the dial.
+// swipes: [part, swipes given, cost or null]. keep: [card, keep, rethink]. better: [fix, guests who chose it] (older reports add [a little, quite a bit, a lot]), up to 2 each, "worked as is" last. felt: guests on the family half of the dial.
 const hosts=[
 {v2:true,name:"Harbor & Fig Dinner",c:"#1F4B63",t:"#EAF1F5",meta:"Recurring community dinner · 24 of 40 guests answered (60%)",n:24,
  bottom:"Guests valued the conversation most. What they wanted most was food served sooner.",
  goals:[["Guests meet someone new",14,"left with a new friend"],["Guests want to come back",13,"left with a reason to come back"]],
  swipes:[["The conversation",36,null],["The chef's menu",34,900],["The people",26,null],["The space",14,600],["The DJ",10,300]],
- keep:[["The family-style menu",20,4],["Seating with strangers",17,7],["The start time",15,9],["The DJ's set",10,14]],better:[["Food served sooner",13,[1,3,9]],["Better sound at the back",6,[2,3,1]],["More time to talk",5,[3,1,1]],["Help meeting people",4,[2,2,0]],["Nothing, it worked as is",5]],
+ keep:[["The family-style menu",20,4],["Seating with strangers",17,7],["The start time",15,9],["The DJ's set",10,14]],better:[["Food served sooner",13],["Better sound at the back",6],["More time to talk",5],["Help meeting people",4],["Nothing, it worked as is",5]],
  timing:{label:"Food",planned:"7:00 PM",actual:"7:50 PM",says:"50 minutes late"},gap:{fix:"Food served sooner",up:7,n:13,restUp:11,restN:11},felt:18,
  bag:[["A new friend",14],["A reason to come back",13],["A sense of belonging",11],["A full belly",10],["A good laugh",8]],
- plan:[["Give guests something while they wait","13 of 24 wanted food served sooner, and 9 said it affected them a lot","Have a snack, a drink or an activity ready before the main part starts.","Low cost","Fewer than a third ask for it"],
+ plan:[["Give guests something while they wait","13 of 24 wanted food served sooner","Have a snack, a drink or an activity ready before the main part starts.","Low cost","Fewer than a third ask for it"],
   ["Time the entertainment","14 of 24 would rethink the DJ's set","Start music or a performance after guests have settled in and had time to talk.","No cost","More than half would keep it"],
   ["Help guests start talking","14 of 24 left with a new friend","Give people an easy question to ask each other, on a card, a sign or a name tag.","Low cost","More than 6 in 10 leave with a new friend"]],
  themes:[["Shared tables made talking easy",9],["Long wait before the first course",7],["Sound was weak at the back",4]],
@@ -1056,10 +1056,10 @@ const hosts=[
  bottom:"The DJ set carried the night. The lines and the photo booth are what to address first.",
  goals:[["Guests meet someone new",14,"left with a new friend"],["Guests want to come back",21,"left with a reason to come back"]],
  swipes:[["The DJ set",63,500],["The dance floor",45,150],["The people",40,null],["The space",18,600],["The photo booth",14,450]],
- keep:[["The DJ set",32,4],["The venue",26,10],["The start time",22,14],["The photo booth",15,21]],better:[["Faster entry",19,[2,6,11]],["A shorter bar line",15,[4,7,4]],["A quieter spot to talk",9,[4,3,2]],["More places to sit",6,[3,2,1]],["Nothing, it worked as is",6]],
+ keep:[["The DJ set",32,4],["The venue",26,10],["The start time",22,14],["The photo booth",15,21]],better:[["Faster entry",19],["A shorter bar line",15],["A quieter spot to talk",9],["More places to sit",6],["Nothing, it worked as is",6]],
  timing:{label:"Doors",planned:"8:00 PM",actual:"8:35 PM",says:"35 minutes late"},gap:{fix:"Faster entry",up:12,n:19,restUp:16,restN:17},felt:28,
  bag:[["A good laugh",22],["A reason to come back",21],["Something to tell a friend about",19],["A new friend",14],["A playlist",12]],
- plan:[["Speed up arrival","19 of 36 wanted faster entry, and 11 said it affected them a lot","Send entry details the day before and open a second check-in lane.","Low cost","Fewer than a third ask for it"],
+ plan:[["Speed up arrival","19 of 36 wanted faster entry","Send entry details the day before and open a second check-in lane.","Low cost","Fewer than a third ask for it"],
   ["Shorten the wait for drinks","15 of 36 wanted a shorter bar line","Set up self-serve water and one simple drink away from the main bar.","Some cost","Fewer than a third ask for it"],
   ["Test extras before you pay for them","21 of 36 would rethink the photo booth","Try a low-cost version of an add-on first, then spend more if guests value it.","May save money","More than half would keep it"]],
  themes:[["The music kept people there",14],["The wait at the door",9],["Wanted a quieter corner to talk",5]],
@@ -1070,12 +1070,12 @@ const hosts=[
  bottom:"The conversation and audience questions resonated. Guests wanted more time to ask and a recap to take with them.",
  goals:[["Guests leave with an idea they can use",17,"left with an idea"],["Guests want a follow-up session",15,"left with a reason to come back"]],
  swipes:[["The panel conversation",52,800],["Audience questions",41,null],["The people",22,null],["The reception",17,350],["The opening presentation",8,400]],
- keep:[["The panel conversation",26,2],["The reception",20,8],["The start time",18,10],["The opening presentation",9,19]],better:[["More time for questions",16,[3,6,7]],["A recap to take home",11,[6,4,1]],["More time to meet people",6,[2,3,1]],["A shorter opening",5,[1,2,2]],["Nothing, it worked as is",3]],
+ keep:[["The panel conversation",26,2],["The reception",20,8],["The start time",18,10],["The opening presentation",9,19]],better:[["More time for questions",16],["A recap to take home",11],["More time to meet people",6],["A shorter opening",5],["Nothing, it worked as is",3]],
  timing:{label:"Audience questions",planned:"7:30 PM",actual:"7:55 PM",says:"25 minutes late"},gap:{fix:"More time for questions",up:9,n:16,restUp:10,restN:12},felt:19,
  bag:[["An idea",17],["A new perspective",16],["A reason to come back",15],["A work connection",12],["Inspiration",11]],
  plan:[["Send a recap this week","11 of 28 wanted a recap to take home","Ask each speaker for one next step and send guests a one-page recap.","Low cost","Do now"],
   ["Share what guests took away","17 of 28 left with an idea","Send sponsors and partners the summary below, with the response count.","No cost","Report out"],
-  ["Protect time for questions","16 of 28 wanted more time for questions, and 7 said it affected them a lot","In what you host next, keep openings short and give questions more room.","No cost","Carry forward"]],
+  ["Protect time for questions","16 of 28 wanted more time for questions","In what you host next, keep openings short and give questions more room.","No cost","Carry forward"]],
  themes:[["Speakers were candid",11],["Wanted more time for questions",10],["Asked for a recap or resources",6]],
  room:"Reading the messages together, guests wanted more time with the panelists, and several asked for a recap to take away.",
  res:"A moderator run of show that protects time for questions.",

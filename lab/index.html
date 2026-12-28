@@ -145,6 +145,7 @@ textarea{padding:14px;min-height:140px;resize:vertical}
 .slots{display:flex;gap:6px}.slots i{width:22px;height:6px;border-radius:3px;background:var(--track);transition:background .3s ease}.slots i.on{background:var(--blue)}
 .join{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(22,19,28,.05)}
 .join label{font:700 18px/1.2 var(--display)}.join p{font-size:13px;line-height:1.5;color:var(--mid)}
+.join a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
 .join input{background:var(--bg);flex:1 1 200px}.join .line{flex-wrap:wrap}.join .line button{flex:1 0 auto}
 .join .ok{font-size:15px;font-weight:600;color:var(--ink)}
 .join .err:empty{display:none}.join .err{color:#A3213D;font-weight:600}
@@ -328,9 +329,10 @@ var VIEWS = {
       (ipad || demo ? '<button type="button" class="big" data-act="nextguest">' + (ipad ? "Pass to the next guest" : "Start over") + '</button>' : '<p class="note">You\'re all set. You can close this page.</p>');
   }
 };
+// The link stays off on a shared device, so the next guest never lands on another page.
 function joinHtml(){
   return S.joined ? '<p class="ok enter" role="status">Thank you. We\'ll be in touch about Woven.</p>' :
-    '<label for="joinEmail">Curious about Woven membership?</label><p>Leave your email and we\'ll tell you about it. It\'s kept separate from your answers and isn\'t shared with ' + esc(cfg.host) + '.</p>' +
+    '<label for="joinEmail">Curious about ' + (ipad ? 'Woven' : '<a href="https://wovenvillage.com/" target="_blank" rel="noopener">Woven</a>') + ' membership?</label><p>Leave your email and we\'ll tell you about it. It\'s kept separate from your answers and isn\'t shared with ' + esc(cfg.host) + '.</p>' +
     '<div class="line"><input id="joinEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="' + (ipad || demo ? "off" : "email") + '" maxlength="254" placeholder="name@example.com" value="' + esc(S.email) + '"><button type="submit">Keep me posted</button></div><p class="err" id="joinErr" role="status"></p>';
 }
 var PAINT = {

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Village Reads &middot; Woven&trade;</title>
-<meta name="description" content="Every book finished becomes a patch on the village quilt. Anyone can add a book &mdash; at season's end, Woven members win our book giveaway.">
+<meta name="description" content="Every book finished becomes a patch on the village quilt. Anyone can add a book &mdash; at season's end, Woven&trade; members win our book giveaway.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#BC4B26">
 <link rel="canonical" href="https://wovenvillage.com/reads/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Woven">
 <meta property="og:title" content="Village Reads &middot; Woven&trade;">
-<meta property="og:description" content="Every book finished becomes a patch on the village quilt. Anyone can add a book &mdash; at season's end, Woven members win our book giveaway.">
+<meta property="og:description" content="Every book finished becomes a patch on the village quilt. Anyone can add a book &mdash; at season's end, Woven&trade; members win our book giveaway.">
 <meta property="og:url" content="https://wovenvillage.com/reads/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -462,7 +462,7 @@ function renderBanner(){
 function renderTitleBlock(season){
   return '<p class="wr-season-name">' + esc(season.name) + '</p>'
     + '<h1 class="wr-title">Village Reads</h1>'
-    + '<p class="wr-lede">Finished a book? Add it to the Woven Village Reads. Every book counts, and we&rsquo;re especially glad to see Black and Brown authors on the shelf. Each one becomes a patch on the village quilt. This season closes ' + esc(prettyDate(season.ends_at)) + '.</p>';
+    + '<p class="wr-lede">Finished a book? Add it to the Woven&trade; Village Reads. Every book counts, and we&rsquo;re especially glad to see Black and Brown authors on the shelf. Each one becomes a patch on the village quilt. This season closes ' + esc(prettyDate(season.ends_at)) + '.</p>';
 }
 function renderSeasonBar(season, live){
   var goal = Math.max(1, Number(season.goal) || 1);
@@ -649,7 +649,7 @@ function renderSeasonSettings(season){
     + '<button class="wr-ghost" style="flex:1;padding:12px" data-act="close-season">Close season</button></div></section>';
 }
 function renderFooter(){
-  return '<footer class="wr-footer"><div class="wr-fwm">WOVEN</div><div class="wr-ftag">Spend with intention &middot; Grow with purpose</div>'
+  return '<footer class="wr-footer"><div class="wr-fwm">WOVEN<sup class="tm" style="font-size:.3em;line-height:0;vertical-align:1.6em;letter-spacing:0">&trade;</sup></div><div class="wr-ftag">Spend with intention &middot; Grow with purpose</div>'
     + '<div class="wr-flinks"><a href="../index.html">wovenvillage.com</a></div>'
     + '<div class="wr-fcopy">wovenvillage.com &middot; The village network for Black &amp; Brown New York &middot; &copy; 2026 Anansi Creative Studio LLC</div></footer>';
 }

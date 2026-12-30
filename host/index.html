@@ -26,7 +26,9 @@ fieldset{border:0;margin:48px 0 0;padding:0;min-width:0}legend,label.q{font-size
 .m input:disabled{cursor:not-allowed}.m input:disabled+span{background:#F3F1EF;border-color:var(--line);color:var(--mid);font-weight:500}.m input:disabled+span b{text-decoration:line-through;font-weight:500}
 .m b{font-weight:inherit}
 textarea{display:block;width:100%;min-height:132px;margin-top:16px;border:2px solid var(--ink);border-radius:8px;padding:14px 16px;font:inherit;color:inherit;background:#fff;resize:vertical}
-textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.opts{display:grid;gap:4px;margin-top:14px}.opts label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.opts input{width:22px;height:22px;margin:0;accent-color:var(--rust);flex:none}
+.w{display:block;font-weight:700;margin-top:14px}#with{display:block;width:100%;margin-top:8px;border:2px solid var(--ink);border-radius:8px;padding:12px 16px;font:inherit;color:inherit;background:#fff}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 button{font:700 18px "Hanken Grotesk",system-ui,sans-serif;background:var(--rust);color:#fff;border:0;border-radius:8px;min-height:54px;padding:12px 28px;margin-top:28px;cursor:pointer}
 button:hover{background:#8E3416}button:disabled{opacity:.6;cursor:default}button.plain{background:none;color:var(--ink);border:2px solid var(--ink)}
 #msg{margin-top:18px;font-weight:600;color:#8E3416}#msg:empty{display:none}
@@ -39,18 +41,21 @@ a{color:var(--rust);font-weight:600}
 <h1 id="title">Host an event with Woven™</h1>
 <p class="lead" id="lead">Opening the calendar.</p>
 <form id="form" hidden novalidate>
-<fieldset><legend>Which month works for you?</legend><p class="hint">We host one event a month with one partner, so each month can only be picked once.</p><div class="months" id="months"></div></fieldset>
+<fieldset><legend>Which month works for you?</legend><div class="months" id="months"></div></fieldset>
 <fieldset><label class="q" for="idea">What would you be willing to do?</label><p class="hint" id="ideaHint">A rough idea is fine. We'll plan the details together.</p><textarea id="idea" maxlength="1000" aria-describedby="ideaHint" placeholder="A tasting, a class, a game night, a conversation"></textarea></fieldset>
+<fieldset><legend>Would you like to team up with another business?</legend><p class="hint">We'd love to bring partners together for one event.</p>
+<div class="opts"><label><input type="radio" name="collab" value="named"> Yes, and I have one in mind</label><label><input type="radio" name="collab" value="open"> I'm open to it</label><label><input type="radio" name="collab" value="solo"> I'd rather host on my own</label></div>
+<div id="withBox" hidden><label class="w" for="with">Which business?</label><input type="text" id="with" maxlength="200" autocomplete="off"></div></fieldset>
 <button id="send">Save my month</button>
 </form>
 <p id="msg" role="alert"></p>
-<section class="done" id="done" hidden tabindex="-1"><h2>Your idea</h2><p class="idea" id="doneIdea"></p><p id="doneNote"></p><button class="plain" id="change" type="button">Change my month or idea</button></section>
+<section class="done" id="done" hidden tabindex="-1"><h2>Your idea</h2><p class="idea" id="doneIdea"></p><p id="doneCollab"></p><p id="doneNote"></p><button class="plain" id="change" type="button">Change my month or idea</button></section>
 </main>
 <script>
 /*API*/
 var KEY="sb_publishable_iAd115IDZHAsvwOwFidClg_AIgaTEpc",code=location.hash.slice(1);
 function rpc(name,body){return fetch("https://amhxmhdiutadaofhyafk.supabase.co/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-var api={board:function(){return rpc("host_board",{p_code:code})},pick:function(m,i){return rpc("host_pick",{p_code:code,p_month:m,p_idea:i})}};
+var api={board:function(){return rpc("host_board",{p_code:code})},pick:function(m,i,c,w){return rpc("host_pick",{p_code:code,p_month:m,p_idea:i,p_collab:c,p_with:w})}};
 /*END*/
 var NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var $=function(i){return document.getElementById(i)},board=null,editing=false,picked="",busy=false;
@@ -59,10 +64,10 @@ function name(m){return NAMES[+m.slice(5)-1]}
 function past(m){var n=new Date();return m<=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")}
 function draw(){
  var mine=board.mine,form=!mine||editing;
- $("title").textContent=form?"Host an event with Woven™":name(mine.month)+" is yours";
+ $("title").textContent=form?"Host an event with Woven™":"You picked "+name(mine.month);
  $("lead").textContent=form?board.partner+", pick a month in 2027 to host an event with us, and share an idea for it.":"Thank you, "+board.partner+". We'll reach out to plan your "+name(mine.month)+" event together.";
  $("form").hidden=!form;$("done").hidden=form;
- if(!form){$("doneIdea").textContent=mine.idea;$("change").hidden=mine.confirmed;$("doneNote").textContent=mine.confirmed?"This event is confirmed. To change it, email hello@wovenvillage.com.":"You can come back to this link if you need to change it.";return}
+ if(!form){$("doneIdea").textContent=mine.idea;var c=mine.collab==="named"?(mine.collab_with?"You'd like to team up with "+mine.collab_with+".":"You'd like to team up with another business."):mine.collab==="open"?"You're open to teaming up with another business.":mine.collab==="solo"?"You'd rather host on your own.":"";$("doneCollab").textContent=c;$("doneCollab").hidden=!c;$("change").hidden=mine.confirmed;$("doneNote").textContent=mine.confirmed?"This event is confirmed. To change it, email hello@wovenvillage.com.":"You can come back to this link if you need to change it.";return}
  if(picked&&(board.taken.indexOf(picked)>-1||past(picked)))picked="";
  var box=$("months"),had=document.activeElement&&document.activeElement.name==="month"?document.activeElement.value:"";
  box.textContent="";
@@ -75,13 +80,17 @@ function load(first){return api.board().then(function(b){if(!b){$("lead").textCo
 $("form").onsubmit=function(e){e.preventDefault();if(busy)return;var idea=$("idea").value.trim();
  if(!picked){$("msg").textContent="Please pick a month first.";return}
  if(idea.length<3){$("msg").textContent="Please share an idea, even a rough one.";$("idea").focus();return}
+ var c=collab(),w=c==="named"?$("with").value.trim():"";
  busy=true;$("send").disabled=true;$("msg").textContent="";var want=picked;
- api.pick(want,idea).then(function(r){
+ api.pick(want,idea,c,w).then(function(r){
   if(r==="ok")return api.board().then(function(b){board=b;editing=false;draw();$("done").focus();scrollTo(0,0)});
   var say={taken:name(want)+" was just taken by another partner. Please pick another month.",bad_month:"That month is closed. Please pick another one.",bad_idea:"Please share an idea in a few words, up to 1,000 characters.",confirmed:"Your event is already confirmed. To change it, email hello@wovenvillage.com."}[r]||"This link doesn't look right. "+MAIL;
   return load().then(function(){$("msg").textContent=say})
  }).catch(function(){$("msg").textContent="That didn't save. Please try again. "+MAIL}).then(function(){busy=false;$("send").disabled=false})};
-$("change").onclick=function(){editing=true;picked=board.mine.month;$("idea").value=board.mine.idea;draw()};
+$("change").onclick=function(){editing=true;picked=board.mine.month;$("idea").value=board.mine.idea;document.querySelectorAll("[name=collab]").forEach(function(r){r.checked=r.value===board.mine.collab});$("with").value=board.mine.collab_with||"";showWith();draw()};
+function collab(){var r=document.querySelector("[name=collab]:checked");return r?r.value:null}
+function showWith(){$("withBox").hidden=collab()!=="named"}
+document.querySelectorAll("[name=collab]").forEach(function(r){r.onchange=showWith});
 /* Keep the months fresh while the page is open, so a month another partner takes closes here too. */
 setInterval(function(){if(!document.hidden&&board&&!busy)load()},15000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&board&&!busy)load()});

@@ -79,7 +79,7 @@ $("form").onsubmit=function(e){e.preventDefault();if(busy)return;var idea=$("ide
  busy=true;$("send").disabled=true;$("msg").textContent="";var want=picked;
  api.pick(want,idea).then(function(r){
   if(r==="ok")return api.board().then(function(b){board=b;editing=false;draw();$("done").focus();scrollTo(0,0)});
-  var say={taken:name(want)+" was just taken by another partner. Please pick another month.",bad_month:"That month is closed. Please pick another one.",bad_idea:"Please share an idea in a few words, up to 1,000 characters.",confirmed:"Your event is already confirmed. To change it, email hello@wovenvillage.com."}[r]||"This link doesn't look right. "+MAIL;
+  var say={taken:name(want)+" was just taken. Please pick another month.",bad_month:"That month is closed. Please pick another one.",bad_idea:"Please share an idea in a few words, up to 1,000 characters.",confirmed:"Your event is already confirmed. To change it, email hello@wovenvillage.com."}[r]||"This link doesn't look right. "+MAIL;
   return load().then(function(){$("msg").textContent=say})
  }).catch(function(){$("msg").textContent="That didn't save. Please try again. "+MAIL}).then(function(){busy=false;$("send").disabled=false})};
 $("change").onclick=function(){editing=true;picked=board.mine.month;$("idea").value=board.mine.idea;draw()};

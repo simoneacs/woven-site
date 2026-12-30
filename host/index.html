@@ -61,7 +61,7 @@ function past(m){var n=new Date();return m<=n.getFullYear()+"-"+String(n.getMont
 function draw(){
  var mine=board.mine,form=!mine||editing;
  $("title").textContent=form?"Host an event with Woven™":"You picked "+name(mine.month);
- $("lead").textContent=form?board.partner+", pick a month in 2027 to host an event with us, and share an idea for it.":"Thank you, "+board.partner+". We'll reach out to plan your "+name(mine.month)+" event together.";
+ $("lead").textContent=form?board.partner+", pick a month in 2027 to host an event with us, and share an idea for it that meets your goals.":"Thank you, "+board.partner+". We'll reach out to plan your "+name(mine.month)+" event together.";
  $("form").hidden=!form;$("done").hidden=form;
  if(!form){$("doneIdea").textContent=mine.idea;$("change").hidden=mine.confirmed;$("doneNote").textContent=mine.confirmed?"This event is confirmed. To change it, email hello@wovenvillage.com.":"You can come back to this link if you need to change it.";return}
  if(picked&&(board.taken.indexOf(picked)>-1||past(picked)))picked="";

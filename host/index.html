@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Host an event with Woven™</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>
+:root{--ink:#191614;--mid:#625C57;--line:#E3DFDB;--rust:#B0431F;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:32px 24px 72px}
+.logo{display:block;width:118px;height:28px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin:56px 0 0;text-wrap:balance}
+h2{font-size:24px;line-height:1.25;font-weight:700;margin:0}p{margin:0}
+.lead{font-size:20px;color:var(--mid);max-width:56ch;margin-top:18px}
+fieldset{border:0;margin:48px 0 0;padding:0;min-width:0}legend,label.q{font-size:24px;font-weight:700;padding:0;display:block}
+.hint{color:var(--mid);margin-top:4px}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.m{position:relative}.m input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.m span{display:flex;flex-direction:column;justify-content:space-between;min-height:104px;border:2px solid var(--ink);border-radius:8px;padding:14px 16px;font-size:20px;font-weight:700;line-height:1.2}
+.m small{font-size:15px;font-weight:500;color:var(--mid)}
+.m input:hover+span{background:#FAF3EF}.m input:checked+span{background:var(--rust);border-color:var(--rust);color:#fff}.m input:checked+span small{color:#fff}
+.m input:focus-visible+span{outline:3px solid var(--rust);outline-offset:3px}
+.m input:disabled{cursor:not-allowed}.m input:disabled+span{background:#F3F1EF;border-color:var(--line);color:var(--mid);font-weight:500}.m input:disabled+span b{text-decoration:line-through;font-weight:500}
+.m b{font-weight:inherit}
+textarea{display:block;width:100%;min-height:132px;margin-top:16px;border:2px solid var(--ink);border-radius:8px;padding:14px 16px;font:inherit;color:inherit;background:#fff;resize:vertical}
+textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button{font:700 18px "Hanken Grotesk",system-ui,sans-serif;background:var(--rust);color:#fff;border:0;border-radius:8px;min-height:54px;padding:12px 28px;margin-top:28px;cursor:pointer}
+button:hover{background:#8E3416}button:disabled{opacity:.6;cursor:default}button.plain{background:none;color:var(--ink);border:2px solid var(--ink)}
+.also{margin-top:12px;max-width:64ch}
+#msg{margin-top:18px;font-weight:600;color:#8E3416}#msg:empty{display:none}
+.done{border-top:4px solid var(--rust);padding-top:24px;margin-top:44px}.done p+p{margin-top:12px}.done .idea{font-size:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:var(--rust);font-weight:600}
+@media(max-width:640px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}.m span{min-height:88px}h1{margin-top:40px}button{width:100%}}
+</style></head><body>
+<main>
+<img class="logo" src="logo.png" alt="Woven" width="236" height="56">
+<h1 id="title">Host an event with Woven™</h1>
+<p class="lead" id="lead">Opening the calendar.</p>
+<form id="form" hidden novalidate>
+<fieldset><legend>Which month works for you?</legend><div class="months" id="months"></div></fieldset>
+<fieldset><label class="q" for="idea">What would you be willing to do?</label><div id="ideaHint"><p class="hint">A rough idea is fine. We'll plan the details together.</p><p class="also">We love bringing communities together for a shared purpose. <b>Would you like to co-host or collaborate with another business?</b> Tell us who they are and why they fit.</p></div><textarea id="idea" maxlength="1000" aria-describedby="ideaHint" placeholder="A tasting, a class, a game night, or a conversation"></textarea></fieldset>
+<button id="send">Save my month</button>
+</form>
+<p id="msg" role="alert"></p>
+<section class="done" id="done" hidden tabindex="-1"><h2>Your idea</h2><p class="idea" id="doneIdea"></p><p id="doneNote"></p><button class="plain" id="change" type="button">Change my month or idea</button></section>
+</main>
+<script>
+/*API*/
+var KEY="sb_publishable_iAd115IDZHAsvwOwFidClg_AIgaTEpc",code=location.hash.slice(1);
+function rpc(name,body){return fetch("https://amhxmhdiutadaofhyafk.supabase.co/rest/v1/rpc/"+name,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+var api={board:function(){return rpc("host_board",{p_code:code})},pick:function(m,i){return rpc("host_pick",{p_code:code,p_month:m,p_idea:i})}};
+/*END*/
+var NAMES=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var $=function(i){return document.getElementById(i)},board=null,editing=false,picked="",busy=false;
+var MAIL="If you need help, email hello@wovenvillage.com.";
+function name(m){return NAMES[+m.slice(5)-1]}
+function past(m){var n=new Date();return m<=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")}
+function draw(){
+ var mine=board.mine,form=!mine||editing;
+ $("title").textContent=form?"Host an event with Woven™":"You picked "+name(mine.month);
+ $("lead").textContent=form?board.partner+", pick a month in 2027 to host an event with us, and share an idea for it.":"Thank you, "+board.partner+". We'll reach out to plan your "+name(mine.month)+" event together.";
+ $("form").hidden=!form;$("done").hidden=form;
+ if(!form){$("doneIdea").textContent=mine.idea;$("change").hidden=mine.confirmed;$("doneNote").textContent=mine.confirmed?"This event is confirmed. To change it, email hello@wovenvillage.com.":"You can come back to this link if you need to change it.";return}
+ if(picked&&(board.taken.indexOf(picked)>-1||past(picked)))picked="";
+ var box=$("months"),had=document.activeElement&&document.activeElement.name==="month"?document.activeElement.value:"";
+ box.textContent="";
+ for(var i=2;i<=12;i++){var m="2027-"+String(i).padStart(2,"0"),off=board.taken.indexOf(m)>-1,old=past(m);
+  var l=document.createElement("label");l.className="m";var r=document.createElement("input");r.type="radio";r.name="month";r.value=m;r.disabled=off||old;r.checked=m===picked;
+  r.onchange=function(){picked=this.value;$("msg").textContent=""};
+  var s=document.createElement("span"),b=document.createElement("b"),t=document.createElement("small");b.textContent=name(m);t.textContent=off?"Taken":old?"Closed":"Open";s.append(b,t);l.append(r,s);box.append(l);if(m===had&&!r.disabled)r.focus()}
+}
+function load(first){return api.board().then(function(b){if(!b){$("lead").textContent="This link doesn't look right. Please open it from your partner report again. "+MAIL;return}var was=JSON.stringify(board);board=b;if(first||JSON.stringify(b)!==was)draw()}).catch(function(){if(first)$("lead").textContent="The calendar didn't open. Please check your connection and refresh the page. "+MAIL})}
+$("form").onsubmit=function(e){e.preventDefault();if(busy)return;var idea=$("idea").value.trim();
+ if(!picked){$("msg").textContent="Please pick a month first.";return}
+ if(idea.length<3){$("msg").textContent="Please share an idea, even a rough one.";$("idea").focus();return}
+ busy=true;$("send").disabled=true;$("msg").textContent="";var want=picked;
+ api.pick(want,idea).then(function(r){
+  if(r==="ok")return api.board().then(function(b){board=b;editing=false;draw();$("done").focus();scrollTo(0,0)});
+  var say={taken:name(want)+" was just taken by another partner. Please pick another month.",bad_month:"That month is closed. Please pick another one.",bad_idea:"Please share an idea in a few words, up to 1,000 characters.",confirmed:"Your event is already confirmed. To change it, email hello@wovenvillage.com."}[r]||"This link doesn't look right. "+MAIL;
+  return load().then(function(){$("msg").textContent=say})
+ }).catch(function(){$("msg").textContent="That didn't save. Please try again. "+MAIL}).then(function(){busy=false;$("send").disabled=false})};
+$("change").onclick=function(){editing=true;picked=board.mine.month;$("idea").value=board.mine.idea;draw()};
+/* Keep the months fresh while the page is open, so a month another partner takes closes here too. */
+setInterval(function(){if(!document.hidden&&board&&!busy)load()},15000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&board&&!busy)load()});
+load(true);
+</script></body></html>

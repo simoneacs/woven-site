@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Woven&trade; &middot; The Trust Standard for Black &amp; Brown Brands</title>
 <meta name="description" content="Find Black and Brown-owned businesses in New York City you can trust. Woven&trade; is the trust standard: a free Guide, a membership community, and Woven Certified businesses.">
@@ -25,1038 +26,414 @@
 {"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wovenvillage.com/#organization", "name": "Woven", "alternateName": "Woven Village Network", "url": "https://wovenvillage.com/", "logo": "https://wovenvillage.com/woven-seal.png?v=2", "image": "https://wovenvillage.com/woven-og.jpg", "description": "Woven is the trust standard for Black and Brown-owned businesses in New York City: a membership community, a free Guide, and a certification based on four pillars.", "slogan": "Spend with intention. Grow with purpose.", "areaServed": {"@type": "City", "name": "New York City"}, "sameAs": ["https://www.instagram.com/woven.village/", "https://www.tiktok.com/@woven.village"], "email": "hello@wovenvillage.com", "founder": {"@type": "Person", "@id": "https://simoneafrancis.com/#person", "name": "Simone A. Francis", "url": "https://simoneafrancis.com/"}, "parentOrganization": {"@type": "Organization", "name": "Anansi Creative Studio LLC", "url": "https://anansicreativestudio.com"}}, {"@type": "WebSite", "@id": "https://wovenvillage.com/#website", "url": "https://wovenvillage.com/", "name": "Woven", "alternateName": "Woven Village", "publisher": {"@id": "https://wovenvillage.com/#organization"}}, {"@type": "MobileApplication", "name": "Woven", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://apps.apple.com/app/id6772830708", "publisher": {"@id": "https://wovenvillage.com/#organization"}}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Oswald:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
-  :root{ --paper:#EBE1CC; --ink:#241a12; --mahog:#3E2818; --cream:#F4ECDD;
-    --gold:#C79A3E; --orange:#BC4B26; --moss:#3E5A49; --line:#c9b48c; }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{ font-family:"DM Sans",sans-serif; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; }
-  .grain{ position:fixed; inset:0; z-index:80; pointer-events:none; opacity:.06; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .btn{ display:inline-block; background:var(--mahog); color:var(--cream); text-decoration:none; font-weight:700; letter-spacing:.5px; padding:15px 32px; border-radius:2px; text-transform:uppercase; font-size:14px; }
+:root{--paper:#FCF7EC;--white:#fff;--ink:#241A12;--soft:#4A3A2C;--line:#E0CFAC;--orange:#BC4B26;--brown:#3E2818}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--white);color:var(--ink);color-scheme:light;font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,62px)}
+h2{font-size:clamp(27px,3vw,40px)}
+h3{font-size:18px;line-height:1.25;font-weight:700}
+.mk{font-family:"Permanent Marker",cursive;color:var(--orange);display:inline-block;font-size:1.16em;line-height:.9;transform:rotate(-2deg)}
+.w{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}
+.sec{padding-block:clamp(48px,6vw,84px)}
+.lead{font-size:clamp(17px,1.4vw,18px);color:var(--soft);max-width:34em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--orange)}
+.btn.go{background:var(--orange);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.tint{background:var(--paper)}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:28px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
-  .hero{ position:relative; min-height:100vh; display:flex; flex-direction:column; overflow:hidden;
-    background:radial-gradient(130% 100% at 80% 10%, #efe6d2, var(--paper) 55%), var(--paper); }
-  .topmini{ display:flex; align-items:center; gap:12px; width:100%; padding:22px clamp(22px,5vw,54px) 0; }
-  .topmini .wm{ font-family:"Anton",sans-serif; letter-spacing:5px; font-size:22px; color:var(--ink); }
-  .topmini .wmlogo{ height:42px; width:auto; display:block; }
-  .topmini .rule{ flex:1; height:2px; background:var(--ink); opacity:.85; }
-  .topmini .est{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:3px; font-size:11px; text-transform:uppercase; color:#6f5a3f; }
+nav{position:sticky;top:0;z-index:99;background:var(--white);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:28px;min-height:72px}
+nav img{width:112px}
+nav ul{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:16px}
+nav ul a{text-decoration:none}nav ul a:hover{text-decoration:underline}
+nav .btn{min-height:44px;padding:8px 18px}
 
-  .hero-body{ flex:1; display:flex; align-items:center; padding:0 clamp(22px,5vw,54px) 60px; }
-  .hero-inner{ position:relative; width:100%; max-width:1440px; margin:0 auto; display:flex; align-items:center; }
-  .hero-copy{ position:relative; z-index:4; width:min(52%,640px); }
-  @media(max-width:820px){ .hero-copy{ width:100%; } }
-  .kicker{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:3px; text-transform:uppercase; font-size:12px; color:var(--orange); }
-  .hero h1{ font-family:"Anton",sans-serif; text-transform:uppercase; line-height:1.02; letter-spacing:.5px;
-    font-size:clamp(50px,8vw,108px); color:var(--ink); margin:14px 0 0; }
-  /* single marker word, much larger, seated on the baseline, tiny tilt to stand out */
-  .hero h1 .u{ font-family:"Permanent Marker",cursive; color:var(--orange); text-transform:uppercase; font-weight:400;
-    font-size:1.28em; line-height:.95; display:inline-block; transform:rotate(-2deg); vertical-align:baseline; }
-  .hero .lead{ font-size:clamp(17px,2vw,21px); color:#4a3a2c; max-width:40ch; margin-top:24px; line-height:1.5; }
-  .hero .sig{ font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:4px;
-    color:var(--orange); font-size:clamp(13px,1.5vw,16px); margin-top:20px; }
-  .hero .btn{ margin-top:22px; }
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(44px,6vw,88px)}
+.hero h1{font-size:clamp(40px,10.5vw,56px);line-height:1.04}
+.nw{white-space:nowrap}
+.hero .lead{margin:24px 0 30px;font-size:clamp(18px,1.6vw,21px)}
+/* Fills the first screen on a computer; type also follows the window height so short laptops still fit the buttons. */
+@media(min-width:901px){.hero{min-height:min(calc(100svh - 17px - 10.42vw),820px);padding-block:40px}.hero h1{font-size:clamp(44px,min(4.8vw,9svh),70px)}}
+@media(min-width:901px) and (max-height:780px){.hero{padding-block:22px}.hero .lead{margin:16px 0 20px}.hero .pile{max-width:520px}}
+.small{font-size:15px;color:var(--soft);margin-top:14px}
+.pile{position:relative;width:100%;max-width:600px;aspect-ratio:1/.94;margin-inline:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pile li{position:absolute;left:18%;top:7%;width:64%;background:#fff;border:1px solid var(--line);padding:10px 10px 34px;box-shadow:0 10px 26px rgba(62,40,24,.2);transition:transform .55s cubic-bezier(.2,.85,.25,1.05);will-change:transform}
+.pile li.top{cursor:grab}
+.pile li.held{transition:none;cursor:grabbing}
+.pile img{width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none}
+.flip{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px;font-size:15px;color:var(--soft)}
+.flip button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--orange);background:#fff;color:var(--orange);font:600 19px/1 "DM Sans",sans-serif;cursor:pointer}
+.flip button:hover{background:var(--orange);color:#fff}
+.flip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-  .collage{ position:absolute; z-index:2; top:50%; right:0; transform:translateY(-50%) scale(1.14);
-    transform-origin:100% 50%; width:min(46vw,600px); height:min(78vh,560px); }
-  @media(max-width:820px){
-    .hero{ min-height:auto; overflow:visible; }
-    .hero-body{ display:block; padding:8px clamp(18px,5vw,40px) 48px; }
-    .hero-inner{ display:block; max-width:none; }
-    .hero-copy{ width:100%; }
-    .collage{ position:relative; top:auto; right:auto; transform:none; transform-origin:center center;
-      width:min(450px,100%); height:min(102vw,410px); opacity:1; margin:34px auto 30px; }
-    .collage .card:nth-child(1){ top:18% !important; left:64% !important; width:26% !important; }
-    .collage .card:nth-child(2){ top:12% !important; left:24% !important; width:28% !important; }
-    .collage .card:nth-child(3){ top:34% !important; left:30% !important; width:38% !important; }
-    .collage .card:nth-child(4){ top:60% !important; left:62% !important; width:26% !important; }
-    .collage .card:nth-child(5){ top:58% !important; left:12% !important; width:24% !important; }
-    .collage .card:nth-child(6){ top:36% !important; left:8%  !important; width:24% !important; }
-    .collage .card:nth-child(7){ top:79% !important; left:42% !important; width:24% !important; }
-    .collage .card:nth-child(8){ top:40% !important; left:66% !important; width:22% !important; }
-    .collage .card:nth-child(9){ top:21% !important; left:48% !important; width:22% !important; }
-    .collage .card:nth-child(10){ top:72% !important; left:22% !important; width:22% !important; }
-    .collage .card .inner{ padding:5px 5px 6px; box-shadow:0 10px 22px rgba(60,40,20,.24); }
-    .collage .card .cap{ display:none; }
-    .collage .starburst{ width:52px !important; height:52px !important; top:14% !important; left:64% !important; right:auto !important; bottom:auto !important; }
-    .collage .starburst .st b{ font-size:6.5px !important; letter-spacing:0 !important; }
-    .collage .starburst .st span{ font-size:3.6px !important; letter-spacing:.4px !important; margin-top:1px !important; }
-    .scroll{ display:none; }
-  }
-  .card{ position:absolute; }
-  .card .inner{ display:block; background:var(--cream); border:1px solid var(--line); padding:8px 8px 26px;
-    box-shadow:0 16px 34px rgba(60,40,20,.22); transform:rotate(var(--r)); animation:drift var(--d) ease-in-out infinite;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; will-change:transform; }
-  .card .im{ display:block; }
-  .card .cap{ font-family:"Caveat",cursive; font-weight:700; font-size:15px; color:var(--ink); text-align:center; margin-top:5px; }
-  .card:hover{ z-index:60; }
-  .card:hover .inner{ animation:none; transform:rotate(0deg) scale(1.1) translateY(-10px); box-shadow:0 36px 70px rgba(45,25,12,.42); }
-  @keyframes drift{ 50%{ transform:rotate(var(--r)) translateY(var(--y)); } }
+.why .txt,.why .close{max-width:40em;margin-inline:auto;text-align:center;text-wrap:balance}
+.why p{color:var(--soft)}
+.why .txt p{margin-top:16px;font-size:clamp(17px,1.4vw,19px)}
+.why .txt b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,6vw,84px);align-items:start;max-width:960px;margin:clamp(40px,5vw,64px) auto clamp(28px,3vw,40px);text-align:center}
+.stat strong{white-space:nowrap}
+.line span{display:inline-block}
+.why h2{font-size:clamp(32px,4vw,54px)}
+.stat strong{color:var(--orange);font:400 clamp(40px,4.6vw,62px)/1.05 Anton,Impact,sans-serif;display:block}
+.stat>p{margin:8px auto 0;max-width:21em;text-wrap:balance}
+.folk{display:grid;grid-template-columns:repeat(10,1fr);row-gap:10px;padding:14px 0 10px}
+.folk li{width:clamp(20px,2.3vw,28px);margin:auto}
+.folk svg,.street svg{display:block;width:100%;height:auto}
+.folk .off{fill:#E3D7C4}.folk .hi{fill:var(--orange);transition:opacity .5s var(--d,0s)}
+.why .close{margin-top:clamp(28px,3vw,40px);font-weight:500;font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--ink)}
+.street{display:grid;grid-template-columns:repeat(10,1fr);border-bottom:6px solid #D9CAB3}
+.street li{align-self:end}
+.street .on svg{overflow:visible;filter:drop-shadow(0 6px 14px rgba(122,46,22,.28));transition:filter 1s .3s}
+.glow{transition:opacity 1s .3s}
+/* The script adds .wait only when it can also turn the lights on, so nothing is left dark. */
+/* A faint skyline that rises as you scroll. */
+.skyline{height:max(104px,10.42vw);overflow:hidden;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+@media(min-width:901px){.skyline{margin-top:-56px;pointer-events:none}}
+.skyline svg{display:block;width:100%;height:100%}
+.skyline .far{fill:#F3ECE0}.skyline .near{fill:#E9DECD}
+.wait .hi,.wait .glow{opacity:0}.wait .on svg{filter:drop-shadow(0 0 0 transparent)}
+.why .src{font-size:14px;margin-top:20px;text-align:center}
 
-  .starburst{ position:absolute; top:0%; left:56%; width:70px; height:70px; z-index:40; }
-  .starburst svg{ width:100%; height:100%; filter:drop-shadow(0 8px 14px rgba(0,0,0,.28)); }
-  .starburst .st{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(-9deg); color:var(--cream); text-align:center; }
-  .starburst .st b{ font-family:"Oswald",sans-serif; font-weight:700; font-size:12px; letter-spacing:1px; line-height:1; }
-  .starburst .st span{ font-size:7px; letter-spacing:2px; margin-top:3px; }
+.line{text-align:center;background:var(--orange);color:#fff}
+.line p{font-size:clamp(25px,3.2vw,42px);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 
-  .scroll{ position:absolute; z-index:6; left:50%; bottom:26px; transform:translateX(-50%); text-align:center; }
-  .scroll .arw{ display:block; margin:0 auto; width:13px; height:13px; border-right:2px solid #9c7b6a; border-bottom:2px solid #9c7b6a; transform:rotate(45deg); animation:bob 1.6s ease-in-out infinite; opacity:.7; }
-  @keyframes bob{50%{transform:rotate(45deg) translateY(5px)}}
+.app{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:clamp(28px,6vw,88px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.phone{background:#17110C;border-radius:44px;padding:9px;box-shadow:0 18px 44px rgba(62,40,24,.22)}
+.phone img{width:100%;height:auto;border-radius:36px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.steps li{padding:26px 22px}
+.steps b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--orange);color:var(--orange);font-size:19px;margin-bottom:18px}
+.steps p{margin-top:8px;font-size:16px;color:var(--soft)}
 
-  .standard{ position:relative; background:var(--paper); padding:clamp(56px,7vw,104px) clamp(22px,5vw,54px); border-top:1.5px solid var(--ink); }
-  .std-grid{ display:grid; grid-template-columns:1fr; max-width:820px; margin:0 auto; }
-  .seal-between{ display:none; }
-  @media(max-width:860px){ .std-grid{ grid-template-columns:1fr; } .frame{ max-width:300px; margin:28px auto 0; }
-    .std-sealcol{ display:none; }
-    .standard{ padding-bottom:0; }
-    .seal-between{ display:block; text-align:center; background:var(--paper); padding:24px 22px 24px; }
-    .seal-between img{ width:clamp(108px,30vw,150px); height:auto; display:block; margin:0 auto; }
-  }
-  .kicker.o{ color:var(--orange); }
-  .std h2{ font-family:"Anton",sans-serif; text-transform:uppercase; line-height:1.02; color:var(--ink); font-size:clamp(34px,5vw,60px); margin:14px 0 0; }
-  .std h2 .u{ font-family:"Permanent Marker",cursive; color:var(--orange); text-transform:uppercase; font-weight:400; font-size:1.32em; line-height:.9; display:inline-block; transform:rotate(-2deg); vertical-align:baseline; }
-  .std .lead{ font-size:clamp(16px,1.9vw,19px); color:#4a3a2c; max-width:46ch; margin-top:20px; line-height:1.55; }
-  .pillars{ list-style:none; margin-top:30px; }
-  .pillars li{ border-top:1.5px solid var(--orange); }
-  .pillars summary{ display:grid; grid-template-columns:44px 1fr 22px; gap:16px; align-items:center; padding:17px 0; cursor:pointer; list-style:none; }
-  .pillars summary::-webkit-details-marker{ display:none; }
-  .pillars summary:focus-visible{ outline:2px solid var(--orange); outline-offset:2px; }
-  .pillars .chev{ position:relative; width:16px; height:16px; justify-self:end; }
-  .pillars .chev::before,.pillars .chev::after{ content:""; position:absolute; left:50%; top:50%; width:16px; height:1.5px; background:var(--orange); transform:translate(-50%,-50%); transition:transform .2s; }
-  .pillars .chev::after{ transform:translate(-50%,-50%) rotate(90deg); }
-  .pillars details[open] .chev::after{ transform:translate(-50%,-50%) rotate(0deg); }
-  .pillars li:last-child{ border-bottom:1.5px solid var(--orange); }
-  .pillars .num{ font-family:"Anton",sans-serif; color:var(--orange); font-size:25px; }
-  .pillars .pt{ font-family:"Oswald",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.5px; font-size:18px; color:var(--ink); }
-  .pillars .pd{ display:block; font-size:14.5px; color:#5a4838; margin:0; padding:0 0 18px 60px; line-height:1.5; }
-  .frame{ padding:12px 12px 40px; background:var(--cream); border:1px solid var(--line); box-shadow:0 18px 40px rgba(60,40,20,.16); transform:rotate(2deg); position:relative; }
-  .frame .photo{ aspect-ratio:4/5; background:linear-gradient(160deg,#9a6a44,#3E5A49); }
-  .frame .cap2{ font-family:"Caveat",cursive; font-weight:700; font-size:22px; color:var(--ink); text-align:center; margin-top:8px; }
-  .std-seal{ position:absolute; left:-28px; bottom:26px; width:104px; height:104px; z-index:4; }
-  .std-seal svg{ width:100%; height:100%; }
-  .std-seal .stt{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(9deg); color:var(--cream); text-align:center; }
-  .std-seal .stt b{ font-family:"Oswald",sans-serif; font-weight:700; font-size:12px; letter-spacing:1px; }
-  .std-seal .stt span{ font-size:8px; letter-spacing:2px; margin-top:2px; }
+.cert{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;margin-top:16px}
+.cert>div{padding:clamp(26px,4vw,48px)}
+.cert .l{border-right:1px solid var(--line)}
+.cert .l{display:flex;flex-direction:column;justify-content:center;font-size:17px}
+.cert h3{font-size:22px;margin-bottom:12px}
+.cert .r li{padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:17px}
+.cert .r li:last-child{border:0}
 
-  /* ===== intro splash overlay ===== */
-  #splash{ position:fixed; inset:0; z-index:500; opacity:1; transition:opacity .9s cubic-bezier(.4,0,.2,1); }
-  #splash.gone{ opacity:0; pointer-events:none; }
-  .sp-field{ position:fixed; inset:0; overflow:hidden; background:radial-gradient(120% 100% at 50% 46%, #efe6d2 0%, #e4d8c2 55%, #d7c8ad 100%); }
-  .sp-vign{ position:fixed; inset:0; pointer-events:none; z-index:60; background:radial-gradient(120% 100% at 50% 46%, transparent 50%, rgba(60,40,24,.30) 100%); }
-  .sp-grain{ position:fixed; inset:0; z-index:61; pointer-events:none; opacity:.07; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .sp-invite{ position:absolute; left:50%; top:12%; transform:translate(-50%,0); z-index:70; text-align:center; transition:opacity .6s ease; pointer-events:none; }
-  .sp-invite .sub{ font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:4px; font-size:clamp(14px,1.6vw,18px); color:#5a4636; }
-  .sp-cue{ position:absolute; left:50%; bottom:12%; transform:translate(-50%,0); z-index:70; text-align:center; transition:opacity .6s ease; pointer-events:none; font-family:"Oswald",sans-serif; font-weight:500; letter-spacing:3px; text-transform:uppercase; font-size:11px; color:#9c7b6a; }
-  .sp-float{ position:absolute; left:50%; top:50%; cursor:pointer; opacity:0; transition:opacity 1.7s ease; will-change:opacity,transform; }
-  .sp-drift{ will-change:transform; }
-  .sp-cardin{ position:relative; background:#F4ECDD; border:1px solid #c9b48c; padding:9px 9px 30px; box-shadow:0 24px 50px rgba(50,30,15,.32); transition:transform .5s cubic-bezier(.2,.85,.25,1), filter .45s ease, opacity .45s ease; }
-  .sp-cardin .im{ display:block; width:clamp(74px, 13vw, 186px); aspect-ratio:1/1; }
-  .sp-cardin .cap{ font-family:"Caveat",cursive; font-weight:700; font-size:16px; color:#241a12; text-align:center; margin-top:7px; }
-  @media(max-width:900px){                       /* phones + tablets: compact polaroids; caption wraps and never widens the frame */
-    .sp-cardin{ --spw:clamp(58px,9.2vw,90px); width:calc(var(--spw) + 12px); padding:5px 6px 7px; box-shadow:0 14px 30px rgba(50,30,15,.30); }
-    .sp-cardin .im{ width:var(--spw) !important; }
-    .sp-cardin .cap{ font-size:clamp(10px,2.5vw,13px); line-height:1.12; margin-top:4px; }
-    .sp-invite{ top:8%; }
-    .sp-invite .sub{ font-size:13px; letter-spacing:2px; }
-    .sp-cue{ bottom:8%; font-size:10px; }
-  }
-  .sp-float:hover{ z-index:300 !important; }
-  #splash.leaving .sp-float:not(.chosen){ opacity:0 !important; transition:opacity .6s ease; }
-  #splash.leaving .sp-invite, #splash.leaving .sp-cue{ opacity:0; }
-  .sp-replay{ position:fixed; bottom:14px; right:14px; z-index:600; transition:opacity .3s ease; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:1px; text-transform:uppercase; font-size:11px; background:#F4ECDD; color:#241a12; border:1.5px solid #241a12; padding:7px 12px; border-radius:2px; cursor:pointer; }
-  @keyframes sp-d1{50%{transform:translate(17px,-24px) rotate(2.2deg)}}
-  @keyframes sp-d2{50%{transform:translate(-22px,-15px) rotate(-2.6deg)}}
-  @keyframes sp-d3{50%{transform:translate(15px,22px) rotate(2deg)}}
-  @keyframes sp-d4{50%{transform:translate(-18px,19px) rotate(-2.2deg)}}
+.hood{margin-top:14px;font-size:clamp(20px,2.1vw,26px);font-weight:600;letter-spacing:-.01em}
+.hood b{display:inline-block;color:var(--orange);white-space:nowrap;transition:opacity .4s,transform .4s}
+.hood b.out{opacity:0;transform:translateY(-8px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.biz{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 16px;margin-top:28px}
+.biz button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:16px}
+.biz .im{display:block;overflow:hidden;border-radius:16px}
+.biz img{width:100%;aspect-ratio:1.1;object-fit:cover;transition:transform .35s}
+.biz button:hover img{transform:scale(1.05)}
+.biz button:hover b{color:var(--orange)}
+.biz b{display:block;margin-top:10px;line-height:1.25}
+.biz .k{font-size:15px;color:var(--soft)}
+dialog{border:0;padding:0;background:var(--white);color:var(--ink);border-radius:28px;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 32px);box-shadow:0 30px 80px rgba(36,26,18,.4)}
+dialog::backdrop{background:rgba(36,26,18,.6)}
+dialog .in{position:relative;display:grid;grid-template-columns:1fr 1.1fr}
+dialog img{width:100%;height:100%;min-height:340px;object-fit:cover}
+dialog .tx{padding:52px 32px 32px;align-self:center}
+dialog .cert1{font-weight:600;font-size:14px;color:var(--orange)}
+dialog h3{font-size:24px;line-height:1.2;margin-top:4px}
+dialog .meta{color:var(--soft);font-size:15px;margin-top:4px}
+dialog .about{margin:16px 0 22px}
+dialog .act{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+dialog .ig{display:inline-flex;align-items:center;min-height:44px}
+dialog .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper);color:var(--ink);font:400 26px/1 "DM Sans",sans-serif;cursor:pointer}
+.qr{display:flex;align-items:center;gap:14px;margin-top:22px}
+.qr img{width:92px;height:92px;border:1px solid var(--line);border-radius:12px}
+.qr p{font-size:15px;color:var(--soft);max-width:15em}
+.qr b{display:block;color:var(--ink)}
+.end .qr{justify-content:center;text-align:left}
+.end .qr p{margin:0;color:var(--paper);font-size:15px}
+.brand,.council{background:var(--paper)}
+.brand{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:26px 30px;margin-top:36px}
+.brand p{max-width:40em}
 
-  /* ===== modern-vintage sections ===== */
-  .msec{ position:relative; padding:clamp(60px,8vw,116px) clamp(22px,5vw,54px); border-top:1.5px solid var(--ink); }
-  .msec .wrap{ max-width:1120px; margin:0 auto; }
-  .msec.center{ text-align:center; }
-  .msec .eyebrow{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:3px; text-transform:uppercase; font-size:12px; color:var(--orange); }
-  .msec h2{ font-family:"Anton",sans-serif; text-transform:uppercase; line-height:1.0; color:var(--ink); font-size:clamp(30px,4.8vw,58px); margin:14px 0 0; }
-  .msec h2 .u{ font-family:"Permanent Marker",cursive; color:var(--orange); text-transform:uppercase; font-size:1.02em; display:inline-block; transform:rotate(-2deg); }
-  .msec .lead{ font-size:clamp(16px,1.9vw,19px); color:#4a3a2c; max-width:56ch; margin:22px 0 0; line-height:1.55; }
-  .msec.center .lead{ margin-left:auto; margin-right:auto; }
-  .msec .pull{ font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(22px,3vw,36px); color:var(--orange); line-height:1.04; margin-top:34px; max-width:22ch; }
-  .msec.center .pull{ margin-left:auto; margin-right:auto; }
-  .msec.dark{ background:var(--mahog); color:var(--cream); border-top-color:#1c110a; }
-  .msec.dark h2{ color:var(--cream); } .msec.dark .lead{ color:#e7d9c9; } .msec.dark .eyebrow{ color:var(--gold); } .msec.dark h2 .u{ color:#e0904a; }
-  .msec.dark .platnote{ color:#e7d9c9; border-color:rgba(231,217,201,.4); }
-  #membership h2 .u{ color:#D6532B; }
-  .msec.moss{ background:var(--moss); color:#E1F5EE; border-top-color:#22463c; }
-  .msec.moss h2{ color:#E1F5EE; } .msec.moss .lead{ color:#cfeee2; } .msec.moss .eyebrow{ color:#9FE1CB; } .msec.moss h2 .u{ color:#F4ECDD; }
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.pair .brand{margin:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px}
+.join{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.join>img{width:100%;height:100%;object-fit:cover;min-height:300px}
+.join>div{padding:clamp(28px,4.5vw,60px)}
+.join li{padding:12px 0;border-bottom:1px solid var(--line)}
+.perk{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;margin-top:12px}
+.perk img{width:60px;height:60px;object-fit:cover;border-radius:14px}
+.perk p{font-size:15px;line-height:1.4;color:var(--soft)}
+.perk b{display:block;color:var(--ink);font-size:16px}
+.join ul{margin:18px 0 24px}
+.price{font:400 44px/1 Anton,Impact,sans-serif}.price small{font:500 16px "DM Sans",sans-serif}
 
-  .mbtn{ display:inline-block; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:1px; text-transform:uppercase; font-size:13px; padding:14px 28px; border-radius:2px; text-decoration:none; cursor:pointer; border:1.5px solid transparent; }
-  .mbtn.fill{ background:var(--orange); color:#fff; }
-  .mbtn.ghost{ background:transparent; color:currentColor; border-color:currentColor; }
-  .mbtn.static{ background:transparent; color:currentColor; border-color:currentColor; opacity:.65; cursor:default; }
-  .mbtn.dark{ background:var(--mahog); color:var(--cream); }
+.note{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.note>img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover}
+.note h2{font-size:clamp(25px,2.7vw,36px)}
+.note p{margin-top:18px;max-width:36em;color:var(--soft)}
+.council{margin-top:clamp(44px,6vw,76px);padding:28px 30px}
+.council ul{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:20px}
+.council img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+.council span{display:block;font-size:15px;line-height:1.35;color:var(--soft)}
 
-  /* why woven: storybook carousel */
-  #why{ background:var(--cream); }
-  .chl{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:3px; text-transform:uppercase; font-size:12px; color:var(--orange); }
-  .chlead{ font-family:"Anton",sans-serif; text-transform:uppercase; line-height:1.05; font-size:clamp(30px,4.6vw,52px); color:var(--ink); margin:10px 0 0; }
-  .chp{ font-size:clamp(16px,1.9vw,19px); line-height:1.65; color:#4a3a2c; max-width:52ch; margin:22px auto 0; }
-  .scene{ font-size:clamp(19px,2.6vw,27px); line-height:1.3; font-weight:500; color:var(--ink); max-width:30ch; margin:20px auto 0; text-wrap:balance; }
-  .sdot{ display:block; width:8px; height:8px; border-radius:50%; background:var(--orange); margin:16px auto 0; }
-  .big{ font-size:clamp(21px,3vw,32px); line-height:1.4; font-weight:500; color:var(--ink); max-width:28ch; margin:24px auto 0; text-wrap:balance; }
-  .num{ white-space:nowrap; font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; color:var(--orange); font-size:1.5em; line-height:1; background:linear-gradient(transparent 62%, rgba(199,154,62,.4) 62%); padding:0 .12em; }
-  .trust{ font-weight:700; color:var(--orange); }
-  .book{ max-width:860px; margin:44px auto 0; }
-  .bk-track{ display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; outline-offset:6px; }
-  .bk-track::-webkit-scrollbar{ display:none; }
-  .bk-slide{ flex:0 0 100%; scroll-snap-align:center; box-sizing:border-box; min-height:clamp(480px,56vw,560px); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(30px,5vw,56px) clamp(20px,5vw,56px); background:#FBF6EE; border:1.5px solid var(--line); border-radius:14px; box-shadow:0 14px 34px rgba(36,26,18,.08); text-align:center; }
-  .chend{ font-weight:700; font-size:clamp(20px,2.6vw,28px); color:var(--orange); margin:26px 0 0; line-height:1.2; }
-  .msec.center .bk-last .mbtns{ justify-content:center; margin-top:22px; }
-  .bk-src{ font-size:12px; line-height:1.45; color:#7a5c4e; max-width:52ch; margin:26px auto 0; }
-  .bk-ctrl{ display:flex; align-items:center; justify-content:center; gap:18px; margin-top:22px; }
-  .bk-btn{ width:44px; height:44px; border-radius:50%; border:1.5px solid var(--ink); background:transparent; color:var(--ink); font-size:20px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-  .bk-btn:hover:not(:disabled){ background:var(--ink); color:var(--cream); }
-  .bk-btn:disabled{ opacity:.3; cursor:default; }
-  .bk-btn:focus-visible,.bk-dot:focus-visible{ outline:3px solid var(--orange); outline-offset:3px; }
-  .bk-dots{ display:flex; gap:10px; }
-  .bk-dot{ width:11px; height:11px; border-radius:50%; border:1.5px solid var(--orange); background:transparent; padding:0; cursor:pointer; }
-  .bk-dot.on{ background:var(--orange); }
-  .bk-hint{ margin:12px 0 0; font-size:12.5px; letter-spacing:.3px; color:#7a5c4e; }
-  @media(max-width:700px){ .bk-slide{ min-height:520px; } }
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,5vw,72px);align-items:start}
+.faq .lead{font-size:17px;margin-top:14px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq .panel{padding:6px clamp(18px,3vw,34px)}
+.faq details:last-child{border:0}
+.faq summary{display:flex;justify-content:space-between;gap:18px;align-items:center;min-height:56px;padding:14px 0;cursor:pointer;font-weight:600;font-size:16.5px;line-height:1.35;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--orange);font:400 30px/1 "DM Sans",sans-serif;transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:20px;max-width:38em;color:var(--soft)}
 
-  /* why woven: compact */
-  #why.msec{ padding-top:clamp(40px,5vw,68px); padding-bottom:clamp(40px,5vw,68px); }
-  #why h2{ font-size:clamp(26px,3.8vw,44px); }
-  #why .book{ margin-top:30px; }
-  #why .bk-slide{ min-height:clamp(340px,38vw,400px); padding:clamp(24px,4vw,38px) clamp(18px,4vw,44px); }
-  #why .chlead{ font-size:clamp(26px,3.5vw,40px); }
-  #why .chp{ font-size:clamp(15px,1.7vw,17px); margin-top:16px; line-height:1.55; }
-  #why .chp-lead{ font-size:clamp(17px,2vw,21px); font-weight:500; color:var(--ink); margin:14px auto 6px; max-width:34ch; line-height:1.4; }
-  #why .scene{ font-size:clamp(17px,2.2vw,22px); margin-top:12px; max-width:34ch; }
-  #why .sdot{ margin-top:10px; width:7px; height:7px; }
-  #why .big{ font-size:clamp(19px,2.5vw,27px); margin-top:18px; }
-  #why .chend{ margin-top:18px; }
-  #why .bk-src{ margin-top:18px; }
-  #why .bk-ctrl{ margin-top:16px; } #why .bk-btn{ width:40px; height:40px; }
-  @media(max-width:700px){ #why .bk-slide{ min-height:420px; } }
+.end{background:var(--brown);color:var(--paper);text-align:center}
+.end p{margin:16px auto 28px;max-width:32em;font-size:17px}
+.loop{margin:clamp(36px,4vw,52px) auto 0;max-width:520px;border-top:1px solid rgba(252,247,236,.2);padding-top:clamp(28px,3vw,40px)}
+.loop label{display:block;font-weight:600;margin-bottom:14px}
+.loop div{display:flex;gap:10px}
+.loop input{flex:1;min-width:0;min-height:48px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--paper);background:#fff;color:var(--ink);font:16px "DM Sans",sans-serif}
+.loop .btn{background:var(--paper);border-color:var(--paper);color:var(--brown);font:600 16px "DM Sans",sans-serif;cursor:pointer}
+.end .loop p{margin:12px 0 0;font-size:15px;min-height:1.5em}
+footer{position:relative;margin-top:-1px;background:var(--brown);color:#EFE3CF;padding-block:30px;font-size:15px}
+footer .w{border-top:1px solid rgba(252,247,236,.2);padding-top:30px;display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center}
+footer .ic{display:grid;place-items:center;width:44px;height:44px;margin-inline:-11px;border-radius:50%}
+footer .ic:hover{color:#fff;background:rgba(252,247,236,.12)}
+footer .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 26px}
+footer img{width:120px;margin-right:auto}
 
-  #why .chp-lead2{ font-size:clamp(15px,1.8vw,18px); font-weight:500; color:var(--ink); margin-top:22px; max-width:none; }
-  .flow{ list-style:none; margin:14px auto 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:700px; counter-reset:fl; }
-  .flow li{ position:relative; counter-increment:fl; background:var(--cream); border:1.5px solid var(--line); border-radius:10px; padding:14px 12px 14px; font-size:13.5px; line-height:1.4; color:#4a3a2c; }
-  .flow li::before{ content:counter(fl); display:flex; align-items:center; justify-content:center; width:24px; height:24px; margin:0 auto 8px; border-radius:50%; background:var(--orange); color:#FBF6EE; font-family:"Anton",sans-serif; font-size:13px; }
-  .flow li+li::after{ content:"\2192"; position:absolute; left:-15px; top:50%; transform:translateY(-50%); color:var(--orange); font-size:16px; font-weight:700; }
-  .flow b{ display:block; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.5px; font-size:14.5px; color:var(--ink); margin-bottom:2px; }
-  .flow span{ display:block; }
-  @media(max-width:700px){ .flow{ grid-template-columns:1fr; } .flow li+li::after{ content:"\2193"; left:50%; top:-14px; transform:translateX(-50%); } #why .bk-slide{ min-height:470px; } }
-  #why .mget{list-style:none;margin:14px auto 4px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;text-align:left}
-#why .mget li{background:var(--paper,#EBE1CC);border:1px solid var(--line,#C9B48C);border-radius:12px;padding:12px 14px}
-#why .mget b{display:block;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--orange,#BC4B26);margin-bottom:4px;font-weight:600}
-#why .mget span{display:block;font-size:14px;line-height:1.4;color:var(--ink,#241A12)}
-@media(max-width:700px){#why .mget{grid-template-columns:1fr}#why .mget span{font-size:13.5px}#why .bk-slide{min-height:470px}}
-#join.msec{padding-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
-#join h2{font-size:clamp(26px,3.6vw,42px)}
-#join .tiers{margin-top:22px}
-#join .mjoin-lead{margin-top:10px;font-size:15px}
-#join .mbtns{margin-top:18px}
-#join .platnote{margin-top:12px}
-footer.mfoot{border-top:1px solid rgba(244,236,221,.18)}
-#loop.msec.dark{background:linear-gradient(rgba(30,62,52,.8),rgba(30,62,52,.88)),url(community-toast.jpg) center 40%/cover no-repeat}
-#dollar{background:#F4ECDD}
-#dollar .djrow li{background:#EBE1CC}
-.mfoot .signup-intro{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:12px;color:#e0904a;margin:0 0 14px}
-.cmp-more,.swipe-hint{display:none}
 @media(max-width:900px){
-#compare .cmp{margin-top:28px;gap:14px}
-.cmp-more{display:inline-block;margin-top:18px;background:transparent;border:1.5px solid var(--orange);color:var(--orange);font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:12px;padding:11px 20px;border-radius:999px;cursor:pointer}
+ nav ul{display:none}nav .btn{margin-left:auto}
+ .hero,.cert,.join,.faq{grid-template-columns:1fr}
+ .biz{grid-template-columns:repeat(3,1fr)}
+ .pair{grid-template-columns:1fr}
+ .qr{display:none}
+ .pile{max-width:min(400px,84vw)}
+ .cert .l{border-right:0;border-bottom:1px solid var(--line)}
+ .join>img{max-height:380px}
+ .council ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 }
-@media(max-width:700px){
-#guide .djrow{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-#guide .djrow li{padding:14px 12px 16px}
-#guide .djrow strong{font-size:14px}
-#guide .djrow p{font-size:13px;margin-top:8px;line-height:1.45}
-#loop .floop-row,#dollar .djrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 22px 10px;margin-left:-22px;margin-right:-22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-#loop .floop-row::-webkit-scrollbar,#dollar .djrow::-webkit-scrollbar{display:none}
-#loop .fnode{flex:0 0 84%;scroll-snap-align:center}
-#loop .farw{display:none}
-#dollar .djrow li{flex:0 0 80%;scroll-snap-align:center}
-.swipe-hint{display:block;font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:11px;margin-top:4px}
-#loop .swipe-hint{color:#e7d9c9}
-#dollar .swipe-hint{color:#7A5C4E}
+@media(max-width:640px){.stats{grid-template-columns:1fr}.folk{grid-template-columns:repeat(5,1fr)}.street{grid-template-columns:repeat(5,1fr);border:0;row-gap:22px}.street li{border-bottom:5px solid #D9CAB3}
+@media(max-width:560px){
+ .app{grid-template-columns:1fr}.phone{max-width:250px;margin-inline:auto;order:2}
+ .steps{grid-template-columns:1fr;gap:12px}
+ .steps li{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:20px}
+ .steps b{grid-row:1/3;margin:0}
+ .biz{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding-left:20px}
+ dialog .in{grid-template-columns:1fr}dialog img{min-height:0;height:210px}dialog .tx{padding:22px 22px 26px}
+ .biz li{flex:0 0 58%;scroll-snap-align:start}
+ .btns .btn{width:100%}
+ .loop div{flex-direction:column}.loop input{flex:none}
+ .note{grid-template-columns:1fr}
+ .council ul{grid-template-columns:1fr 1fr}
 }
-#guide .gpanel .defs{margin:0;border-top:0}
-#guide .gpanel .def:last-child{border-bottom:0}
-@media(max-width:900px){
-#compare .cmp-more{display:none}
-#compare .cmp-col:not(.woven){display:block;padding:0}
-#compare .cmp-col:not(.woven) .tag{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;cursor:pointer}
-#compare .cmp-col:not(.woven) .tag::after{content:"+";font-family:"Oswald",sans-serif;font-size:22px;line-height:1;color:var(--orange)}
-#compare .cmp-col:not(.woven).open .tag::after{content:"\2212"}
-#compare .cmp-col:not(.woven) ul{display:none;margin:0;padding:0 20px 18px}
-#compare .cmp-col:not(.woven).open ul{display:block}
-#compare .cmp-col:not(.woven) .tag:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
-}
-.fmore{margin-top:18px}
-.fmore summary{list-style:none;display:inline-block;cursor:pointer;border:1.5px solid var(--orange);color:var(--orange);font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:12px;padding:10px 20px;border-radius:999px}
-.fmore summary::-webkit-details-marker{display:none}
-.fmore summary:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.fmore .fm-close{display:none}
-.fmore[open] .fm-open{display:none}
-.fmore[open] .fm-close{display:inline}
-.fmore[open] summary{margin-bottom:2px}
-#guide .djobs.gloss{margin-top:64px;padding-top:56px;border-top:1.5px solid rgba(159,225,203,.35);max-width:none}
-#guide .gpanel{background:#F4ECDD;border:1.5px solid #C9B48C;border-radius:14px;padding:clamp(10px,2vw,22px);max-width:860px;margin:28px auto 0;color:#241A12;text-align:left}
-#join .mjoin{margin-top:0;padding-top:0;border-top:0}
-#join{background:#F4ECDD}
-#join .mjoin-lead,#join .mnote{color:#4a3a2c}
-#join .platnote{color:#7A5C4E;border-color:#C9B48C}
-.whynote{ margin:18px auto 0; font-size:12.5px; letter-spacing:.2px; color:#ffdccb; max-width:56ch; }
-  .msec.cta{ background:var(--orange); color:#fff2ea; border-top-color:#8f3a1c; }
-  .msec.cta h2{ color:#fff; } .msec.cta .lead{ color:#ffe7dd; } .msec.cta .eyebrow{ color:#ffdccb; } .msec.cta h2 .u{ color:#fff; }
-  .mbtns{ display:flex; gap:14px; flex-wrap:wrap; margin-top:32px; }
-  .platnote{ display:inline-block; font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:2px; font-size:11px; color:#9c7b6a; border:1.5px solid var(--line); border-radius:999px; padding:6px 15px; margin-top:16px; }
-  .msec.center .mbtns{ justify-content:center; }
-
-  /* community photo band */
-  .band{ position:relative; min-height:clamp(320px,44vw,520px); display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; border-top:1.5px solid var(--ink); }
-  .band .bg{ position:absolute; inset:0; background-size:cover; background-position:center; }
-  .band .ov{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(30,18,10,.35), rgba(30,18,10,.62)); }
-  .band .in{ position:relative; z-index:2; color:var(--cream); padding:40px clamp(22px,5vw,54px); max-width:900px; }
-  .band .eyebrow{ color:#f0c79a; }
-  .band h2{ color:var(--cream); }
-
-  /* partners grid */
-  .pgrid{ display:flex; flex-wrap:wrap; justify-content:center; gap:22px; margin-top:46px; }
-  .pcardw{ flex:0 1 190px; max-width:206px; background:var(--cream); border:1px solid var(--line); padding:8px 8px 16px; box-shadow:0 18px 38px rgba(20,10,4,.34); transform:rotate(-1.4deg); }
-  .pcardw:nth-child(even){ transform:rotate(1.6deg); }
-  .pcardw:nth-child(3n){ transform:rotate(-.6deg); }
-  .pcardw .pph{ aspect-ratio:1/1; background-size:cover; background-position:center; }
-  .pcardw .pn{ font-family:"Oswald",sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.5px; font-size:13.5px; margin-top:11px; color:var(--ink); text-align:center; line-height:1.1; }
-  .pcardw .pc{ font-family:"DM Sans",sans-serif; font-size:10.5px; text-transform:uppercase; letter-spacing:2px; color:#9C7B6A; text-align:center; margin-top:4px; }
-  .council-row{ display:flex; justify-content:center; gap:22px; margin-top:52px; }
-  .adv{ container-type:inline-size; display:block; flex:1 1 0; max-width:208px; min-width:0; background:none; border:0; padding:0; color:inherit; font:inherit; text-align:center; cursor:pointer; }
-  .adv .arch{ display:block; padding:6px; border:1.5px solid rgba(244,236,221,.45); border-radius:999px 999px 0 0; transition:border-color .2s; }
-  .adv .arch img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:999px 999px 0 0; filter:saturate(.92); transition:filter .2s; }
-  .adv:hover .arch{ border-color:var(--gold); }
-  .adv[aria-selected="true"] .arch{ border-color:#9FE1CB; box-shadow:0 0 0 1px #9FE1CB; }
-  .adv:hover .arch img, .adv[aria-selected="true"] .arch img{ filter:none; }
-  .adv:focus-visible{ outline:none; } .adv:focus-visible .arch{ outline:2px solid #9FE1CB; outline-offset:4px; }
-  .adv .an{ display:block; font-family:"Anton",sans-serif; text-transform:uppercase; letter-spacing:.5px; font-size:24px; line-height:1; color:#F4ECDD; margin-top:18px; }
-  .adv .ar{ display:block; font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.1em; font-size:clamp(8px,4.8cqw,10.5px); line-height:1.5; color:#9FE1CB; margin-top:7px; white-space:nowrap; }
-  @container (max-width:176px){ .adv .ar{ white-space:normal; font-size:9.5px; } }
-  .adv-panel{ max-width:760px; margin:40px auto 0; min-height:96px; padding:30px 36px; background:#9FE1CB; border-radius:4px; text-align:left; display:flex; flex-direction:column; justify-content:center; box-shadow:0 14px 34px rgba(10,30,22,.28); }
-  .adv-panel h3{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.5px; font-size:26px; color:#1d3d34; margin-bottom:12px; }
-  .adv-panel p{ font-size:16px; line-height:1.68; color:#1d3d34; }
-  .adv-panel .adv-hint{ text-align:center; font-style:italic; color:#2D5A4F; }
-  #council h2 .u{ font-family:"Anton",sans-serif; font-weight:400; transform:none; color:#9FE1CB; font-size:1em; }
-  .advbios{ display:none; }
-  .founder-grid{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:clamp(34px,6vw,76px); align-items:center; }
-  .founder-photo .farch{ padding:8px; border:1.5px solid var(--ink); border-radius:999px 999px 0 0; }
-  .founder-photo .farch img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; border-radius:999px 999px 0 0; }
-  .founder-copy .eyebrow{ margin-bottom:18px; }
-  .founder-copy p{ font-size:clamp(16px,1.7vw,18px); line-height:1.65; color:#4a3a2c; margin-top:16px; max-width:58ch; }
-  .founder-copy p.fl{ font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(24px,3.2vw,38px); line-height:1.08; color:var(--ink); margin-top:0; max-width:24ch; }
-  .founder-copy p.ftag2{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; font-size:13px; color:var(--orange); margin-top:26px; }
-  .founder-copy p.fsig{ font-family:"Permanent Marker",cursive; font-size:clamp(20px,2.4vw,26px); color:var(--ink); margin-top:10px; transform:rotate(-1.5deg); transform-origin:left center; }
-
-  /* guide two layers */
-  .layers{ display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-top:46px; text-align:left; }
-  @media(max-width:900px){ .layers{ grid-template-columns:1fr; } }
-  .layer{ border-top:2px solid currentColor; padding-top:20px; display:flex; flex-direction:column; }
-  .layer .tag{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:11px; color:var(--orange); }
-  .msec.moss .layer .tag{ color:#9FE1CB; }
-  .layer h3{ font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(20px,2.4vw,27px); margin:10px 0 0; line-height:1.18; letter-spacing:.2px; text-wrap:balance; }
-  .layer p{ font-size:15px; line-height:1.55; margin-top:14px; opacity:.92; text-wrap:pretty; }
-  .layer .you{ margin-top:auto; padding-top:14px; border-top:1px solid rgba(36,26,18,.28); font-size:14.5px; }
-  .layer p:first-of-type{ margin-bottom:18px; }
-  @media(min-width:901px){ .layer .you{ min-height:108px; } .layer h3{ min-height:3.54em; } }
-  .layer .you b{ display:block; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:11px; color:var(--orange); margin-bottom:5px; }
-  .inside-h{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(24px,3.4vw,38px); line-height:1.1; margin-top:10px; text-wrap:balance; }
-  .inside .layers{ grid-template-columns:repeat(2,1fr); gap:48px 64px; max-width:820px; margin:44px auto 0; }
-  .inside .layer{ border-top:none; padding-top:0; }
-  .inside .layer h3{ min-height:0; letter-spacing:.8px; line-height:1.3; font-size:clamp(19px,2vw,24px); }
-  .inside .layer p{ margin-top:10px; font-size:15.5px; }
-  .inside .layer p:first-of-type{ margin-bottom:0; }
-  .inside-h{ letter-spacing:.8px; }
-  @media(max-width:700px){ .inside .layers{ grid-template-columns:1fr; gap:34px; } }
-  #guide .layers .layer h3{ letter-spacing:.6px; line-height:1.25; }
-  .layers.steps{ position:relative; }
-  .layers.steps .layer{ border-top:none; padding-top:0; position:relative; }
-  .layers.steps .num{ width:46px; height:46px; border-radius:50%; background:var(--mahog); color:var(--cream); font-family:"Anton",sans-serif; font-size:20px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; position:relative; z-index:1; box-shadow:0 0 0 6px var(--paper,#EBE1CC); }
-  .layers.steps .layer:not(:last-child)::after{ content:""; position:absolute; top:22px; left:58px; width:calc(100% - 32px); border-top:2px dashed var(--orange); z-index:0; }
-  @media(max-width:900px){ .layers.steps .layer:not(:last-child)::after{ display:none; } }
-  .inside{ background:#FBF6EE; color:var(--ink); border:1.5px solid var(--line); border-radius:10px; padding:52px 40px 56px; margin-top:64px; text-align:center; box-shadow:0 14px 34px rgba(36,26,18,.08); }
-  .inside .eyebrow{ color:var(--orange); }
-  .inside-h{ color:var(--ink); }
-  .inside .layers{ text-align:left; }
-  .inside .layer h3{ color:var(--ink); }
-  .inside .layer p{ color:#5a4838; opacity:1; }
-  .inside .layer .tag{ color:var(--orange); }
-  .inside .ico{ width:46px; height:46px; border-radius:50%; background:var(--orange); color:#FBF6EE; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
-  .inside .ico svg{ width:24px; height:24px; }
-  @media(max-width:700px){ .inside{ padding:36px 22px 40px; margin-top:44px; } }
-  .mgrid{ display:grid; grid-template-columns:minmax(220px,260px) 1fr; gap:56px; align-items:center; max-width:820px; margin:44px auto 0; text-align:left; }
-  .phone{ width:100%; max-width:260px; aspect-ratio:9/18.5; border:10px solid var(--mahog); border-radius:38px; background:var(--mahog); box-shadow:0 22px 44px rgba(36,26,18,.28); position:relative; overflow:hidden; justify-self:center; }
-  .phone::before{ content:""; position:absolute; top:8px; left:50%; width:70px; height:18px; margin-left:-35px; background:var(--mahog); border-radius:12px; z-index:3; }
-  .phone .screen{ width:100%; height:100%; background:#F5EFE8; border-radius:26px; overflow:hidden; display:flex; align-items:center; justify-content:center; position:relative; }
-  .phone .screen img{ width:100%; height:100%; object-fit:cover; object-position:top; position:absolute; inset:0; z-index:2; }
-  .phone .screen .ph-logo{ position:static; width:60%; height:auto; object-fit:contain; opacity:.85; z-index:1; }
-  .mlist{ display:flex; flex-direction:column; gap:28px; }
-  .mrow{ display:flex; gap:18px; align-items:flex-start; }
-  .mrow .ico{ flex:none; margin-bottom:0; }
-  .mrow .tag{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:11px; color:var(--orange); }
-  .mrow h3{ font-family:"Anton",sans-serif; text-transform:uppercase; font-size:clamp(18px,2vw,22px); letter-spacing:.8px; line-height:1.3; margin-top:6px; }
-  .mrow p{ margin-top:6px; font-size:15.5px; line-height:1.5; }
-  @media(max-width:760px){ .mgrid{ grid-template-columns:1fr; gap:34px; } .phone{ max-width:220px; } }
-  .cmp{ display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:22px; margin-top:40px; text-align:left; align-items:stretch; }
-  .cmp-col{ border:1.5px solid var(--line); border-radius:6px; padding:24px 22px 26px; background:rgba(255,255,255,.35); }
-  .cmp-col .tag{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:12px; color:#7A5C4E; }
-  .cmp-col ul{ list-style:none; margin-top:14px; }
-  .cmp-col li{ font-size:15.5px; line-height:1.45; padding:10px 0 10px 24px; position:relative; color:#5a4838; border-top:1px solid rgba(36,26,18,.14); }
-  .cmp-col li:first-child{ border-top:none; }
-  .cmp-col li::before{ content:"\2715"; position:absolute; left:0; top:11px; font-size:12px; color:#9C7B6A; }
-  .cmp-col.woven{ background:#FBF6EE; border:2px solid var(--orange); box-shadow:0 14px 30px rgba(36,26,18,.1); }
-  .cmp-col.woven .tag{ color:var(--orange); }
-  .cmp-col.woven li{ color:var(--ink); font-weight:500; }
-  .cmp-col.woven li::before{ content:"\2713"; color:var(--orange); font-size:15px; font-weight:700; top:9px; }
-  .cmp .nu{ display:inline-block; margin-left:6px; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; font-size:10px; color:var(--orange); border:1px solid var(--orange); border-radius:999px; padding:1px 8px; vertical-align:middle; }
-  .cmp-close{ max-width:60ch; margin:40px auto 0; font-weight:500; }
-  @media(max-width:900px){ .cmp{ grid-template-columns:1fr; } .cmp-col.woven{ order:-1; } }
-  .soon{ margin-top:44px; padding:26px 30px 28px; border:1.5px dashed rgba(36,26,18,.42); border-radius:3px; background:rgba(36,26,18,.04); text-align:left; }
-  .soon-tag{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; font-size:12px; color:var(--orange); }
-  .soon-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px 40px; margin-top:14px; }
-  .soon-item h4{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.3px; font-size:19px; line-height:1.2; color:var(--ink); }
-  .soon-item p{ font-size:15px; line-height:1.55; margin-top:8px; opacity:.92; text-wrap:pretty; }
-  @media(max-width:900px){ .soon{ margin-top:34px; padding:22px 20px 24px; } .soon-grid{ grid-template-columns:1fr; } }
-  .layer ul{ list-style:none; margin-top:14px; }
-  .layer li{ font-size:14px; line-height:1.5; padding-left:18px; position:relative; margin-top:8px; opacity:.92; }
-  .layer li::before{ content:""; position:absolute; left:0; top:9px; width:7px; height:7px; background:currentColor; border-radius:1px; transform:rotate(45deg); }
-
-  /* membership tiers */
-  .mjoin{ margin-top:52px; padding-top:48px; border-top:1.5px solid var(--line); }
-  .mjoin-lead{ font-size:16px; line-height:1.55; color:#5a4838; max-width:52ch; margin:16px auto 0; }
-  .inside .mnote{ color:#5a4838; }
-  .inside .mjoin .u{ color:var(--orange); }
-  .brandcta{ margin:72px auto 0; padding-top:56px; border-top:1.5px solid rgba(231,217,201,.25); max-width:720px; }
-  .brandcta h3{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; font-size:clamp(30px,4.4vw,46px); line-height:1.05; color:var(--cream); margin-top:12px; }
-  .brandcta h3 .u{ color:#e0904a; }
-  .brandcta .lead{ margin-left:auto; margin-right:auto; }
-  .defs{ max-width:860px; margin:44px auto 0; text-align:left; border-top:1.5px solid var(--ink); }
-  .def{ border-bottom:1.5px solid var(--line); }
-  .def summary{ list-style:none; cursor:pointer; display:grid; grid-template-columns:1fr 26px; align-items:center; gap:16px; padding:24px 0; }
-  .def summary::-webkit-details-marker{ display:none; }
-  .def .dt{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 18px; }
-  .dterm{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.8px; font-size:clamp(24px,3vw,34px); line-height:1.05; color:var(--ink); }
-  .dpos{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:11px; color:var(--orange); }
-  .dchev{ position:relative; width:22px; height:22px; justify-self:end; }
-  .dchev::before,.dchev::after{ content:""; position:absolute; left:50%; top:50%; width:16px; height:2px; background:var(--orange); transform:translate(-50%,-50%); transition:transform .2s ease; }
-  .dchev::after{ transform:translate(-50%,-50%) rotate(90deg); }
-  .def[open] .dchev::after{ transform:translate(-50%,-50%) rotate(0deg); }
-  .def summary:hover .dterm{ color:var(--orange); }
-  .def summary:focus-visible{ outline:2px solid var(--orange); outline-offset:4px; }
-  .def .dd{ padding:0 48px 26px 0; }
-  .def .dd p{ margin:0; font-size:clamp(16px,1.7vw,18px); line-height:1.6; color:#4a3a2c; max-width:62ch; }
-  .def .dd .dsub{ margin-top:18px; }
-  .dvals{ list-style:none; margin:16px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:14px 28px; max-width:62ch; }
-  .dvals li{ border-left:3px solid var(--orange); padding:2px 0 2px 14px; }
-  .dvals b{ display:block; font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:12px; color:var(--orange); }
-  .dvals span{ display:block; margin-top:4px; font-size:15px; line-height:1.5; color:#4a3a2c; }
-  @media(max-width:600px){ .dvals{ grid-template-columns:1fr; } }
-  .dpill{ list-style:none; margin:18px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px; }
-  .dpill li{ border:1.5px solid var(--orange); border-radius:999px; padding:7px 15px; font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; font-size:12px; color:var(--ink); }
-  @media(max-width:700px){ .def .dd{ padding-right:0; } }
-  .dpill li i{ font-style:normal; font-weight:500; text-transform:none; letter-spacing:.3px; font-size:13px; color:#7a5c4e; margin-left:6px; }
-  .djobs{ margin:56px auto 0; text-align:center; max-width:960px; }
-  .djobs .eyebrow{ color:var(--orange); }
-  .djrow{ list-style:none; margin:28px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; text-align:left; }
-  .djrow li{ border:1.5px solid var(--line); border-radius:10px; padding:18px 18px 20px; background:#FBF6EE; }
-  .djn{ width:34px; height:34px; border-radius:50%; background:var(--orange); color:#FBF6EE; font-family:"Anton",sans-serif; font-size:16px; display:flex; align-items:center; justify-content:center; }
-  .djrow strong{ display:block; font-family:"Oswald",sans-serif; font-weight:600; font-size:16px; letter-spacing:.5px; color:var(--mahogany,#3E2818); margin-bottom:4px; }
-  .djrow p{ margin:12px 0 0; font-size:15px; line-height:1.5; color:#4a3a2c; }
-  @media(max-width:900px){ .djrow{ grid-template-columns:1fr 1fr; } }
-  @media(max-width:520px){ .djrow{ grid-template-columns:1fr; } }
-  .floop{ margin:68px auto 0; max-width:1000px; text-align:center; }
-  .floop .eyebrow{ color:var(--orange); }
-  .floop-h{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.8px; font-size:clamp(24px,3.4vw,38px); line-height:1.1; color:var(--ink); margin-top:10px; text-wrap:balance; }
-  .floop-row{ display:grid; grid-template-columns:1fr 46px 1fr 46px 1fr; align-items:stretch; margin-top:38px; text-align:left; }
-  .fnode{ background:#FBF6EE; border:1.5px solid var(--line); border-radius:10px; padding:26px 24px 28px; box-shadow:0 12px 28px rgba(36,26,18,.07); }
-  .fico{ width:46px; height:46px; border-radius:50%; background:var(--orange); color:#FBF6EE; display:flex; align-items:center; justify-content:center; }
-  .fico svg{ width:24px; height:24px; }
-  .fnode h4{ font-family:"Anton",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.8px; font-size:clamp(19px,2vw,23px); line-height:1.2; color:var(--ink); margin-top:16px; }
-  .fnode p{ font-size:15px; line-height:1.55; color:#5a4838; margin-top:10px; }
-  .farw{ display:flex; align-items:center; justify-content:center; color:var(--orange); }
-  .farw svg{ width:30px; height:18px; }
-
-  /* section rhythm: break up the tan run */
-  #loop .floop{ margin-top:0; }
-  #dollar .djobs{ margin-top:0; padding-top:0; border-top:0; max-width:none; }
-  #joinwrap .mjoin{ border-top:0; padding-top:0; }
-  .msec.dark .floop-h{ color:var(--cream); } .msec.dark .floop .eyebrow{ color:var(--gold); }
-  .msec.dark .floop-back span{ color:#e0904a; } .msec.dark .floop-back::before,.msec.dark .floop-back::after{ border-top-color:#e0904a; }
-  .msec.moss .djobs .eyebrow{ color:#9FE1CB; } .msec.moss .djobs .inside-h{ color:#E1F5EE; }
-  .msec.moss .floop-back span{ color:#9FE1CB; } .msec.moss .floop-back::before,.msec.moss .floop-back::after{ border-top-color:#9FE1CB; }
-
-  /* round 4: members band and merged join */
-  .msec.moss .eyebrow{ color:#9FE1CB; }
-  .mget{ margin-top:40px; }
-  .mget strong,.djrow strong{ display:block; font-family:"Oswald",sans-serif; font-weight:600; font-size:16px; letter-spacing:.5px; color:#3E2818; margin-bottom:4px; }
-  .mget li{ text-align:left; } .mget .djn svg{ width:18px; height:18px; }
-  #dollar .mjoin{ margin-top:56px; padding-top:48px; border-top:1.5px solid rgba(159,225,203,.35); }
-  #dollar .mjoin .inside-h{ color:#E1F5EE; } #dollar .mjoin .u{ color:#F4ECDD; }
-  #dollar .mjoin-lead,#dollar .mnote{ color:#cfeee2; } #dollar .platnote{ color:#cfeee2; border-color:rgba(207,238,226,.4); }
-  .floop-back{ display:flex; align-items:center; gap:16px; margin:22px auto 0; max-width:760px; }
-  .floop-back::before,.floop-back::after{ content:""; flex:1; border-top:1.5px dashed var(--orange); }
-  .floop-back span{ display:inline-flex; align-items:center; gap:10px; font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:2px; font-size:12px; color:var(--orange); white-space:nowrap; }
-  .floop-back svg{ width:18px; height:18px; flex:none; }
-  .floop-pillars{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:24px; }
-  .floop-pillars span{ border:1.5px solid var(--orange); border-radius:999px; padding:7px 15px; font-family:"Oswald",sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:1.5px; font-size:12px; color:var(--ink); }
-  @media(max-width:820px){ .floop{ margin-top:52px; } .floop-row{ grid-template-columns:1fr; } .farw{ height:40px; } .farw svg{ transform:rotate(90deg); } .floop-back span{ white-space:normal; text-align:center; font-size:11px; letter-spacing:1.5px; } }
-  .tiers{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin:44px auto 0; max-width:720px; text-align:left; }
-  @media(max-width:620px){ .tiers{ grid-template-columns:1fr; } }
-  .tier{ border:1px solid var(--line); border-radius:4px; padding:26px 24px; background:var(--cream); box-shadow:0 16px 34px rgba(15,30,24,.28); }
-  .tier .tt{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:2px; text-transform:uppercase; font-size:12px; color:#7A5C4E; }
-  .tier .price{ font-family:"Anton",sans-serif; font-size:clamp(38px,6vw,58px); line-height:1; margin:10px 0 0; color:var(--ink); }
-  .tier .price span{ font-family:"DM Sans",sans-serif; font-size:15px; font-weight:600; letter-spacing:1px; color:#9C7B6A; }
-  .tier p{ font-size:14px; line-height:1.5; margin-top:12px; color:#5a4838; }
-  .tier.hot{ border:2px solid var(--orange); background:var(--cream); }
-  .mnote{ font-size:13px; color:#d8c6b6; max-width:52ch; margin:26px auto 0; line-height:1.5; }
-
-  /* footer */
-  .mfoot .fsignup{ max-width:460px; margin:0 auto clamp(30px,4vw,42px); padding-bottom:clamp(30px,4vw,42px); border-bottom:1px solid rgba(244,236,221,.16); }
-  .mfoot .signup{ margin-top:0; }
-  .mfoot .signup-note{ color:#e7d9c9; }
-  .mfoot{ background:var(--mahog); color:var(--cream); padding:clamp(48px,6vw,84px) clamp(22px,5vw,54px); border-top:1.5px solid #1c110a; text-align:center; }
-  .mfoot .fwm{ font-family:"Anton",sans-serif; letter-spacing:6px; font-size:30px; }
-  .mfoot .ftag{ font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:3px; text-transform:uppercase; font-size:12px; color:#e0904a; margin-top:8px; }
-  .mfoot .flinks{ font-family:"Oswald",sans-serif; font-weight:500; letter-spacing:2px; text-transform:uppercase; font-size:11px; color:#d8c6b6; margin-top:26px; }
-  .mfoot .flinks a{ color:inherit; text-decoration:none; }
-  .mfoot .fcopy{ font-size:11px; color:#9c8676; margin-top:22px; letter-spacing:.3px; }
-
-  /* ===== phone tuning ===== */
-  @media(max-width:600px){
-    .topmini{ padding:18px 20px 0; } .topmini .wmlogo{ height:34px; width:auto; } .topmini .est{ display:none; }
-    .hero-body{ padding:6px 20px 40px; }
-    .hero h1{ font-size:clamp(37px,11.5vw,58px); line-height:1.0; }
-    .hero h1 .u{ font-size:1.18em; }
-    .hero .lead{ font-size:16px; margin-top:18px; }
-    .hero .sig{ margin-top:16px; }
-    .hero .btn{ margin-top:20px; padding:13px 26px; }
-    .collage{ height:min(104vw,420px); margin-top:22px; }
-
-    .msec{ padding:52px 22px; }
-    .msec h2{ font-size:clamp(26px,8.6vw,40px); }
-    .msec .lead{ font-size:16px; margin-top:16px; }
-    .msec .pull{ font-size:clamp(22px,7vw,30px); }
-
-    .band{ min-height:290px; }
-    .band .in h2{ font-size:clamp(23px,7vw,34px) !important; }
-
-    .pgrid{ gap:13px; margin-top:34px; }
-    .pcardw{ flex:0 1 44%; max-width:none; padding:6px 6px 12px; } .pcardw .pn{ font-size:12px; margin-top:8px; } .pcardw .pc{ font-size:9.5px; }
-    .council-row{ justify-content:flex-start; gap:14px; margin:34px -22px 0; padding:0 22px 6px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-    .council-row::-webkit-scrollbar{ display:none; }
-    .adv{ flex:0 0 56%; max-width:230px; scroll-snap-align:center; }
-    .adv-panel{ margin-top:26px; padding:22px 20px; } .adv-panel h3{ font-size:22px; } .adv-panel p{ font-size:15px; }
-    .founder-grid{ grid-template-columns:1fr; gap:30px; } .founder-photo{ max-width:260px; margin:0 auto; } .founder-copy{ text-align:left; }
-
-    .layers{ gap:26px; margin-top:34px; }
-    .tiers{ gap:16px; margin-top:32px; }
-    .tier{ padding:22px 20px; }
-    .pillars summary{ padding:14px 0; gap:14px; } .pillars .pd{ padding-left:58px; } .pillars .pt{ font-size:16px; } .pillars .pd{ font-size:14px; }
-    .mbtns{ gap:12px; margin-top:26px; }
-    .mbtn{ padding:13px 22px; font-size:12px; }
-
-    .mfoot{ padding:44px 22px; } .mfoot .fwm{ font-size:24px; letter-spacing:4px; }
-    .mfoot .flinks{ line-height:2; }
-    .frame{ max-width:210px; }
-  }
-  .signup{ display:flex; gap:12px; max-width:480px; margin:30px auto 0; }
-  .signup-in{ flex:1; padding:14px 16px; border:1.5px solid var(--line); border-radius:2px; background:var(--cream); font-family:"DM Sans",sans-serif; font-size:16px; color:var(--ink); }
-  .signup-in::placeholder{ color:#9c7b6a; }
-  .signup .mbtn{ border:none; cursor:pointer; }
-  .signup-note{ font-family:"DM Sans",sans-serif; font-size:13px; color:#9c7b6a; margin:14px 0 0; }
-  @media(max-width:520px){ .signup{ flex-direction:column; } }
-</style></head>
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pile li{transition:none}}
+</style>
+</head>
 <body>
+<nav aria-label="Main"><div class="w">
+ <a href="#top"><img src="images/word.png" alt="Woven" width="324" height="80"></a>
+ <ul><li><a href="#why">Why it matters</a></li><li><a href="#how">How it works</a></li><li><a href="#businesses">Businesses</a></li><li><a href="#join">Membership</a></li><li><a href="#faq">FAQ</a></li></ul>
+ <a class="btn go" href="https://apps.apple.com/app/id6772830708">Get the app</a>
+</div></nav>
 
-<div id="splash">
-  <div class="sp-field" id="spfield"></div>
-  <div class="sp-vign"></div>
-  <div class="sp-grain"></div>
+<main id="top">
+<div class="w hero">
+ <div>
+  <h1>The <span class="mk">Trust</span> <span class="nw">Standard for</span> <span class="nw">Black &amp; Brown</span> Brands</h1>
+  <p class="lead">You already want to shop Black and Brown-owned. Woven™ tells you who to trust.</p>
+  <div class="btns"><a class="btn go" href="https://apps.apple.com/app/id6772830708">Browse the free Guide</a><a class="btn" href="#how">See how it works</a></div>
+  <p class="small">New York City. On iPhone, with Android coming soon.</p>
+  <div class="qr"><img src="images/app-qr.svg" alt="QR code for Woven in the App Store" width="92" height="92"><p><b>On a computer?</b> Point your iPhone camera here to get the app.</p></div>
+ </div>
+ <div role="group" aria-label="Photos of our founding partners">
+  <ul class="pile" id="pile">
+   <li data-i="0"><img src="images/cup.jpg" alt="Coffee Uplifts People" draggable="false"></li>
+   <li data-i="1"><img src="images/file-gumbo.jpg" alt="Filé Gumbo Bar" draggable="false"></li>
+   <li data-i="2"><img src="images/harlem-cycle.jpg" alt="Harlem Cycle" draggable="false"></li>
+   <li data-i="3"><img src="images/levue-loft.jpg" alt="The LeVue Loft" draggable="false"></li>
+   <li data-i="4"><img src="images/baked-cravings.jpg" alt="Baked Cravings" draggable="false"></li>
+   <li data-i="5"><img src="images/rogers-garden.jpg" alt="The Rogers Garden" draggable="false"></li>
+   <li data-i="6"><img src="images/miss-barbs.jpg" alt="Miss Barb’s" draggable="false"></li>
+   <li data-i="7"><img src="images/rogers-burgers.jpg" alt="Rogers Burgers" draggable="false"></li>
+   <li data-i="8"><img src="images/bed-vyne.jpg" alt="Bed-Vyne Wine" draggable="false"></li>
+   <li data-i="9"><img src="images/celsious.jpg" alt="Celsious" draggable="false"></li>
+  </ul>
+  <div class="flip"><button type="button" id="prev" aria-label="Previous photo">←</button><span id="count" aria-live="polite"></span><button type="button" id="next" aria-label="Next photo">→</button></div>
+ </div>
 </div>
-<button id="spreplay" class="sp-replay">Replay intro</button>
 
-<div class="grain"></div>
+<div class="skyline" aria-hidden="true"><svg viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice"><path class="far" d="M610.0 150V88H670.0V150ZM618.0 150V66H662.0V150ZM625.0 150V46H655.0V150ZM632.0 150V38H648.0V150ZM636.0 150V28H644.0V150ZM638.6 28L640 4L641.4 28ZM822 150V80H862V150ZM828 150V56H856V150ZM828 56L832 44L836 36L840 28L842 8L844 28L848 36L852 44L856 56ZM280 150V136H320V150ZM280 136L289 32L311 32L320 136ZM299 32L300 6L301 32ZM738 150V24H751V150ZM925 150V38H941V150ZM1010 150L1010 62L1036 46L1036 150ZM1096 150V68H1120V150ZM1180 150V78H1210V150ZM1262 150V60H1284V150ZM1340 150V84H1372V150ZM20 150V86H50V150ZM84 150V68H108V150ZM150 150V92H184V150ZM222 150V74H248V150ZM350 150V78H380V150ZM408 150V58H432V150ZM470 150V86H504V150ZM536 150V64H562V150ZM700 150V76H724V150ZM780 150V84H808V150ZM884 150V72H912V150ZM966 150V84H996V150ZM1398 150V72H1428V150Z"/><path class="near" d="M-10 150V116H42V150ZM-11.5 116h55v-3h-55ZM42 150V106H82V150ZM40.5 106h43v-3h-43ZM55.0 103L56.0 96L57.4 96L56.6 103ZM69.0 103L68.0 96L66.6 96L67.4 103ZM61.3 150V96H62.699999999999996V150ZM54.0 96V83L62.0 76L70.0 83V96ZM82 150V122H130V150ZM80.5 122h51v-3h-51ZM117 150V112H123V150ZM130 150V100H174V150ZM128.5 100h47v-3h-47ZM174 150V114H230V150ZM172.5 114h59v-3h-59ZM230 150V126H272V150ZM228.5 126h45v-3h-45ZM244.0 123L245.0 116L246.4 116L245.6 123ZM258.0 123L257.0 116L255.6 116L256.4 123ZM250.3 150V116H251.70000000000002V150ZM243.0 116V103L251.0 96L259.0 103V116ZM272 150V104H318V150ZM270.5 104h49v-3h-49ZM318 150V118H368V150ZM316.5 118h53v-3h-53ZM355 150V108H361V150ZM368 150V110H406V150ZM366.5 110h41v-3h-41ZM406 150V124H460V150ZM404.5 124h57v-3h-57ZM426.0 121L427.0 114L428.4 114L427.6 121ZM440.0 121L439.0 114L437.6 114L438.4 121ZM432.3 150V114H433.7V150ZM425.0 114V101L433.0 94L441.0 101V114ZM460 150V98H512V150ZM458.5 98h55v-3h-55ZM512 150V120H552V150ZM510.5 120h43v-3h-43ZM552 150V108H600V150ZM550.5 108h51v-3h-51ZM587 150V98H593V150ZM600 150V116H644V150ZM598.5 116h47v-3h-47ZM615.0 113L616.0 106L617.4 106L616.6 113ZM629.0 113L628.0 106L626.6 106L627.4 113ZM621.3 150V106H622.6999999999999V150ZM614.0 106V93L622.0 86L630.0 93V106ZM644 150V102H700V150ZM642.5 102h59v-3h-59ZM700 150V122H742V150ZM698.5 122h45v-3h-45ZM742 150V112H788V150ZM740.5 112h49v-3h-49ZM788 150V104H838V150ZM786.5 104h53v-3h-53ZM806.0 101L807.0 94L808.4 94L807.6 101ZM820.0 101L819.0 94L817.6 94L818.4 101ZM812.3 150V94H813.6999999999999V150ZM805.0 94V81L813.0 74L821.0 81V94ZM838 150V120H876V150ZM836.5 120h41v-3h-41ZM876 150V110H930V150ZM874.5 110h57v-3h-57ZM930 150V124H982V150ZM928.5 124h55v-3h-55ZM982 150V100H1022V150ZM980.5 100h43v-3h-43ZM995.0 97L996.0 90L997.4 90L996.6 97ZM1009.0 97L1008.0 90L1006.6 90L1007.4 97ZM1001.3 150V90H1002.6999999999999V150ZM994.0 90V77L1002.0 70L1010.0 77V90ZM1022 150V116H1070V150ZM1020.5 116h51v-3h-51ZM1057 150V106H1063V150ZM1070 150V106H1114V150ZM1068.5 106h47v-3h-47ZM1114 150V122H1170V150ZM1112.5 122h59v-3h-59ZM1170 150V112H1212V150ZM1168.5 112h45v-3h-45ZM1184.0 109L1185.0 102L1186.4 102L1185.6 109ZM1198.0 109L1197.0 102L1195.6 102L1196.4 109ZM1190.3 150V102H1191.7V150ZM1183.0 102V89L1191.0 82L1199.0 89V102ZM1212 150V102H1258V150ZM1210.5 102h49v-3h-49ZM1258 150V118H1308V150ZM1256.5 118h53v-3h-53ZM1295 150V108H1301V150ZM1308 150V108H1346V150ZM1306.5 108h41v-3h-41ZM1346 150V124H1400V150ZM1344.5 124h57v-3h-57ZM1366.0 121L1367.0 114L1368.4 114L1367.6 121ZM1380.0 121L1379.0 114L1377.6 114L1378.4 121ZM1372.3 150V114H1373.7V150ZM1365.0 114V101L1373.0 94L1381.0 101V114ZM1400 150V104H1452V150ZM1398.5 104h55v-3h-55Z"/></svg></div>
 
-<header class="hero">
-  <div class="topmini"><img class="wmlogo" src="woven-lockup.png" alt="Woven" height="42"><span class="tm-logo" aria-hidden="true" style="font:600 12px/1 system-ui,sans-serif;align-self:flex-start;vertical-align:top;margin-left:2px;color:inherit;position:relative;top:-2px">&trade;</span><span class="rule"></span><span class="est">The Village Network</span></div>
-  <div class="hero-body">
-    <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="kicker">New York City &middot; Est. 2026</div>
-      <h1>The <span class="u">Trust</span> Standard for Black &amp; Brown Brands</h1>
-      <p class="lead">You already want to shop Black and Brown-owned. Woven&trade; tells you who to trust.</p>
-      <p class="lead" style="margin-top:12px;font-size:.92em;">Join the Village for perks at Woven Certified businesses, a voice in who gets recognized, and a community that spends with purpose.</p>
-      <p class="sig">Spend with intention &middot; Grow with purpose</p>
-      <a href="https://apps.apple.com/app/id6772830708" class="btn" target="_blank" rel="noopener noreferrer">Download the app</a>
-    </div>
-    <div class="collage">
-      <div class="card" style="top:4%;left:64%;width:22%;--r:5deg;--d:7.6s;--y:-6px"><div class="inner"><div class="im" role="img" aria-label="The LeVue Loft, creative studio" style="aspect-ratio:1/1;background:url(levue-loft-hero.jpeg) center/cover, linear-gradient(150deg,#a98a5a,#7a3f2a)"></div><div class="cap">The LeVue Loft</div></div></div>
-      <div class="card" style="top:10%;left:14%;width:22%;--r:-5deg;--d:8.2s;--y:7px"><div class="inner"><div class="im" role="img" aria-label="Filé Gumbo Bar, Creole kitchen" style="aspect-ratio:5/4;background:url(file-gumbo-hero.jpg) center/cover, linear-gradient(150deg,#b98b52,#5C3D2E)"></div><div class="cap">Filé Gumbo Bar</div></div></div>
-      <div class="card" style="top:32%;left:34%;width:32%;--r:-3deg;--d:7.8s;--y:-7px"><div class="inner"><div class="im" role="img" aria-label="Coffee Uplifts People, coffee shop" style="aspect-ratio:4/5;background:url(cup-hero.jpg) center/cover, linear-gradient(150deg,#9a6a44,#3E5A49)"></div><div class="cap">Coffee Uplifts People</div></div></div>
-      <div class="card" style="top:48%;left:66%;width:20%;--r:4deg;--d:8.6s;--y:7px"><div class="inner"><div class="im" role="img" aria-label="Bed-Vyne Wine, wine and spirits" style="aspect-ratio:1/1;background:url(bed-vyne-hero.jpeg) center/cover, linear-gradient(150deg,#c08a5a,#4a3020)"></div><div class="cap">Bed-Vyne Wine</div></div></div>
-      <div class="card" style="top:54%;left:14%;width:19%;--r:-6deg;--d:9.0s;--y:-6px"><div class="inner"><div class="im" role="img" aria-label="Baked Cravings, bakery" style="aspect-ratio:1/1;background:url(baked-cravings-hero.jpeg) center/cover, linear-gradient(150deg,#6f7a56,#33261a)"></div><div class="cap">Baked Cravings</div></div></div>
-      <div class="card" style="top:34%;left:4%;width:19%;--r:5deg;--d:8.4s;--y:7px"><div class="inner"><div class="im" role="img" aria-label="Harlem Cycle, fitness studio" style="aspect-ratio:5/4;background:url(harlem-cycle-hero.jpeg) center/cover, linear-gradient(150deg,#8a9a72,#2D5A4F)"></div><div class="cap">Harlem Cycle</div></div></div>
-      <div class="card" style="top:80%;left:52%;width:19%;--r:3deg;--d:8.8s;--y:-6px"><div class="inner"><div class="im" role="img" aria-label="Rogers Burgers" style="aspect-ratio:5/4;background:url(rogers-burgers-hero.jpeg) center/cover, linear-gradient(150deg,#a67c4e,#6b4a2f)"></div><div class="cap">Rogers Burgers</div></div></div>
-      <div class="card" style="top:30%;left:74%;width:19%;--r:6deg;--d:7.4s;--y:7px"><div class="inner"><div class="im" role="img" aria-label="Miss Barb's cafe" style="aspect-ratio:5/4;background:url(miss-barbs-hero.jpeg) center/cover, linear-gradient(150deg,#9db080,#3E5A49)"></div><div class="cap">Miss Barb's</div></div></div>
-      <div class="card" style="top:6%;left:40%;width:22%;--r:-4deg;--d:9.2s;--y:-6px"><div class="inner"><div class="im" role="img" aria-label="The Rogers Garden, bar and lounge" style="aspect-ratio:1/1;background:url(rogers-garden-hero.jpg) center/cover, linear-gradient(150deg,#b07a48,#3a2418)"></div><div class="cap">The Rogers Garden</div></div></div>
-      <div class="card" style="top:76%;left:28%;width:19%;--r:4deg;--d:8.0s;--y:7px"><div class="inner"><div class="im" role="img" aria-label="Celsious, laundry and cafe" style="aspect-ratio:5/4;background:url(celsious-hero.jpg) center/cover, linear-gradient(150deg,#7d8b64,#2b3a2f)"></div><div class="cap">Celsious</div></div></div>
-      <div class="starburst"><svg viewBox="0 0 220 220"><path d="M 110.0 6.0 L 122.2 24.9 L 139.3 10.2 L 145.7 31.8 L 166.2 22.5 L 166.3 45.0 L 188.6 41.9 L 182.3 63.5 L 204.6 66.8 L 192.5 85.8 L 212.9 95.2 L 196.0 110.0 L 212.9 124.8 L 192.5 134.2 L 204.6 153.2 L 182.3 156.5 L 188.6 178.1 L 166.3 175.0 L 166.2 197.5 L 145.7 188.2 L 139.3 209.8 L 122.2 195.1 L 110.0 214.0 L 97.8 195.1 L 80.7 209.8 L 74.3 188.2 L 53.8 197.5 L 53.7 175.0 L 31.4 178.1 L 37.7 156.5 L 15.4 153.2 L 27.5 134.2 L 7.1 124.8 L 24.0 110.0 L 7.1 95.2 L 27.5 85.8 L 15.4 66.8 L 37.7 63.5 L 31.4 41.9 L 53.7 45.0 L 53.8 22.5 L 74.3 31.8 L 80.7 10.2 L 97.8 24.9 Z" fill="#BC4B26"/></svg><div class="st"><b>WOVEN<br>CERTIFIED</b></div></div>
-    </div>
-    </div>
-  </div>
-  <div class="scroll"><span class="arw"></span></div>
-</header>
+<section class="why sec" id="why"><div class="w">
+ <div class="txt">
+  <h2>When small businesses thrive, <span class="mk">NYC</span> wins.</h2>
+  <p>The bakery that opens before sunrise. The barber who knows your sister’s name. The salon owner who hires from the neighborhood.</p>
+  <p><b>These are the places that make a block feel like home.</b></p>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong>48%</strong><p>of New York City identifies as Black or Hispanic</p></div>
+  <div class="stat"><strong>Fewer than 1&nbsp;in&nbsp;10</strong><p>of its businesses with employees are Black or Hispanic-owned</p></div>
+ </div>
+ <div class="block" id="block"><ul class="street" role="img" aria-label="A block of ten storefronts. One is in color."><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="38" width="98" height="132" fill="#F1E9DC"/><rect x="0" y="34" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="52" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="52" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M15 154v-9a7 7 0 0 1 14 0v9zM33 154v-6a6 6 0 0 1 12 0v6zM48 154v-9a5 5 0 0 1 10 0v9z" fill="#DDD0BB"/><path d="M3.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="14" width="98" height="156" fill="#EBE1D1"/><rect x="0" y="10" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="13.5" y="28" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="42.0" y="28" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="70.5" y="28" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="13.5" y="56" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="42.0" y="56" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="70.5" y="56" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><rect x="31" y="122" width="8" height="28" rx="4" fill="#DDD0BB"/><path d="M29 122h12M29 150h12" stroke="#DDD0BB" stroke-width="3"/><path d="M5 98h90l3 13H2z" fill="#D9CAB3"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="52" width="98" height="118" fill="#F4EDE1"/><rect x="0" y="48" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="66" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="66" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M28 154l-2-10h18l-2 10zM35 144c-9-4-11-12-8-18 6 3 8 9 8 18zM35 144c9-4 11-12 8-18-6 3-8 9-8 18z" fill="#DDD0BB"/><path d="M3.00 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="24" width="98" height="146" fill="#EEE5D6"/><rect x="0" y="20" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="38" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="38" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="20.3" y="66" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="66" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M24 134h20v11a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#DDD0BB"/><path d="M44 137h3a4 4 0 0 1 0 9h-3" fill="none" stroke="#DDD0BB" stroke-width="2.500"/><path d="M3.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="44" width="98" height="126" fill="#F1E9DC"/><rect x="0" y="40" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="13.5" y="58" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="42.0" y="58" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="70.5" y="58" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M14 154v-20h6v20zM22 154v-24h6v24zM30 154v-17h6v17zM38 154v-22h6v22zM46 154v-19h6v19z" fill="#DDD0BB"/><path d="M5 98h90l3 13H2z" fill="#D9CAB3"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="8" width="98" height="162" fill="#E9DECD"/><rect x="0" y="4" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="22" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="22" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="20.3" y="50" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="50" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M31 122h8l-1 9 9 23H23l9-23z" fill="#DDD0BB"/><path d="M3.00 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/></svg></li><li class=on><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="30" width="98" height="140" fill="#F2EADD"/><rect x="0" y="26" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="44" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="44" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M15 154v-9a7 7 0 0 1 14 0v9zM33 154v-6a6 6 0 0 1 12 0v6zM48 154v-9a5 5 0 0 1 10 0v9z" fill="#DDD0BB"/><path d="M3.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><g class="glow"><rect x="1" y="30" width="98" height="140" fill="#BC4B26"/><rect x="0" y="26" width="100" height="7" rx="1" fill="#7A2E16"/><rect x="20.3" y="44" width="20" height="18" rx="1.5" fill="#FFD98A"/><rect x="59.7" y="44" width="20" height="18" rx="1.5" fill="#FFD98A"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFE3A3"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#7A2E16"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFE3A3"/><circle cx="73.500" cy="151" r="1.600" fill="#FCF7EC"/><path d="M15 154v-9a7 7 0 0 1 14 0v9zM33 154v-6a6 6 0 0 1 12 0v6zM48 154v-9a5 5 0 0 1 10 0v9z" fill="#7A2E16"/><path d="M3.00 98h11.75v10v3h-11.75v-3z" fill="#FCF7EC"/><path d="M14.75 98h11.75v10v3h-11.75v-3z" fill="#EE8557"/><path d="M26.50 98h11.75v10v3h-11.75v-3z" fill="#FCF7EC"/><path d="M38.25 98h11.75v10v3h-11.75v-3z" fill="#EE8557"/><path d="M50.00 98h11.75v10v3h-11.75v-3z" fill="#FCF7EC"/><path d="M61.75 98h11.75v10v3h-11.75v-3z" fill="#EE8557"/><path d="M73.50 98h11.75v10v3h-11.75v-3z" fill="#FCF7EC"/><path d="M85.25 98h11.75v10v3h-11.75v-3z" fill="#EE8557"/></g></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="50" width="98" height="120" fill="#ECE3D3"/><rect x="0" y="46" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="64" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="64" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M28 154l-2-10h18l-2 10zM35 144c-9-4-11-12-8-18 6 3 8 9 8 18zM35 144c9-4 11-12 8-18-6 3-8 9-8 18z" fill="#DDD0BB"/><path d="M5 98h90l3 13H2z" fill="#D9CAB3"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="20" width="98" height="150" fill="#F1E9DC"/><rect x="0" y="16" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="13.5" y="34" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="42.0" y="34" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="70.5" y="34" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="13.5" y="62" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="42.0" y="62" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="70.5" y="62" width="16" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><path d="M24 134h20v11a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#DDD0BB"/><path d="M44 137h3a4 4 0 0 1 0 9h-3" fill="none" stroke="#DDD0BB" stroke-width="2.500"/><path d="M3.00 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10a5.88 5 0 0 1 -11.75 0z" fill="#FAF5EC"/></svg></li><li><svg viewBox="0 0 100 170" aria-hidden="true"><rect x="1" y="40" width="98" height="130" fill="#EBE1D1"/><rect x="0" y="36" width="100" height="7" rx="1" fill="#D9CAB3"/><rect x="20.3" y="54" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="59.7" y="54" width="20" height="18" rx="1.5" fill="#FFFFFF"/><rect x="8" y="112" width="54" height="42" rx="1.5" fill="#FFFFFF"/><rect x="68" y="110" width="24" height="60" rx="1.5" fill="#DCCDB6"/><rect x="72" y="115" width="16" height="28" rx="1" fill="#FFFFFF"/><circle cx="73.500" cy="151" r="1.600" fill="#D9CAB3"/><rect x="31" y="122" width="8" height="28" rx="4" fill="#DDD0BB"/><path d="M29 122h12M29 150h12" stroke="#DDD0BB" stroke-width="3"/><path d="M3.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M14.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M26.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M38.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M50.00 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M61.75 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/><path d="M73.50 98h11.75v10v3h-11.75v-3z" fill="#D9CAB3"/><path d="M85.25 98h11.75v10v3h-11.75v-3z" fill="#FAF5EC"/></svg></li></ul>
+  <ul class="folk" role="img" aria-label="Ten neighbors. Nearly five are highlighted."><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/><path class="hi" style="--d:0.00s" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/><path class="hi" style="--d:0.12s" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/><path class="hi" style="--d:0.24s" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/><path class="hi" style="--d:0.36s" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/><path class="hi" style="--d:0.48s;clip-path:inset(0 20% 0 0)" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li><li><svg viewBox="0 0 24 34" aria-hidden="true"><path class="off" d="M12 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM2.500 34v-8.500A9.500 9.500 0 0 1 12 16a9.500 9.500 0 0 1 9.500 9.500V34z"/></svg></li></ul>
+  <p class="close">Woven helps put our dollars where our values are, every day, so economic power is shared and stays in the community.</p>
+  <p class="src">Sources: U.S. Census Bureau, 2020 (population); Center for an Urban Future, analysis of 2017 Census Annual Business Survey.</p>
+ </div>
+</div></section>
 
+<section class="line sec"><div class="w"><p><span>A directory tells you who exists.</span> <span>A standard tells you who’s worth it.</span></p></div></section>
 
-  <section class="band" id="community">
-    <div class="bg" role="img" aria-label="Woven community in New York City" style="background-image:url(community-1.jpg?v=3); background-position:center 43%"></div>
-    <div class="ov"></div>
-    <div class="in">
-      <h2 style="font-family:Anton,sans-serif;text-transform:uppercase;line-height:1.03;font-size:clamp(26px,4vw,46px);">A directory tells you who exists. A standard tells you who&#39;s worth it.</h2>
-    </div>
-  </section>
+<section id="how" class="sec tint"><div class="w">
+ <div class="app">
+ <div class="phone"><img src="images/app-guide.jpg" alt="The Guide in the Woven app, showing Woven Certified businesses with their neighborhoods" width="640" height="1391" loading="lazy"></div>
+ <div><h2 id="guide">How the standard works</h2>
+ <ol class="steps">
+  <li class="panel"><b>1</b><h3>You nominate</h3><p>Put forward a business you love. At 10 nominations, it’s invited to be evaluated.</p></li>
+  <li class="panel"><b>2</b><h3>We evaluate</h3><p>We get to know the owners, try what they offer and review community feedback.</p></li>
+  <li class="panel"><b>3</b><h3>You show up</h3><p>Spend at certified businesses, enjoy member perks and meet the people behind them.</p></li>
+  <li class="panel"><b>4</b><h3>Owners hear you</h3><p>Your ratings stay private. Owners see combined insights on what works and where to grow.</p></li>
+ </ol></div>
+ </div>
+ <div class="panel cert" id="compare">
+  <div class="l"><h3>What Woven Certified means</h3><p>A business has earned the standard. Certified businesses commit to listening to member feedback, and there is no fee to be certified.</p></div>
+  <div class="r"><h3>The four pillars</h3><ul><li>Product Quality &amp; Craft</li><li>Customer Experience</li><li>Community Impact</li><li>Brand Values</li></ul></div>
+ </div>
+</div></section>
 
-  <section class="msec center" id="why">
-    <div class="wrap">
-      <div class="eyebrow">Why Woven&trade;</div>
-      <h2>When small businesses thrive, <span class="u">NYC</span> wins.</h2>
-      <div class="book" role="region" aria-roledescription="carousel" aria-label="Why Woven, a short story in three pages">
-        <div class="bk-track" id="bkTrack" tabindex="0">
-          <article class="bk-slide" aria-roledescription="slide" aria-label="Page 1 of 3">
-            <div class="chl">The block</div>
-            <p class="chlead">Start with the block.</p>
-            <p class="scene">The bakery that opens before sunrise.</p>
-            <span class="sdot" aria-hidden="true"></span>
-            <p class="scene">The barber who knows your sister&rsquo;s name.</p>
-            <span class="sdot" aria-hidden="true"></span>
-            <p class="scene">The salon owner who hires from the neighborhood and sponsors the girl&rsquo;s soccer league.</p>
-            <p class="chp">These are the places that make a block feel like home.</p>
-          </article>
-          <article class="bk-slide" aria-roledescription="slide" aria-label="Page 2 of 3">
-            <div class="chl">Who gets seen</div>
-            <p class="chlead">Now look at who gets seen.</p>
-            <p class="big"><b class="num">48%</b> of New York City identifies as Black or Hispanic. Yet they own <b class="num">fewer than 1 in 10</b> of its businesses with employees.</p>
-            <p class="chp chp-lead2">Woven is a membership built to create an interdependent ecosystem amongst New Yorkers and Black and Brown small businesses. It&rsquo;s time to put our dollars where our values are on an everyday level.</p>
-            <p class="bk-src">Sources: U.S. Census Bureau, 2020 (population); Center for an Urban Future, analysis of 2017 Census Annual Business Survey.</p>
-          </article>
-          <article class="bk-slide bk-last" aria-roledescription="slide" aria-label="Page 3 of 3">
-            <div class="chl">The gap we close</div>
-            <p class="chp chp-lead">Many of us want to shop Black and Brown-owned.</p>
-            <p class="chlead">Woven helps you know who to <span class="trust">trust</span>.</p>
-            <p class="chp">Businesses earn a standard they&rsquo;re proud to carry. Members help hold it up, with honest feedback shared with care.</p>
-            <p class="chend">This is a village. Come be part of it.</p>
-            <div class="mbtns"><a class="mbtn fill" href="#membership">Join the village</a></div>
-          </article>
-        </div>
-        <div class="bk-ctrl">
-          <button type="button" class="bk-btn" id="bkPrev" aria-label="Previous page">&larr;</button>
-          <div class="bk-dots" id="bkDots" role="tablist" aria-label="Choose a page"></div>
-          <button type="button" class="bk-btn" id="bkNext" aria-label="Next page">&rarr;</button>
-        </div>
-        <p class="bk-hint">Swipe or tap to turn the page.</p>
-      </div>
-    </div>
-  </section>
-  <script>
-  (function(){
-    var t=document.getElementById('bkTrack'); if(!t) return;
-    var slides=t.querySelectorAll('.bk-slide'), dots=document.getElementById('bkDots');
-    var prev=document.getElementById('bkPrev'), next=document.getElementById('bkNext'), cur=0;
-    var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    slides.forEach(function(_,i){ var b=document.createElement('button'); b.type='button'; b.className='bk-dot'; b.setAttribute('role','tab'); b.setAttribute('aria-label','Page '+(i+1)); b.addEventListener('click',function(){go(i);}); dots.appendChild(b); });
-    function go(i){ i=Math.max(0,Math.min(slides.length-1,i)); t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:rm?'auto':'smooth'}); }
-    function sync(){ var w=slides[0].offsetWidth+parseFloat(getComputedStyle(t).columnGap||0); cur=Math.round(t.scrollLeft/w); dots.querySelectorAll('.bk-dot').forEach(function(d,i){ d.classList.toggle('on',i===cur); d.setAttribute('aria-selected',i===cur?'true':'false'); }); prev.disabled=cur===0; next.disabled=cur===slides.length-1; }
-    prev.addEventListener('click',function(){go(cur-1);}); next.addEventListener('click',function(){go(cur+1);});
-    t.addEventListener('scroll',function(){ window.requestAnimationFrame(sync); },{passive:true});
-    t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);} if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);} });
-    window.addEventListener('resize',sync); sync();
-  })();
-  </script>
+<section class="sec" id="businesses"><div class="w">
+ <h2 id="partners">The first to <span class="mk">earn</span> it</h2>
+ <p class="lead" style="margin-top:14px">Ten founding partners across the city. The list grows at the speed of trust.</p>
+ <p class="hood"><span class="sr">Find them in Tribeca, Union Square, Bed-Stuy, Harlem, East Harlem, Flatbush, and Williamsburg.</span><span aria-hidden="true">Find them in <b id="hood">Tribeca</b></span></p>
+ <ul class="biz" id="biz">
+  <li><button type="button" data-f="file-gumbo" aria-haspopup="dialog"><span class="im"><img src="images/file-gumbo.jpg" alt="" loading="lazy"></span><b>Filé Gumbo Bar</b><span class="k">Creole kitchen</span></button></li>
+  <li><button type="button" data-f="levue-loft" aria-haspopup="dialog"><span class="im"><img src="images/levue-loft.jpg" alt="" loading="lazy"></span><b>The LeVue Loft</b><span class="k">Creative studio</span></button></li>
+  <li><button type="button" data-f="cup" aria-haspopup="dialog"><span class="im"><img src="images/cup.jpg" alt="" loading="lazy"></span><b>Coffee Uplifts People</b><span class="k">Coffee</span></button></li>
+  <li><button type="button" data-f="harlem-cycle" aria-haspopup="dialog"><span class="im"><img src="images/harlem-cycle.jpg" alt="" loading="lazy"></span><b>Harlem Cycle</b><span class="k">Fitness</span></button></li>
+  <li><button type="button" data-f="baked-cravings" aria-haspopup="dialog"><span class="im"><img src="images/baked-cravings.jpg" alt="" loading="lazy"></span><b>Baked Cravings</b><span class="k">Bakery</span></button></li>
+  <li><button type="button" data-f="rogers-garden" aria-haspopup="dialog"><span class="im"><img src="images/rogers-garden.jpg" alt="" loading="lazy"></span><b>The Rogers Garden</b><span class="k">Bar and lounge</span></button></li>
+  <li><button type="button" data-f="bed-vyne" aria-haspopup="dialog"><span class="im"><img src="images/bed-vyne.jpg" alt="" loading="lazy"></span><b>Bed-Vyne Wine</b><span class="k">Wine and spirits</span></button></li>
+  <li><button type="button" data-f="celsious" aria-haspopup="dialog"><span class="im"><img src="images/celsious.jpg" alt="" loading="lazy"></span><b>Celsious</b><span class="k">Laundry</span></button></li>
+  <li><button type="button" data-f="miss-barbs" aria-haspopup="dialog"><span class="im"><img src="images/miss-barbs.jpg" alt="" loading="lazy"></span><b>Miss Barb’s</b><span class="k">Café</span></button></li>
+  <li><button type="button" data-f="rogers-burgers" aria-haspopup="dialog"><span class="im"><img src="images/rogers-burgers.jpg" alt="" loading="lazy"></span><b>Rogers Burgers</b><span class="k">Burgers</span></button></li>
+ </ul>
+ <div class="pair">
+ <div class="panel brand"><div><h3>Own a Black or Brown-owned business?</h3><p>Get a visible mark of trust and neighbors who invest in your success.</p></div><a class="btn" href="https://tally.so/r/BzVPLK">Get certified</a></div>
+ <div class="panel brand"><div><h3>Host events?</h3><p>The Lab by Woven™ turns what your guests say into what to do next.</p></div><a class="btn" href="/thelab/">See The Lab</a></div>
+ </div>
+</div></section>
 
+<section class="sec tint" id="join"><div class="w"><div class="panel join">
+ <img src="images/community-toast.jpg" alt="Neighbors raising a toast at a community gathering">
+ <div>
+  <h2 id="membership">Join the <span class="mk">village</span></h2>
+  <ul><li><b>Perks</b> at Woven Certified businesses, like these:
+   <div class="perk"><img src="images/file-gumbo.jpg" alt=""><p><b>A complimentary glass of sparkling wine</b>Filé Gumbo Bar, with an entrée at full price</p></div>
+   <div class="perk"><img src="images/cup.jpg" alt=""><p><b>A free bag of coffee or tea</b>Coffee Uplifts People, with purchases of $15 or more</p></div></li><li><b>Gatherings</b> with owners and neighbors</li><li><b>Service projects</b> that give back to the city</li><li><b>A voice</b> in how businesses grow</li></ul>
+  <p class="price">$18 <small>a month, or $180 a year</small></p>
+  <p style="margin:10px 0 24px">Start with 30 days free. Everyone is welcome: BIPOC New Yorkers and allies alike.</p>
+  <a class="btn go" href="https://apps.apple.com/app/id6772830708">Start in the app</a>
+ </div>
+</div></div></section>
 
-  <section class="msec moss center" id="guide">
-    <div class="wrap">
-      <div class="eyebrow">What you get</div>
-      <h2>More than a <span class="u">discount</span> card.</h2>
-      <p class="lead">Your membership opens doors to the businesses, the gatherings and the people of Black and Brown New York.</p>
-      <ol class="djrow mget">
-        <li><span class="djn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 14.8 8.6 21.5 9.3 16.5 13.8 17.9 20.4 12 17 6.1 20.4 7.5 13.8 2.5 9.3 9.2 8.6"/></svg></span><p><strong>Perks that mean something.</strong> Discounts and special access at businesses that have earned certification, encouraging consumers to spend. Each partner chooses its own perk.</p></li>
-        <li><span class="djn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></span><p><strong>Gatherings in real spaces.</strong> Events hosted at partner businesses and community spaces, so you meet the owners and neighbors behind them.</p></li>
-        <li><span class="djn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><p><strong>Ways to give back.</strong> Community service projects bring the village together and give back to everyday New Yorkers across the city.</p></li>
-        <li><span class="djn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><p><strong>People to know.</strong> A village that values members, owners and allies, connecting them to resources, opportunities, and each other.</p></li>
-      </ol>
-      <div class="djobs gloss">
-        <div class="eyebrow">The Woven&trade; glossary</div>
-        <h2>Five words. One <span class="u">village</span>.</h2>
-        <p class="lead">The words we use, and what we mean by them.</p>
-        <div class="gpanel">
-        <div class="defs">
-        <details class="def">
-          <summary><span class="dt"><span class="dterm">Village</span><span class="dpos">n. &middot; the ecosystem</span></span><span class="dchev" aria-hidden="true"></span></summary>
-          <div class="dd"><p>A trust-based ecosystem where New Yorkers, businesses, organizations, and allies choose each other first: to spend with, refer amongst, and build with. The Village is for everyone who wants to invest in Black and Brown New York, including visitors who browse the free Guide or join an open event. Members bring dollars, referrals and voice. Certified businesses bring goods, perks, space and neighbors. Woven brings them together at events, through service projects, and through honest feedback, so economic power is shared and stays in the community.</p><p class="dsub">Our ecosystem building is guided by four values:</p><ul class="dvals"><li><b>Service</b><span>Give back. Service means showing up for the neighborhood, not only shopping in it.</span></li><li><b>Access</b><span>Open doors. Access means sharing rooms, resources and relationships as much as discounts.</span></li><li><b>Abundance</b><span>Build wealth together. Wealth means community and knowledge as much as money.</span></li><li><b>Wisdom</b><span>Pass it on. Wisdom means sharing what we know, from owner to owner and neighbor to neighbor.</span></li></ul></div>
-        </details>
-        <details class="def">
-          <summary><span class="dt"><span class="dterm">Woven&trade; Member</span><span class="dpos">n. &middot; paid, not passive</span></span><span class="dchev" aria-hidden="true"></span></summary>
-          <div class="dd"><p>Someone who is interested in becoming an active participant in supporting Black and Brown business across the city from a place of care. Membership is for everyone: BIPOC New Yorkers and allies alike. Members get perks at certified businesses (e.g. discounts, early access), business nomination access, and a meaningful feedback loop with business owners.</p></div>
-        </details>
-        <details class="def">
-          <summary><span class="dt"><span class="dterm">Nominated</span><span class="dpos">adj. &middot; by members</span></span><span class="dchev" aria-hidden="true"></span></summary>
-          <div class="dd"><p>A business a member has put forward based on their experiences. At 10 member nominations, a business is invited to be evaluated for Woven Certification.</p></div>
-        </details>
-        <details class="def">
-          <summary><span class="dt"><span class="dterm">Woven&trade; Certified</span><span class="dpos">adj. &middot; the standard</span></span><span class="dchev" aria-hidden="true"></span></summary>
-          <div class="dd"><p>A business that has earned Woven Certification. We get to know the owners, try what they offer, check how they treat customers and community, evaluate against industry standards, and review community feedback.</p><p class="dsub">Woven Certification requires evaluation across four pillars in alignment with industry standards:</p><ul class="dpill"><li>Product Quality &amp; Craft</li><li>Customer Experience</li><li>Community Impact</li><li>Brand Values</li></ul></div>
-        </details>
-        <details class="def">
-          <summary><span class="dt"><span class="dterm">The Guide</span><span class="dpos">n. &middot; free</span></span><span class="dchev" aria-hidden="true"></span></summary>
-          <div class="dd"><p>Our free guide to Black and <span style="white-space:nowrap">Brown-owned</span> businesses in New York that have been nominated by members or certified by Woven. Anyone can browse on the app.</p></div>
-        </details>
-      </div>
-      
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec"><div class="w">
+ <div class="note" id="founder">
+  <img src="images/founder-simone.jpg" alt="Simone A. Francis, founder of Woven">
+  <div><h2>Loving Black and Brown businesses means holding them accountable.</h2>
+  <p>I’m Simone, a West Indian educator, curator, and community builder. As a daughter of Jamaican restaurant and food-truck owners, I grew up learning firsthand what it means to build from scratch, to serve your community through culture, and to hold yourself to the highest standards of excellence.</p>
+  <p><b style="color:var(--ink)">Simone A. Francis</b>, Founder</p></div>
+ </div>
+ <div class="panel council"><h3>The Advisory Council keeps the standard honest</h3><ul id="council">
+  <li><img src="images/jusna.jpg" alt="" loading="lazy" width="256" height="320"><b>Jusna</b><span>Director, Basta</span></li>
+  <li><img src="images/everton.jpg" alt="" loading="lazy" width="256" height="320"><b>Everton</b><span>Educator and DJ</span></li>
+  <li><img src="images/lonnie.jpg" alt="" loading="lazy" width="256" height="320"><b>Lonnie</b><span>Event curator</span></li>
+  <li><img src="images/asiah.jpg" alt="" loading="lazy" width="256" height="320"><b>Asiah</b><span>Creative Strategy Lead, Pinterest</span></li>
+  <li><img src="images/tony.jpg" alt="" loading="lazy" width="256" height="320"><b>Tony</b><span>Co-Founder, Coffee Uplifts People</span></li>
+ </ul></div>
+</div></section>
 
-  <section class="msec center" id="compare">
-    <div class="wrap">
-      <div class="eyebrow">How Woven&trade; compares</div>
-      <h2>A list you can <span class="u">trust</span></h2>
-      <div class="cmp">
-        <div class="cmp-col">
-          <div class="tag">Directories</div>
-          <ul>
-            <li>Built to list as many businesses as possible, not to vouch for any of them</li>
-            <li>Quality is often left to anonymous star ratings from strangers</li>
-            <li>You do the research, then hope the place lives up to its page</li>
-            <li>Nothing connects you to the people behind the business</li>
-          </ul>
-        </div>
-        <div class="cmp-col">
-          <div class="tag">Deal apps</div>
-          <ul>
-            <li>Built to move volume with the deepest discount</li>
-            <li>Businesses compete on price, not on craft or care</li>
-            <li>The relationship ends at the discount</li>
-            <li>No say in who is featured and no voice with the owner</li>
-          </ul>
-        </div>
-        <div class="cmp-col woven">
-          <div class="tag">Woven&trade;</div>
-          <ul>
-            <li>Only Black and Brown-owned businesses, with ownership checks before listing</li>
-            <li>Certified means we met the owners, tried what they offer, and checked customer experience, community impact and values</li>
-            <li>Members nominate who is recognized and rate businesses on the four pillars, so owners hear what is working and where they can grow</li>
-            <li>Perks, events and a village of people who spend with intention</li>
-          </ul>
-        </div>
-      </div>
-      <button type="button" class="cmp-more" id="cmpMore" aria-expanded="false">See how others compare</button>
-    </div>
-  </section>
+<section id="faq" class="sec tint"><div class="w faq">
+ <div><h2>Good questions</h2><p class="lead">Something else on your mind? Write to <a href="mailto:hello@wovenvillage.com">hello@wovenvillage.com</a>.</p></div>
+ <div class="panel">
+   <details open><summary>Is Woven a directory?</summary><p>No. A directory lists as many businesses as it can. Woven confirms that every business is Black or Brown-owned before listing it, and only the ones that meet our standard become Woven Certified.</p></details>
+   <details><summary>Can a business pay to be certified?</summary><p>No. There is no fee to be certified. Businesses earn it.</p></details>
+   <details><summary>What is free, and what comes with membership?</summary><p>Browsing the Guide is free. Nominating a business is free with an account. Membership adds perks at certified businesses and the chance to rate them and send feedback to owners.</p></details>
+   <details><summary>Can I cancel?</summary><p>Yes, at any time, from your Profile in the app. You add a card when you join, and nothing is charged until your 30-day trial ends. You keep access until the end of the period you already paid for. Cancel before your trial ends and you won’t be charged.</p></details>
+   <details><summary>Do I have to be Black or Brown to join?</summary><p>No. Membership is for everyone 18 and older: BIPOC New Yorkers and the allies who shop alongside them.</p></details>
+   <details><summary>What happens to my feedback?</summary><p>It stays private. Owners receive it combined with other members’ feedback and without names, so they can see what is working and where to grow.</p></details>
+   <details><summary>I own a business. How do I get certified?</summary><p>If your business is Black or Brown-owned and in New York City, <a href="https://tally.so/r/BzVPLK">fill out the certification form</a> to start.</p></details>
+ </div>
+</div></section>
 
-  <section class="msec dark center" id="loop">
-    <div class="wrap">
-      <div class="floop">
-        <div class="eyebrow">The feedback loop</div>
-        <h3 class="floop-h">Your feedback makes the standard stronger.</h3>
-        <div class="floop-row">
-          <div class="fnode">
-            <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 14.8 8.6 21.5 9.3 16.5 13.8 17.9 20.4 12 17 6.1 20.4 7.5 13.8 2.5 9.3 9.2 8.6"/></svg></div>
-            <h4>You rate</h4>
-            <p>After you visit, rate the business on the four pillars. The more you share, the more owners can learn.</p>
-          </div>
-          <div class="farw"><svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6"/></svg></div>
-          <div class="fnode">
-            <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></div>
-            <h4>Owners receive</h4>
-            <p>Your feedback stays private. Owners receive it anonymized and aggregated into key insights, so they know what is working and where to grow.</p>
-          </div>
-          <div class="farw"><svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h22M18 2l6 6-6 6"/></svg></div>
-          <div class="fnode">
-            <div class="fico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></div>
-            <h4>Accountability grows</h4>
-            <p>Certified businesses are committed to listening to member feedback. When a business makes changes, members are the first to know.</p>
-          </div>
-        </div>
-        <p class="swipe-hint">Swipe to see more &rarr;</p>
-        <div class="floop-back"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>Honest feedback, shared with care.</span></div>
-      </div>
-      </div>
-  </section>
-
-  <section class="msec center" id="dollar">
-    <div class="wrap">
-      <div class="djobs">
-          <div class="eyebrow">Your impact</div>
-          <h2>Where your <span class="u">membership</span> goes</h2>
-          <ol class="djrow">
-            <li><span class="djn">1</span><p><strong>It backs Black and Brown businesses.</strong> Your membership points your spending toward the businesses you want to see thrive.</p></li>
-            <li><span class="djn">2</span><p><strong>It creates communal experiences.</strong> Events in community spaces and service projects bring members, owners and neighbors together.</p></li>
-            <li><span class="djn">3</span><p><strong>It gives owners key insights.</strong> Member feedback reaches owners as key insights, anonymized, so they know what is working and where to grow.</p></li>
-            <li><span class="djn">4</span><p><strong>It adds accountability.</strong> Certification rests on a standard, community feedback, and lived experiences. Partnered businesses commit to taking action.</p></li>
-          </ol>
-          <p class="swipe-hint">Swipe to see more &rarr;</p>
-        <div class="floop-back"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></svg>Members strengthen businesses. Businesses strengthen the village.</span></div>
-        </div>
-    </div>
-  </section>
-
-
-  <section class="msec dark center" id="partners">
-    <div class="wrap">
-      <div class="eyebrow">Founding partners</div>
-      <h2>The first brands to <span class="u">earn</span> the mark.</h2>
-      <p class="lead">These are the founding partners who became Woven&trade; Certified and committed to the community experience from day one. The list grows at the speed of trust, because every business is reviewed before it earns the mark.</p>
-      <div class="pgrid"><div class="pcardw"><div class="pph" role="img" aria-label="Filé Gumbo Bar, Creole kitchen" style="background-image:url(file-gumbo-hero.jpg)"></div><div class="pn">Filé Gumbo Bar</div><div class="pc">Creole Kitchen</div></div><div class="pcardw"><div class="pph" role="img" aria-label="The LeVue Loft, creative studio" style="background-image:url(levue-loft-hero.jpeg)"></div><div class="pn">The LeVue Loft</div><div class="pc">Creative Studio</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Rogers Burgers" style="background-image:url(rogers-burgers-hero.jpeg)"></div><div class="pn">Rogers Burgers</div><div class="pc">Burgers</div></div><div class="pcardw"><div class="pph" role="img" aria-label="The Rogers Garden, bar and lounge" style="background-image:url(rogers-garden-hero.jpg)"></div><div class="pn">The Rogers Garden</div><div class="pc">Bar &amp; Lounge</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Bed-Vyne Wine, wine and spirits" style="background-image:url(bed-vyne-hero.jpeg)"></div><div class="pn">Bed-Vyne Wine</div><div class="pc">Wine &amp; Spirits</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Baked Cravings, bakery" style="background-image:url(baked-cravings-hero.jpeg)"></div><div class="pn">Baked Cravings</div><div class="pc">Bakery</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Harlem Cycle, fitness studio" style="background-image:url(harlem-cycle-hero.jpeg)"></div><div class="pn">Harlem Cycle</div><div class="pc">Fitness</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Celsious, laundry and cafe" style="background-image:url(celsious-hero.jpg)"></div><div class="pn">Celsious</div><div class="pc">Laundry</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Miss Barb's cafe" style="background-image:url(miss-barbs-hero.jpeg)"></div><div class="pn">Miss Barb&#39;s</div><div class="pc">Caf&eacute;</div></div><div class="pcardw"><div class="pph" role="img" aria-label="Coffee Uplifts People, coffee shop" style="background-image:url(cup-hero.jpg)"></div><div class="pn">Coffee Uplifts People</div><div class="pc">Coffee</div></div></div>
-      <div class="brandcta">
-        <div class="eyebrow">For brands</div>
-        <h3>Earn the <span class="u">mark</span>.</h3>
-        <p class="lead">You are not building alone. Woven members have already committed money to supporting Black and Brown businesses, and they are looking for reasons to use their membership. Certification brings a visible trust mark, events in community spaces, and neighbors who invest in your success. There is no fee to be certified.</p>
-        <div class="mbtns"><a class="mbtn fill" href="https://tally.so/r/BzVPLK" target="_blank" rel="noopener noreferrer">Are you a brand? Get Certified</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="msec" id="founder">
-    <div class="wrap">
-      <div class="founder-grid">
-        <div class="founder-photo"><div class="farch"><img src="founder-simone.jpg" alt="Portrait of Simone A. Francis, founder of Woven" width="720" height="900" loading="lazy"></div></div>
-        <div class="founder-copy">
-          <div class="eyebrow">A note from the founder</div>
-          <p class="fl">Loving Black and Brown businesses means holding them accountable.</p>
-          <p>I&rsquo;m Simone, a West Indian educator, curator, and community builder. I built Woven&trade; because I love my hometown of NYC and firmly believe in the power of a village. As a daughter of Jamaican restaurant and food-truck owners, I grew up learning firsthand what it means to build from scratch, to serve your community through culture, and to hold yourself to the highest standards of excellence.</p>
-          <details class="fmore">
-            <summary><span class="fm-open">Read more</span><span class="fm-close">Read less</span></summary>
-            <p>Woven is for the people who are interested in exploring the magic of cooperative economics: where brands, members, and community grow because we&rsquo;re invested in one another. Brands earn the Woven Certified mark by meeting a standard of excellence, and members spend with them knowing why they&rsquo;re worth it.</p>
-          <p>We can love supporting these businesses and hold them accountable at the same time. That is how we&rsquo;re redefining what it means to buy Black and Brown today, and how wealth stays in our community in every form &ndash; money, but also knowledge, access, and care.</p>
-          <p class="ftag2">Spend with intention. Grow with purpose.</p>
-          <p class="fsig">&mdash; Simone A. Francis</p>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="msec moss center" id="council">
-    <div class="wrap">
-      <div class="eyebrow">Advisory Council</div>
-      <h2>The people who keep the <span class="u">standard</span> honest.</h2>
-      <p class="lead">Woven&#39;s promise rests on trust in the Woven&trade; Certified mark. Our founding advisors bring outside judgment, real standing in Black and Brown community, and a people-first approach to building the Woven ecosystem.</p>
-      <div class="council-row" role="tablist" aria-label="Founding advisors">
-        <button type="button" class="adv" id="adv-jusna" role="tab" aria-selected="false" aria-controls="advpanel" data-k="jusna">
-          <span class="arch"><img src="advisor-jusna.jpg" alt="Portrait of Jusna" width="720" height="900" loading="lazy"></span>
-          <span class="an">Jusna</span>
-          <span class="ar">Director, Basta<br>Founder, HELD by Jusna</span>
-        </button>
-        <button type="button" class="adv" id="adv-everton" role="tab" aria-selected="false" aria-controls="advpanel" data-k="everton">
-          <span class="arch"><img src="advisor-everton.jpg" alt="Portrait of Everton" width="720" height="900" loading="lazy"></span>
-          <span class="an">Everton</span>
-          <span class="ar">Educator &middot; DJ<br>Event Curator</span>
-        </button>
-        <button type="button" class="adv" id="adv-lonnie" role="tab" aria-selected="false" aria-controls="advpanel" data-k="lonnie">
-          <span class="arch"><img src="advisor-lonnie.jpg" alt="Portrait of Lonnie" width="720" height="900" loading="lazy"></span>
-          <span class="an">Lonnie</span>
-          <span class="ar">Event Curator<br>&amp; Connector</span>
-        </button>
-        <button type="button" class="adv" id="adv-asiah" role="tab" aria-selected="false" aria-controls="advpanel" data-k="asiah">
-          <span class="arch"><img src="advisor-asiah.jpg" alt="Portrait of Asiah" width="720" height="900" loading="lazy"></span>
-          <span class="an">Asiah</span>
-          <span class="ar">Creative Strategy Lead<br>Pinterest</span>
-        </button>
-        <button type="button" class="adv" id="adv-tony" role="tab" aria-selected="false" aria-controls="advpanel" data-k="tony">
-          <span class="arch"><img src="advisor-tony.jpg" alt="Portrait of Tony" width="720" height="900" loading="lazy"></span>
-          <span class="an">Tony</span>
-          <span class="ar">Co-Founder, President &amp; CEO<br>Coffee Uplifts People</span>
-        </button>
-      </div>
-      <div class="adv-panel" id="advpanel" role="tabpanel" aria-live="polite">
-        <p class="adv-hint">Tap a portrait to read their story.</p>
-      </div>
-      <div class="advbios">
-        <div class="advbio" id="bio-jusna" hidden><h3>Jusna</h3><p>Jusna is a systems thinker and wellness practitioner who leads with heart, structure, and spiritual grounding. A Director at Basta, she is redefining career access for first-gen students of the global majority. She is the founder of HELD by Jusna, a somatic coaching and facilitation practice, and A Common Center, a civic platform turning compassion fatigue into action. A Brooklyn-based founding advisor to Woven, she believes our communities&#39; excellence deserves to be seen, trusted, and sustained.</p></div>
-        <div class="advbio" id="bio-everton" hidden><h3>Everton</h3><p>Everton is a Brooklyn educator, DJ, and event curator whose work is guided by a Pan-African worldview. By day he works with middle school students and their families, and by night he brings people together through music and events across the city. He is currently completing a graduate degree in Entrepreneurship, where he is building a new perspective on how business can create lasting impact in the communities he cares about. Everton joined the Woven Council because he has lived the problem Woven is working to solve, and he wants to make it easier for New Yorkers to find and support Black and Brown businesses. For him, Woven is personal; it&#39;s the kind of platform he would use every single day.</p></div>
-        <div class="advbio" id="bio-lonnie" hidden><h3>Lonnie</h3><p>Lonnie, dubbed The Mayor of Brooklyn by friends, is a well-known event curator, connector, photographer and lifelong resident of Flatbush, Brooklyn. In addition to his role as a public servant helping New Yorkers every day, he has produced two weekly series, The Weekend Warmup and The Flatbush Social, a last minute pop-up series, SLMDS, and is a co-producer of Girlstown, a dancehall reggae party hosted by reggae legend Buju Banton. Lonnie&#39;s vision and advice have helped businesses like Aunts et Uncles, 333 and The Rogers Garden succeed in bringing fresh ideas to the market that are well-received by those in the community and beyond.</p></div>
-        <div class="advbio" id="bio-asiah" hidden><h3>Asiah</h3><p>Asiah has called New York home for nearly two decades, building a career in media, tech and advertising as a creative strategist. She is Creative Strategy Lead at Pinterest, where she develops sector playbooks and culturally resonant partnership roadmaps across industries. Before Pinterest, she spent nearly a decade as a Marketing Director at Cond&eacute; Nast, driving multi-year partnerships and co-founding the Women&#39;s Network Resource Group, after earlier work at Ebony, Jet and BBC America. She mentors students and volunteers with organizations that uplift communities of color.</p></div>
-        <div class="advbio" id="bio-tony" hidden><h3>Tony</h3><p>Tony is Co-Founder, President &amp; CEO of Coffee Uplifts People (CUP), one of the most rapidly expanding coffee brands in America. CUP imports directly from six major coffee-producing regions, is sold through Whole Foods, Amazon and Target, and supplies enterprise partners like Pfizer, Goldman Sachs and American Express. Before CUP, Tony spent much of his corporate career in Nike&#39;s sportswear division, then co-founded the sneaker boutique WOODstack, where he built community programming from weekly yoga to book clubs and a community library. He is known for storytelling at the intersection of community, culture and conscious commerce.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="msec center" id="join">
-    <div class="wrap">
-      <div class="mjoin" id="membership">
-          <div class="eyebrow">Join</div>
-          <h2>Join the <span class="u">village</span>.</h2>
-          <p class="mjoin-lead">Membership is for everyone: BIPOC New Yorkers and the allies who shop alongside them. Spend with intention, in community. Woven&trade; is built to strengthen trust between consumers and Black and Brown businesses.</p>
-          <div class="tiers" style="grid-template-columns:1fr;max-width:340px;">
-            <div class="tier hot">
-              <div class="tt">Standard</div>
-              <div class="price">$18<span> / mo</span></div>
-              <p>30 days free, then $18/month, or $180/year (save $36).</p>
-            </div>
-          </div>
-          <div class="mbtns"><a class="mbtn fill" href="https://apps.apple.com/app/id6772830708" target="_blank" rel="noopener noreferrer">Download on the App Store</a></div>
-          <p class="mnote">Start with 30 days free. Download the app to join; you add your card at signup and nothing is charged until the trial ends.</p>
-          <div class="platnote">iPhone &middot; Android coming soon</div>
-        </div>
-    
-    </div>
-  </section>
-
-  <footer class="mfoot">
-    <div class="fsignup">
-      <form class="signup" id="wovenSignup" novalidate>
-        <input type="email" id="wovenEmail" class="signup-in" placeholder="you@email.com" aria-label="Email address" required>
-        <button type="submit" class="mbtn fill">Stay in the loop</button>
-      </form>
-      <p class="signup-note" id="wovenNote"></p>
-    </div>
-    <div class="fwm">WOVEN<sup class="tm" style="font-size:.5em;line-height:0;vertical-align:.9em;margin-left:.08em;letter-spacing:0">&trade;</sup></div>
-    <div class="ftag">Spend with intention &middot; Grow with purpose</div>
-    <div class="flinks"><a href="#why">Why Woven&trade;</a> &middot; <a href="#guide">What You Get</a> &middot; <a href="#compare">How It Works</a> &middot; <a href="#partners">Partners</a> &middot; <a href="#council">Advisory Council</a> &middot; <a href="#membership">Membership</a> &middot; <a href="/thelab/">The Lab</a> &middot; <a href="mailto:hello@wovenvillage.com">Contact</a> &middot; <a href="https://www.instagram.com/woven.village/" target="_blank" rel="noopener noreferrer">Instagram</a> &middot; <a href="https://www.tiktok.com/@woven.village" target="_blank" rel="noopener noreferrer">TikTok</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></div>
-    <div class="fcopy">wovenvillage.com &middot; The village network for Black &amp; Brown New York &middot; &copy; 2026 Anansi Creative Studio LLC</div>
-  </footer>
-
+<section class="end sec"><div class="w"><h2>Spend with intention. Grow with purpose.</h2><p>Browsing the Guide is free. See who has earned it near you.</p><a class="btn go" href="https://apps.apple.com/app/id6772830708">Download the app</a>
+ <div class="qr"><img src="images/app-qr.svg" alt="QR code for Woven in the App Store" width="92" height="92"><p>Point your iPhone camera here to get the app.</p></div>
+ <div class="loop"><form id="wovenSignup" novalidate><label for="wovenEmail">Get the Woven newsletter</label>
+ <div><input type="email" id="wovenEmail" placeholder="you@email.com" autocomplete="email" required><button class="btn" type="submit">Stay in the loop</button></div>
+ </form><p id="wovenNote" role="status"></p></div></div></section>
+<dialog id="card" aria-labelledby="cardname">
+ <div class="in"><button type="button" class="x" aria-label="Close">×</button><img src="images/cup.jpg" alt="">
+ <div class="tx"><p class="cert1">Woven Certified</p><h3 id="cardname"></h3><p class="meta"></p><p class="about"></p>
+ <div class="act"><a class="btn go" href="https://apps.apple.com/app/id6772830708">Find it in the Guide</a><a class="ig" href="#"></a></div></div></div>
+</dialog>
+</main>
+<footer><div class="w"><img src="images/word-white.png" alt="Woven" width="324" height="80"><a href="/thelab/">The Lab</a><a class="ic" href="https://www.instagram.com/woven.village/" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg></a><a class="ic" href="https://www.tiktok.com/@woven.village" aria-label="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a class="ic" href="mailto:hello@wovenvillage.com" aria-label="Email hello@wovenvillage.com"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a><p class="legal"><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms</a><span>Woven™ © 2026 Anansi Creative Studio LLC</span></p></div></footer>
 <script>
-(function(){
-  var splash=document.getElementById("splash"), spfield=document.getElementById("spfield");
-  var PH=[
-    {img:"file-gumbo-hero.jpg",g:"#9a6a44,#3E5A49",c:"Filé Gumbo Bar",d:.95},
-    {img:"levue-loft-hero.jpeg",g:"#a98a5a,#7a3f2a",c:"The LeVue Loft",d:.7},
-    {img:"baked-cravings-hero.jpeg",g:"#e0904a,#BC4B26",c:"Baked Cravings",d:1.0},
-    {img:"bed-vyne-hero.jpeg",g:"#c08a5a,#4a3020",c:"Bed-Vyne Wine",d:.62},
-    {img:"harlem-cycle-hero.jpeg",g:"#8a9a72,#2D5A4F",c:"Harlem Cycle",d:.85},
-    {img:"rogers-burgers-hero.jpeg",g:"#a67c4e,#6b4a2f",c:"Rogers Burgers",d:.55},
-    {img:"miss-barbs-hero.jpeg",g:"#7d8b64,#2b3a2f",c:"Miss Barb's",d:.9},
-    {img:"celsious-hero.jpg",g:"#9db080,#3E5A49",c:"Celsious",d:.68},
-    {img:"rogers-garden-hero.jpg",g:"#b07a48,#3a2418",c:"The Rogers Garden",d:.8},
-    {img:"cup-hero.jpg",g:"#6f7a56,#33261a",c:"Coffee Uplifts People",d:.92}
-  ];
-  PH.forEach(function(o){ var im=new Image(); im.src=o.img; });   // preload so the splash has photos ready
-  var drifts=["sp-d1","sp-d2","sp-d3","sp-d4"], floats=[];
-  function pW(){ return Math.max(74, Math.min(window.innerWidth*0.13, 186)); }
-  function isMob(){ return window.innerWidth<=900; }
-  function radii(){
-    var pw=pW(), ph=pw+39, K=1.2;                       // K = max proportional reach + jitter
-    if(isMob()){                                        // phones + tablets: compact clustered pile, scales with width
-      var iw=Math.max(58, Math.min(window.innerWidth*0.092, 90));
-      return { RX:(iw+12)*0.92, RY:(iw+40) };
-    }
-    var RX=Math.min((window.innerWidth*0.5  - pw*0.5 - 14)/K, 560);
-    var RY=Math.min((window.innerHeight*0.5 - ph*0.5 - 14)/K, 330);
-    return { RX:Math.max(40,RX), RY:Math.max(34,RY) };
-  }
-  function layout(){
-    if(splash.classList.contains("leaving") || splash.classList.contains("gone")) return;
-    var r=radii();
-    floats.forEach(function(rec){ rec.f.style.transform="translate(-50%,-50%) translate("+(rec.nx*r.RX).toFixed(0)+"px,"+(rec.ny*r.RY).toFixed(0)+"px)"; });
-  }
-  window.addEventListener("resize", layout);
-
-  // Browser Back support: the photo wall and the site share one address, so picking a photo
-  // adds a history step. Back then returns to the photo wall instead of leaving for Google.
-  var leaveTimers=[];
-  function introState(){ return history.state && history.state.wovenIntro; }
-  function setIntroState(v,push){ try{ history[push?"pushState":"replaceState"]({wovenIntro:v},""); }catch(e){} }
-  function showSite(){
-    leaveTimers.forEach(clearTimeout); leaveTimers=[];
-    splash.classList.add("gone"); splash.style.display="none"; document.body.style.overflow="";
-  }
-
-  function build(){
-    leaveTimers.forEach(clearTimeout); leaveTimers=[];
-    if(introState()!=="site") setIntroState("wall",false);
-    splash.classList.remove("gone"); splash.classList.remove("leaving");
-    splash.style.display=""; splash.style.opacity="1"; spfield.innerHTML=""; floats=[];
-    document.body.style.overflow="hidden";
-    var inv=document.createElement("div"); inv.className="sp-invite";
-    inv.innerHTML='<div class="sub">Woven&trade; &middot; The Village Network</div>';
-    spfield.appendChild(inv);
-    var cue=document.createElement("div"); cue.className="sp-cue"; cue.textContent="Pick a photo to enter"; spfield.appendChild(cue);
-
-    var n=PH.length, r0=radii();
-    var SPPOS={"Filé Gumbo Bar":[-0.68,-0.45],"The LeVue Loft":[-0.15,-0.45],"Bed-Vyne Wine":[0.20,-0.45],"Coffee Uplifts People":[0.63,-0.45],"Harlem Cycle":[-0.46,0.00],"The Rogers Garden":[-0.08,0.45],"Miss Barb's":[0.49,0.00],"Celsious":[-0.58,0.45],"Rogers Burgers":[0.30,0.45],"Baked Cravings":[0.82,0.45]};
-    if(isMob()){                                        // staggered organic pile for phones + tablets
-      SPPOS={"Filé Gumbo Bar":[-0.52,-1.62],"Coffee Uplifts People":[0.5,-1.48],"Bed-Vyne Wine":[-0.6,-0.82],"The LeVue Loft":[0.52,-0.94],"Harlem Cycle":[-0.5,-0.04],"Miss Barb's":[0.6,0.08],"Celsious":[-0.58,0.8],"Rogers Burgers":[0.5,0.72],"The Rogers Garden":[-0.5,1.58],"Baked Cravings":[0.56,1.66]};
-    }
-    PH.forEach(function(o,i){
-      var p=SPPOS[o.c]||[0,0], nx=p[0], ny=p[1];                    // fixed, non-overlapping scatter
-      var s=(0.62+o.d*0.46).toFixed(3), rot=((Math.random()*2-1)*10).toFixed(1);
-      var f=document.createElement("div"); f.className="sp-float";
-      f.style.left="50%"; f.style.top="50%";
-      f.style.transform="translate(-50%,-50%) translate("+(nx*r0.RX).toFixed(0)+"px,"+(ny*r0.RY).toFixed(0)+"px)";
-      f.style.zIndex=Math.round(o.d*100);
-      var dr=document.createElement("div"); dr.className="sp-drift";
-      dr.style.animation=drifts[i%4]+" "+(7+(i%4))+"s ease-in-out "+(i*0.4).toFixed(1)+"s infinite alternate";
-      dr.innerHTML='<div class="sp-cardin" style="transform:rotate('+rot+'deg) scale('+s+')"><div class="im" style="background:url('+o.img+') center/cover, linear-gradient(150deg,'+o.g+')"></div><div class="cap">'+o.c+'</div></div>';
-      f.appendChild(dr); spfield.appendChild(f);
-      var ci=dr.querySelector(".sp-cardin");
-      var rec={f:f,ci:ci,dr:dr,rot:rot,s:s,o:o,nx:nx,ny:ny}; floats.push(rec);
-      f.addEventListener("mouseenter",function(){
-        if(splash.classList.contains("leaving"))return;
-        floats.forEach(function(x){
-          if(x===rec){ x.f.style.zIndex=300; x.ci.style.transition="transform .5s cubic-bezier(.2,.85,.25,1), filter .4s ease, opacity .4s ease"; x.ci.style.transform="rotate(0deg) scale(1.9)"; x.ci.style.filter="none"; x.ci.style.opacity="1"; }
-          else { x.ci.style.opacity="0.3"; x.ci.style.filter="blur(3px) saturate(.85)"; }
-        });
-      });
-      f.addEventListener("mouseleave",function(){
-        if(splash.classList.contains("leaving"))return;
-        floats.forEach(function(x){ x.f.style.zIndex=Math.round(x.o.d*100); x.ci.style.transform="rotate("+x.rot+"deg) scale("+x.s+")"; x.ci.style.filter="none"; x.ci.style.opacity="1"; });
-      });
-      f.addEventListener("click",function(){ enter(rec); });
-    });
-
-    var slots=floats.map(function(_,i){ return 200 + i*(2600/Math.max(1,floats.length-1)); });
-    for(var q=slots.length-1;q>0;q--){ var j=Math.floor(Math.random()*(q+1)); var tmp=slots[q]; slots[q]=slots[j]; slots[j]=tmp; }
-    floats.forEach(function(rec,i){ setTimeout(function(){ rec.f.style.opacity="1"; }, slots[i] + (Math.random()*2-1)*120); });
-  }
-
-  function enter(rec){
-    if(splash.classList.contains("leaving"))return;
-    if(introState()!=="site") setIntroState("site",true);
-    splash.classList.add("leaving"); rec.f.classList.add("chosen");
-    rec.dr.style.animationPlayState="paused"; rec.f.style.zIndex=300;
-    rec.f.style.transition="transform .8s cubic-bezier(.34,1.05,.4,1)";
-    rec.ci.style.transition="transform .8s cubic-bezier(.34,1.05,.4,1)";
-    void rec.f.offsetWidth;
-    rec.f.style.transform="translate(-50%,-50%)";
-    rec.ci.style.transform="rotate(0deg) scale(2.0)";
-    floats.forEach(function(x){ if(x!==rec) x.f.style.opacity="0"; });
-    leaveTimers.push(setTimeout(function(){                         // one continuous gesture: the photo keeps growing gently while the whole intro dissolves into the site over the SAME 1.4s, so it reads as a true crossfade
-      rec.ci.style.transition="transform 1.5s cubic-bezier(.4,0,.2,1)";
-      rec.ci.style.transform="rotate(0deg) scale(3.4)";
-      window.scrollTo(0,0); document.body.style.overflow="";
-    }, 600));
-    leaveTimers.push(setTimeout(function(){ splash.style.opacity="0"; splash.classList.add("gone"); }, 1550));   // zoom first, THEN fade the intro away
-    leaveTimers.push(setTimeout(function(){ splash.style.display="none"; }, 2650));
-  }
-
-  window.addEventListener("popstate",function(){
-    if(introState()==="wall") build();
-    else if(introState()==="site") showSite();
-  });
-
-  document.getElementById("spreplay").onclick=build;
-  window.addEventListener("scroll",function(){
-    var b=document.getElementById("spreplay"); if(!b) return;
-    var past = window.scrollY > window.innerHeight*0.55;
-    b.style.opacity = past ? "0" : "1"; b.style.pointerEvents = past ? "none" : "auto";
-  });
-  window.addEventListener("load",function(){
-    var seen=false; try{ seen=localStorage.getItem("wovenIntroSeen")==="1"; }catch(e){}
-    if(seen){ splash.classList.add("gone"); splash.style.display="none"; document.body.style.overflow=""; }   // return visitor: straight to the site
-    else { try{ localStorage.setItem("wovenIntroSeen","1"); }catch(e){} build(); }
-  });
-})();
+{
+const biz=[['file-gumbo','Filé Gumbo Bar','Creole kitchen'],['levue-loft','The LeVue Loft','Creative studio'],['cup','Coffee Uplifts People','Coffee'],['harlem-cycle','Harlem Cycle','Fitness'],['baked-cravings','Baked Cravings','Bakery'],['rogers-garden','The Rogers Garden','Bar and lounge'],['bed-vyne','Bed-Vyne Wine','Wine and spirits'],['celsious','Celsious','Laundry'],['miss-barbs','Miss Barb’s','Café'],['rogers-burgers','Rogers Burgers','Burgers']];
+const info={"file-gumbo": ["Tribeca", "filegumbobar", "Chef Eric McCree serves slow-cooked gumbos simmered in steam kettles at the bar, a tribute to his grandfather, Aubrey “Tiny” Gaines."], "levue-loft": ["Union Square", "thelevueloft", "A Black-owned photo studio with 4,000 square feet of natural light and hand-painted backdrops, founded by photographer Gabriel Johnson."], "cup": ["Bed-Stuy", "coffeeupliftspeople", "Beans roasted in Brooklyn, with café culture and a full spirits bar in Bed-Stuy."], "harlem-cycle": ["Harlem", "harlemcycle", "A boutique cycling studio founded by Tammeca Rochester in 2016, with soul, hip-hop and reggae soundtracks and instructors who know your name."], "baked-cravings": ["East Harlem", "bakedcravingsny", "A nut-free bakery Craig Watson founded in 2017 so kids with allergies could finally have a cupcake too."], "rogers-garden": ["Flatbush", "therogersgarden", "A rum and cocktail bar with a Caribbean-inspired garden and a regular lineup of events."], "bed-vyne": ["Bed-Stuy", "bedvyne", "A neighborhood wine and spirits shop where the staff knows what’s on the shelves."], "celsious": ["Williamsburg", "celsious_social", "Laundry pickup and delivery across NYC, washed with skin-safe and planet-friendly products."], "miss-barbs": ["Flatbush", "missbarbsbk", "A Brooklyn gathering spot for coffee with friends, working on your next project, or wine and good conversation."], "rogers-burgers": ["Flatbush", "rogersburgersnyc", "Smash burgers with Caribbean flavors, from partners with roots in Haiti, Saint Vincent and Grenada. Try the Burger Kreyòl with Haitian pikliz."]};
+const list=document.getElementById('biz'),card=document.getElementById('card');
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f,[,n,k]=biz.find(x=>x[0]===f),[hood,ig,text]=info[f];
+card.querySelector('img').src=`images/${f}.jpg`;card.querySelector('h3').textContent=n;card.querySelector('.meta').textContent=`${k} · ${hood}`;card.querySelector('.about').textContent=text;
+const a=card.querySelector('.ig');a.href=`https://www.instagram.com/${ig}/`;a.textContent=`@${ig}`;a.setAttribute('aria-label',`${n} on Instagram`);card.showModal()});
+card.addEventListener('click',e=>{if(e.target===card||e.target.closest('.x'))card.close()});
+// One storefront and nearly five neighbors color in, as each comes into view.
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.remove('wait')}}),{threshold:.6});
+document.querySelectorAll('.folk,.street').forEach(x=>{x.classList.add('wait');io.observe(x)});
+}
+// The skyline under the opening rises into place as it comes up the screen, far buildings slower than near ones.
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const sky=document.querySelector('.skyline'),[far,near]=sky.querySelectorAll('path');let up=0,due=false;
+const rise=()=>{due=false;up=Math.max(up,Math.min(1,(innerHeight-sky.getBoundingClientRect().top)/(innerHeight*.5)));far.style.transform=`translateY(${(1-up)*36}px)`;near.style.transform=`translateY(${(1-up)*12}px)`};
+addEventListener('scroll',()=>{if(!due){due=true;requestAnimationFrame(rise)}},{passive:true});addEventListener('resize',rise);rise();
+}
+// Partner neighborhoods, one at a time. Stops after two rounds; with reduced motion, all are listed.
+const hood=document.getElementById('hood'),hoods=[...new Set(Object.values(info).map(x=>x[0]))];
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){hood.style.whiteSpace='normal';hood.style.display='inline';hood.textContent=hoods.join(', ')}
+else{let h=0,seen=!('IntersectionObserver' in window);
+if(!seen)new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(hood);
+const t=setInterval(()=>{if(!seen||document.hidden)return;if(++h>=hoods.length*2)clearInterval(t);
+hood.classList.add('out');setTimeout(()=>{hood.textContent=hoods[h%hoods.length];hood.classList.remove('out')},400)},4000)}
+// The pile: tap, swipe, use the arrows or the arrow keys to send the top photo to the back.
+const pile=document.getElementById('pile'),count=document.getElementById('count'),N=pile.children.length;
+const mess=[[-3,1,-3],[17,-4,9],[-19,5,-11],[12,12,6],[-14,-8,-7],[21,8,13],[-8,14,4],[6,-11,-13],[-22,-2,8],[15,3,-5]];
+let deck=[...pile.children],busy=false,queued=null,drag=null,touched=false;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rest=(c,d)=>{const [x,y,a]=mess[c.dataset.i];return d?`translate(${x}%,${y}%) rotate(${a}deg)`:`translate(${x*.25}%,${y*.25}%) rotate(${a*.3}deg)`};
+const lay=()=>deck.forEach((c,d)=>{c.style.zIndex=N-d;c.style.transform=rest(c,d);c.classList.toggle('top',!d);c.setAttribute('aria-hidden',d>0)});
+const say=()=>{if(touched)count.textContent=`${deck[0].querySelector("img").alt}, ${+deck[0].dataset.i+1} of ${N}`};
+const wait=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+// A tap that lands mid-flip is kept and played next.
+const done=()=>{busy=false;const q=queued;queued=null;if(q)q()};
+async function next(dir=1){if(busy)return;busy=true;const c=deck[0];c.classList.remove('held');c.style.transform=`translate(${dir*95}%,-6%) rotate(${dir*16}deg)`;await wait(300);deck.push(deck.shift());lay();say();await wait(260);done()}
+async function prev(){if(busy)return;busy=true;const c=deck[N-1];c.style.transform='translate(-95%,-6%) rotate(-16deg)';await wait(300);deck.unshift(deck.pop());lay();say();await wait(260);done()}
+const stop=()=>{touched=true};
+document.getElementById('next').onclick=()=>{stop();busy?queued=next:next()};
+document.getElementById('prev').onclick=()=>{stop();busy?queued=prev:prev()};
+pile.parentElement.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();next()}if(e.key==='ArrowLeft'){stop();prev()}});
+pile.addEventListener('pointerdown',e=>{const c=e.target.closest('li');if(!c||e.button)return;stop();if(busy)return void(queued=next);drag={c:deck[0],x:e.clientX,dx:0,id:e.pointerId};pile.setPointerCapture(e.pointerId)});
+pile.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;drag.dx=e.clientX-drag.x;if(Math.abs(drag.dx)>4){drag.c.classList.add('held');drag.c.style.transform=`translate(${drag.dx}px,0) rotate(${drag.dx/16}deg)`}});
+pile.addEventListener('pointerup',()=>{if(!drag)return;const {c,dx}=drag;drag=null;c.classList.remove('held');if(Math.abs(dx)<6)next();else if(Math.abs(dx)>50)next(Math.sign(dx));else lay()});
+pile.addEventListener('pointercancel',()=>{if(!drag)return;drag.c.classList.remove('held');drag=null;lay()});
+// Opening: a neat stack that tumbles into a mess, then flips itself until someone touches it (one round at most).
+if(still)lay();else{deck.forEach((c,d)=>{c.style.zIndex=N-d;c.style.transform=`translate(0,${-d*.6}%) rotate(0deg)`});setTimeout(lay,350)}
+let hover=false,round=0;pile.addEventListener('pointerenter',()=>hover=true);pile.addEventListener('pointerleave',()=>hover=false);
+if(!still){const t=setInterval(()=>{if(touched||round>=N)return clearInterval(t);if(!hover&&!document.hidden){round++;next(round%2?1:-1)}},2600)}
+}
 </script>
 
 <!-- Sender signup (posts directly to the Woven form on your Sender list) -->
@@ -1100,35 +477,5 @@ footer.mfoot{border-top:1px solid rgba(244,236,221,.18)}
 </script>
 <!-- End Sender signup -->
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "36c820f9b33e41b981ab00a55356a04c"}'></script><!-- End Cloudflare Web Analytics -->
-
-<script>
-(function(){
-  var tabs=document.querySelectorAll("#council .adv"), panel=document.getElementById("advpanel");
-  if(!tabs.length||!panel) return;
-  var hint=panel.innerHTML;
-  function pick(btn){
-    var open=btn.getAttribute("aria-selected")==="true";
-    for(var i=0;i<tabs.length;i++) tabs[i].setAttribute("aria-selected","false");
-    if(open){ panel.innerHTML=hint; return; }
-    btn.setAttribute("aria-selected","true");
-    var bio=document.getElementById("bio-"+btn.getAttribute("data-k"));
-    if(bio) panel.innerHTML=bio.innerHTML;
-    btn.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});
-  }
-  for(var i=0;i<tabs.length;i++) tabs[i].addEventListener("click",function(){ pick(this); });
-})();
-</script>
-<script>
-(function(){
-  var mq=window.matchMedia&&window.matchMedia('(max-width:700px)');
-  if(mq&&mq.matches){ document.querySelectorAll('.defs .def[open]').forEach(function(d){ d.removeAttribute('open'); }); }
-  document.querySelectorAll('#compare .cmp-col:not(.woven)').forEach(function(col){
-    var t=col.querySelector('.tag'); if(!t) return;
-    if(window.matchMedia('(max-width:900px)').matches){ t.setAttribute('role','button'); t.setAttribute('tabindex','0'); t.setAttribute('aria-expanded','false'); }
-    function tog(){ if(!window.matchMedia('(max-width:900px)').matches) return; var o=col.classList.toggle('open'); t.setAttribute('aria-expanded',o?'true':'false'); }
-    t.addEventListener('click',tog);
-    t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
-  });
-})();
-</script>
-</body></html>
+</body>
+</html>
